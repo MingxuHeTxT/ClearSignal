@@ -17,7 +17,7 @@ export function bucketTrends(decisions: readonly AlarmDecision[], level?: AlarmL
   return { buckets, step }
 }
 
-function upperBound(length: number, valueAt: (index: number) => number, max: number): number {
+export function upperBound(length: number, valueAt: (index: number) => number, max: number): number {
   let low = 0
   let high = length
   while (low < high) {
@@ -48,7 +48,7 @@ export function replayFrame(replay: ReturnType<typeof buildReplay>, now: number,
   const { decisions } = replay
   const count = eventsThrough(decisions, now)
   const seen = new Set<number>()
-  const compressed: { group: AlarmGroup; repeats: number; recovered: boolean; update: AlarmDecision }[] = []
+  const compressed: { group: AlarmGroup; repeats: number; recovered: boolean; update: AlarmDecision; lastTime: string }[] = []
   for (let index = count - 1; index >= Math.max(0, count - 160) && compressed.length < 6; index--) {
     const decision = decisions[index]!
     const { groupId } = decision
@@ -58,7 +58,8 @@ export function replayFrame(replay: ReturnType<typeof buildReplay>, now: number,
     const group = replay.groups.get(groupId)!
     const hits = upperBound(group.decisionIndexes.length, i => group.decisionIndexes[i]!, index)
     const recovered = decision.action === 'recovery-cleared'
-    compressed.push({ group, repeats: hits - (recovered ? 2 : 1), recovered, update: decision })
+    const lastTime = decisions[group.decisionIndexes[hits - (recovered ? 2 : 1)]!]!.event.time
+    compressed.push({ group, repeats: hits - (recovered ? 2 : 1), recovered, update: decision, lastTime })
   }
   const countThrough = (indexes: number[]) => upperBound(indexes.length, index => indexes[index]!, count - 1)
   return {

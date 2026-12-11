@@ -6,6 +6,7 @@ import { LEVELS } from '../core/model.ts'
 import { generateScenario } from '../core/simulate.ts'
 import { SCENARIOS } from './data.ts'
 import type { Dataset, Work, WorkResult } from './data.ts'
+import { DEMO_SEED, generateReplayDemo } from './replay-demo.ts'
 
 function run(dataset: Dataset, windows: WindowSettings, baseline?: CompressionStats): WorkResult {
   const result = compressAlarms(dataset.events, { windows })
@@ -24,6 +25,8 @@ async function processWork(work: Work): Promise<WorkResult> {
     return run({ id: 'standard', name: '标准赛题', source: '任务书原始样例', events: input.events,
       reordered: input.reordered }, work.windows)
   }
+  if (preset === 'demo') return run({ id: 'demo', name: SCENARIOS.demo, source: `虚构模拟 · 种子 ${DEMO_SEED}`,
+    events: generateReplayDemo(), reordered: false }, work.windows)
   const simulation = generateScenario(preset, work.kind === 'simulate' ? work.parameters : undefined)
   const parameters = simulation.source.parameters
   return run({ id: work.kind === 'simulate' ? 'custom' : work.id,

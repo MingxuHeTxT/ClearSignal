@@ -95,12 +95,20 @@ export function usePage<T>(rows: readonly T[], size: number) {
   return { page, pages, setPage, visible: rows.slice((page - 1) * size, page * size) }
 }
 
-export function Modal({ title, onClose, children, closable = true }: {
-  title: string; onClose: () => void; children: ReactNode; closable?: boolean
+export function Modal({ title, onClose, children, closable = true, drawer = false }: {
+  title: string; onClose: () => void; children: ReactNode; closable?: boolean; drawer?: boolean
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
-  useEffect(() => { dialog.current?.showModal() }, [])
-  return <dialog ref={dialog} aria-label={title} onCancel={event => { event.preventDefault(); if (closable) onClose() }}>
+  useEffect(() => {
+    const trigger = document.activeElement
+    dialog.current?.showModal()
+    return () => {
+      if (trigger instanceof HTMLElement && trigger.isConnected && !document.querySelector('dialog[open]')) {
+        trigger.focus({ preventScroll: true })
+      }
+    }
+  }, [])
+  return <dialog ref={dialog} className={drawer ? 'detail-drawer' : undefined} aria-label={title} onCancel={event => { event.preventDefault(); if (closable) onClose() }}>
     <PanelHead title={title}><Button icon="close" aria-label="关闭" disabled={!closable} onClick={onClose} /></PanelHead>{children}
   </dialog>
 }

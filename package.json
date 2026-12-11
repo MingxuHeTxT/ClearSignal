@@ -1,6 +1,6 @@
 {
   "name": "clearsignal",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,6 +13,7 @@
     "test": "node --test test/*.test.mjs",
     "typecheck": "tsc --noEmit",
     "test:browser": "node scripts/browser-smoke.mjs",
+    "capture:replay": "node scripts/capture-replay.mjs",
     "experiment": "node scripts/experiment.mjs"
   },
   "dependencies": {

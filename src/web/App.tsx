@@ -1,6 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DEFAULT_WINDOWS } from '../core/compress.ts'
-import type { CompressionResult, WindowSettings } from '../core/compress.ts'
+import type { CompressionStats, WindowSettings } from '../core/compress.ts'
+import { formatAlarmTime } from '../core/model.ts'
+import { buildActivity, lifecycleAt, formatDuration } from './activity.ts'
+import type { Lifecycle } from './activity.ts'
+import { eventsThrough, upperBound } from './presentation.ts'
 import { SCENARIOS } from './data.ts'
 import type { Run, ScenarioId, Work, WorkResult } from './data.ts'
 import { Governance } from './Governance.tsx'
@@ -32,28 +36,48 @@ function perform(work: Work): Promise<WorkResult> {
   })
 }
 
-function Trace({ id, result, onClose }: { id: number; result: CompressionResult; onClose: () => void }) {
-  const group = result.groups.find(row => row.id === id)!
-  const page = usePage(group.decisionIndexes, 8)
-  return <Modal title="原始告警追溯" onClose={onClose}>
-    <div className="trace-context"><Level level={group.level} /><strong>{group.point}</strong><span>{group.content}</span>
-      <span className="digits">首次 {group.firstTime} · 末次 {group.lastTime} · 重复 {group.repeatCount} 次</span></div>
+type TraceTarget = { id: number; now?: number } | { row: Lifecycle; now: number }
+
+function Trace({ target, run, onClose }: { target: TraceTarget; run: Run; onClose: () => void }) {
+  const { result, windows } = run
+  const now = target.now ?? result.decisions.at(-1)!.event.timeMs
+  const live = 'row' in target
+  const lifecycle = useMemo(() => 'row' in target ? target.row : buildActivity(result.decisions).history.get(target.id)!, [target, result.decisions])
+  const group = 'id' in target ? result.groups.find(row => row.id === target.id) : undefined
+  const at = eventsThrough(result.decisions, now)
+  const summary = lifecycleAt(lifecycle, result.decisions, at, now)
+  const [showCycle, setShowCycle] = useState(live)
+  const allIndexes = showCycle ? lifecycle.events : group!.decisionIndexes
+  const indexes = allIndexes.slice(0, upperBound(allIndexes.length, index => allIndexes[index]!, at - 1))
+  const page = usePage(indexes, 8)
+  const lastGroupEvent = !showCycle && indexes.findLast(index => result.decisions[index]!.event.type === '告警')
+  return <Modal title={live ? '活动告警生命周期' : '原始告警追溯'} onClose={onClose} drawer>
+    <div className="trace-context"><Level level={lifecycle.first.level} /><strong>{lifecycle.first.point}</strong><span>{lifecycle.first.content}</span>
+      <span className="digits">本轮首报 {lifecycle.first.time} · 末次 {summary.last.time}</span>
+      <span className="digits">本轮合并 {summary.merged} 次 · 压缩窗口 {windows[lifecycle.first.level]} 秒 · {summary.recovery ? '已恢复' : '活动中'} {formatDuration(summary.duration)}</span>
+      <span className="digits">观察时点 {formatAlarmTime(now)}{summary.recovery ? ` · 恢复 ${summary.recovery.time}` : ''}</span>
+      {group && typeof lastGroupEvent === 'number' && <span className="digits">本组首报 {group.firstTime} · 末次 {result.decisions[lastGroupEvent]!.event.time} · 重复 {indexes.filter(index => result.decisions[index]!.action === 'merged').length} 次</span>}
+    </div>
+    <div className="trace-groups"><p>关联压缩组</p><span className="digits">{summary.windows} 组</span>
+      <span>{lifecycle.groups.slice(0, Math.min(summary.windows, 6)).map(item => `源行 ${item.id}`).join(' · ')}{summary.windows > 6 ? ' …' : ''}</span></div>
+    {!live && <div className="trace-tabs actions"><Button tone={!showCycle ? 'accent' : 'plain'} onClick={() => { page.setPage(1); setShowCycle(false) }}>当前压缩组</Button>
+      <Button tone={showCycle ? 'accent' : 'plain'} onClick={() => { page.setPage(1); setShowCycle(true) }}>完整生命周期</Button></div>}
     <div className="table-wrap"><table className="trace-table"><thead><tr><th>源行</th><th>时间</th><th>原始内容</th><th>判定及原因</th></tr></thead>
       <tbody>{page.visible.map(index => {
         const row = result.decisions[index]!
         return <tr key={index}><td className="digits">{row.event.sourceLine}</td><td className="digits">{row.event.time}</td>
           <td className="wrap-cell">{row.event.content}</td><td className="wrap-cell"><DecisionLabel decision={row} /><small>{REASONS[row.reason]}</small></td></tr>
       })}</tbody></table></div>
-    <TablePager page={page.page} pages={page.pages} total={group.decisionIndexes.length} onPage={page.setPage} />
+    <TablePager page={page.page} pages={page.pages} total={indexes.length} onPage={page.setPage} />
   </Modal>
 }
 
 export function App() {
   const [route, setRoute] = useState(currentRoute)
-  const [state, setState] = useState<{ run: Run; revision: number }>()
+  const [state, setState] = useState<{ run: Run; revision: number; previous?: CompressionStats }>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [trace, setTrace] = useState<number>()
+  const [trace, setTrace] = useState<TraceTarget>()
   const pending = useRef(false)
   const workingData = useRef<Partial<Record<'csv' | 'custom', Run>>>({})
   const run = state?.run
@@ -75,7 +99,8 @@ export function App() {
         const id = response.run.dataset.id
         if (id === 'csv' || id === 'custom') workingData.current[id] = response.run
         setTrace(undefined)
-        setState(previous => ({ run: response.run, revision: (previous?.revision ?? 0) + 1 }))
+        setState(previous => ({ run: response.run, revision: (previous?.revision ?? 0) + 1,
+          previous: work.kind === 'compress' && work.dataset === previous?.run.dataset ? previous.run.result.stats : undefined }))
       }
       return response
     } catch {
@@ -106,7 +131,7 @@ export function App() {
   return <div className="app-shell">
     <aside className="sidebar">
       <a className="brand" href="#overview" aria-label="清序 ClearSignal 运行总览">
-        <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
+        <img className="brand-mark" src="/clearsignal.svg" width="40" height="40" alt="" />
         <span><strong>清序<small>ClearSignal</small></strong></span>
       </a>
       <div className="sidebar-body">
@@ -131,15 +156,16 @@ export function App() {
         {error && <div className="notice error" role="alert">{error} <Button tone="subtle" onClick={() => setError('')}>关闭提示</Button></div>}
         {!run ? <section className="panel empty">{busy ? '正在准备常规运行场景…' : <Button onClick={() => select('regular')}>重新加载场景</Button>}</section> :
           <div className="page-stack" key={`${route}-${state?.revision}`}>
-            {route === 'overview' && <Overview run={run} go={page => { location.hash = page }} onTrace={setTrace} />}
-            {route === 'governance' && <Governance run={run} busy={busy} onTrace={setTrace}
+            {route === 'overview' && <Overview run={run} go={page => { location.hash = page }} onTrace={(id, now) => setTrace({ id, now })} />}
+            {route === 'governance' && <Governance run={run} busy={busy} onTrace={id => setTrace({ id })}
               onPreview={async file => { const response = await execute({ kind: 'preview', file }); return response?.kind === 'preview' ? response.preview : undefined }}
               onApply={async dataset => (await execute({ kind: 'compress', dataset, windows: run.windows }))?.kind === 'run'}
               onGenerate={async (preset, parameters) => (await execute({ kind: 'simulate', preset, parameters, windows: run.windows }))?.kind === 'run'} />}
-            {route === 'replay' && <Replay run={run} />}
-            {route === 'rules' && <Rules run={run} busy={busy} onApply={applyWindows} />}
+            {route === 'replay' && <Replay run={run} onDemo={() => select('demo')}
+              onGroup={(id, now) => setTrace({ id, now })} onLifecycle={(row, now) => setTrace({ row, now })} />}
+            {route === 'rules' && <Rules run={run} previous={state?.previous} busy={busy} onApply={applyWindows} />}
           </div>}
-        {run && trace !== undefined && <Trace id={trace} result={run.result} onClose={() => setTrace(undefined)} />}
+        {run && trace !== undefined && <Trace target={trace} run={run} onClose={() => setTrace(undefined)} />}
       </main>
     </div>
   </div>
