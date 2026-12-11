@@ -17,6 +17,11 @@ const PRESETS = {
 
 export type SimulationPreset = keyof typeof PRESETS
 
+export function simulationDefaults(preset: SimulationPreset): SimulationParameters {
+  if (!Object.hasOwn(PRESETS, preset)) throw new RangeError('未知模拟场景。')
+  return { ...PRESETS[preset] }
+}
+
 interface Signal {
   point: string
   level: AlarmLevel
@@ -61,9 +66,9 @@ function validateParameters(parameters: SimulationParameters): void {
 }
 
 export function generateScenario(preset: SimulationPreset, overrides: Partial<SimulationParameters> = {}) {
-  if (!Object.hasOwn(PRESETS, preset)) throw new RangeError('未知模拟场景。')
-  const parameters = { ...PRESETS[preset], ...overrides }
-  parameters.stations = overrides.stations ?? Math.min(PRESETS[preset].stations, parameters.count)
+  const defaults = simulationDefaults(preset)
+  const parameters = { ...defaults, ...overrides }
+  parameters.stations = overrides.stations ?? Math.min(defaults.stations, parameters.count)
   validateParameters(parameters)
   const random = randomSource(parameters.seed)
   const whole = (limit: number) => Math.floor(random() * limit)

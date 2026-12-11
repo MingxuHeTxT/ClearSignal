@@ -1,0 +1,43 @@
+import sample from '../../data/standard-input.csv?raw'
+import { compressAlarms, DEFAULT_WINDOWS } from '../core/compress.ts'
+import type { CompressionStats, WindowSettings } from '../core/compress.ts'
+import { parseAlarmCsv } from '../core/csv.ts'
+import { LEVELS } from '../core/model.ts'
+import { generateScenario } from '../core/simulate.ts'
+import { SCENARIOS } from './data.ts'
+import type { Dataset, Work, WorkResult } from './data.ts'
+
+function run(dataset: Dataset, windows: WindowSettings, baseline?: CompressionStats): WorkResult {
+  const result = compressAlarms(dataset.events, { windows })
+  const defaults = LEVELS.every(level => windows[level] === DEFAULT_WINDOWS[level])
+  return { kind: 'run', run: { dataset, windows, result,
+    baseline: baseline ?? (defaults ? result.stats : compressAlarms(dataset.events).stats) } }
+}
+
+async function processWork(work: Work): Promise<WorkResult> {
+  if (work.kind === 'preview') return { kind: 'preview', preview: parseAlarmCsv(new Uint8Array(await work.file.arrayBuffer())) }
+  if (work.kind === 'compress') return run(work.dataset, work.windows, work.baseline)
+  const preset = work.kind === 'simulate' ? work.preset : work.id
+  if (preset === 'standard') {
+    const input = parseAlarmCsv(sample)
+    if (!input.ok) return { kind: 'error', message: '内置赛题样例校验失败。' }
+    return run({ id: 'standard', name: '标准赛题', source: '任务书原始样例', events: input.events,
+      reordered: input.reordered }, work.windows)
+  }
+  const simulation = generateScenario(preset, work.kind === 'simulate' ? work.parameters : undefined)
+  const parameters = simulation.source.parameters
+  return run({ id: work.kind === 'simulate' ? 'custom' : work.id,
+    name: work.kind === 'simulate' ? '自定义模拟' : SCENARIOS[work.id],
+    source: `虚构模拟 · ${parameters.stations} 站 · 种子 ${parameters.seed}`,
+    events: simulation.events, reordered: false, parameters }, work.windows)
+}
+
+self.addEventListener('message', async (event: MessageEvent<Work>) => {
+  let result: WorkResult
+  try {
+    result = await processWork(event.data)
+  } catch (error) {
+    result = { kind: 'error', message: error instanceof Error ? error.message : '数据处理失败。' }
+  }
+  self.postMessage(result)
+})
