@@ -1,0 +1,4833 @@
+{
+  "schemaVersion": 1,
+  "measuredAt": "2026-12-11T14:49:37.010Z",
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "node": "v26.15.0",
+    "cpu": "Intel(R) Core(TM) Ultra 9 185H",
+    "logicalAvailable": 22,
+    "memoryGiB": 31.4,
+    "warmups": 3,
+    "repetitions": 15,
+    "scope": "Node.js 单次 compressAlarms，包括排序、去重、恢复判定、追溯对象与统计。不含 CSV 解析、模拟生成、Worker 传输和 UI 渲染。"
+  },
+  "configurations": [
+    {
+      "id": "zero",
+      "label": "关闭合并",
+      "windows": {
+        "危急": 0,
+        "严重": 0,
+        "一般": 0,
+        "提示": 0
+      }
+    },
+    {
+      "id": "short",
+      "label": "短窗口",
+      "windows": {
+        "危急": 2,
+        "严重": 5,
+        "一般": 10,
+        "提示": 30
+      }
+    },
+    {
+      "id": "default",
+      "label": "默认窗口",
+      "windows": {
+        "危急": 5,
+        "严重": 10,
+        "一般": 20,
+        "提示": 60
+      }
+    },
+    {
+      "id": "wide",
+      "label": "宽窗口",
+      "windows": {
+        "危急": 10,
+        "严重": 20,
+        "一般": 40,
+        "提示": 120
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "standard",
+      "label": "标准赛题",
+      "source": "任务书原始样例",
+      "parameters": null,
+      "results": {
+        "zero": {
+          "inputEvents": 15,
+          "alarmEvents": 12,
+          "recoveryEvents": 3,
+          "outputAlarms": 12,
+          "mergedAlarms": 0,
+          "reducedEvents": 3,
+          "compressionRate": 0.2,
+          "deduplicationRate": 0
+        },
+        "short": {
+          "inputEvents": 15,
+          "alarmEvents": 12,
+          "recoveryEvents": 3,
+          "outputAlarms": 9,
+          "mergedAlarms": 3,
+          "reducedEvents": 6,
+          "compressionRate": 0.4,
+          "deduplicationRate": 0.25
+        },
+        "default": {
+          "inputEvents": 15,
+          "alarmEvents": 12,
+          "recoveryEvents": 3,
+          "outputAlarms": 6,
+          "mergedAlarms": 6,
+          "reducedEvents": 9,
+          "compressionRate": 0.6,
+          "deduplicationRate": 0.5
+        },
+        "wide": {
+          "inputEvents": 15,
+          "alarmEvents": 12,
+          "recoveryEvents": 3,
+          "outputAlarms": 4,
+          "mergedAlarms": 8,
+          "reducedEvents": 11,
+          "compressionRate": 0.7333333333333333,
+          "deduplicationRate": 0.6666666666666666
+        }
+      },
+      "timing": {
+        "samplesMs": [
+          0.01290000000000191,
+          0.011400000000008959,
+          0.012000000000000455,
+          0.013199999999983447,
+          0.02580000000000382,
+          0.011800000000022237,
+          0.03140000000001919,
+          0.015800000000012915,
+          0.012399999999985312,
+          0.009699999999980946,
+          0.012000000000000455,
+          0.009399999999999409,
+          0.011599999999987176,
+          0.009900000000016007,
+          0.018100000000004002
+        ],
+        "minMs": 0.009399999999999409,
+        "medianMs": 0.012000000000000455,
+        "p95Ms": 0.03140000000001919
+      }
+    },
+    {
+      "id": "regular",
+      "label": "常规运行",
+      "source": "虚构模拟",
+      "parameters": {
+        "count": 200,
+        "stations": 5,
+        "repeatChance": 0.35,
+        "recoveryChance": 0.35,
+        "seed": 20260425
+      },
+      "results": {
+        "zero": {
+          "inputEvents": 200,
+          "alarmEvents": 159,
+          "recoveryEvents": 41,
+          "outputAlarms": 159,
+          "mergedAlarms": 0,
+          "reducedEvents": 41,
+          "compressionRate": 0.205,
+          "deduplicationRate": 0
+        },
+        "short": {
+          "inputEvents": 200,
+          "alarmEvents": 159,
+          "recoveryEvents": 41,
+          "outputAlarms": 118,
+          "mergedAlarms": 41,
+          "reducedEvents": 82,
+          "compressionRate": 0.41,
+          "deduplicationRate": 0.2578616352201258
+        },
+        "default": {
+          "inputEvents": 200,
+          "alarmEvents": 159,
+          "recoveryEvents": 41,
+          "outputAlarms": 104,
+          "mergedAlarms": 55,
+          "reducedEvents": 96,
+          "compressionRate": 0.48,
+          "deduplicationRate": 0.34591194968553457
+        },
+        "wide": {
+          "inputEvents": 200,
+          "alarmEvents": 159,
+          "recoveryEvents": 41,
+          "outputAlarms": 101,
+          "mergedAlarms": 58,
+          "reducedEvents": 99,
+          "compressionRate": 0.495,
+          "deduplicationRate": 0.36477987421383645
+        }
+      },
+      "timing": {
+        "samplesMs": [
+          0.10529999999999973,
+          0.10089999999999577,
+          0.09559999999999036,
+          0.09449999999998226,
+          0.09559999999999036,
+          0.09560000000001878,
+          0.09409999999999741,
+          0.09620000000001028,
+          0.09490000000002397,
+          0.1442000000000121,
+          0.1255000000000166,
+          0.10490000000001487,
+          0.0963000000000136,
+          0.10439999999999827,
+          0.09479999999999222
+        ],
+        "minMs": 0.09409999999999741,
+        "medianMs": 0.09620000000001028,
+        "p95Ms": 0.1442000000000121
+      }
+    },
+    {
+      "id": "storm",
+      "label": "告警风暴",
+      "source": "虚构模拟",
+      "parameters": {
+        "count": 1800,
+        "stations": 8,
+        "repeatChance": 0.9,
+        "recoveryChance": 0.4,
+        "seed": 20260425
+      },
+      "results": {
+        "zero": {
+          "inputEvents": 1800,
+          "alarmEvents": 1698,
+          "recoveryEvents": 102,
+          "outputAlarms": 1698,
+          "mergedAlarms": 0,
+          "reducedEvents": 102,
+          "compressionRate": 0.056666666666666664,
+          "deduplicationRate": 0
+        },
+        "short": {
+          "inputEvents": 1800,
+          "alarmEvents": 1698,
+          "recoveryEvents": 102,
+          "outputAlarms": 753,
+          "mergedAlarms": 945,
+          "reducedEvents": 1047,
+          "compressionRate": 0.5816666666666667,
+          "deduplicationRate": 0.5565371024734982
+        },
+        "default": {
+          "inputEvents": 1800,
+          "alarmEvents": 1698,
+          "recoveryEvents": 102,
+          "outputAlarms": 468,
+          "mergedAlarms": 1230,
+          "reducedEvents": 1332,
+          "compressionRate": 0.74,
+          "deduplicationRate": 0.7243816254416962
+        },
+        "wide": {
+          "inputEvents": 1800,
+          "alarmEvents": 1698,
+          "recoveryEvents": 102,
+          "outputAlarms": 322,
+          "mergedAlarms": 1376,
+          "reducedEvents": 1478,
+          "compressionRate": 0.8211111111111111,
+          "deduplicationRate": 0.8103651354534747
+        }
+      },
+      "timing": {
+        "samplesMs": [
+          0.4509000000000185,
+          0.4397000000000162,
+          0.4487000000000023,
+          0.5547000000000253,
+          0.6610000000000014,
+          0.5652000000000044,
+          0.539999999999992,
+          0.6236000000000104,
+          0.5259000000000071,
+          0.5751999999999953,
+          0.5378000000000043,
+          0.5523000000000025,
+          0.5301000000000045,
+          0.5361000000000047,
+          0.565400000000011
+        ],
+        "minMs": 0.4397000000000162,
+        "medianMs": 0.539999999999992,
+        "p95Ms": 0.6610000000000014
+      }
+    },
+    {
+      "id": "pressure10k",
+      "label": "压力 1 万",
+      "source": "虚构模拟",
+      "parameters": {
+        "count": 10000,
+        "stations": 24,
+        "repeatChance": 0.82,
+        "recoveryChance": 0.3,
+        "seed": 20260425
+      },
+      "results": {
+        "zero": {
+          "inputEvents": 10000,
+          "alarmEvents": 9463,
+          "recoveryEvents": 537,
+          "outputAlarms": 9463,
+          "mergedAlarms": 0,
+          "reducedEvents": 537,
+          "compressionRate": 0.0537,
+          "deduplicationRate": 0
+        },
+        "short": {
+          "inputEvents": 10000,
+          "alarmEvents": 9463,
+          "recoveryEvents": 537,
+          "outputAlarms": 4433,
+          "mergedAlarms": 5030,
+          "reducedEvents": 5567,
+          "compressionRate": 0.5567,
+          "deduplicationRate": 0.5315439078516326
+        },
+        "default": {
+          "inputEvents": 10000,
+          "alarmEvents": 9463,
+          "recoveryEvents": 537,
+          "outputAlarms": 2944,
+          "mergedAlarms": 6519,
+          "reducedEvents": 7056,
+          "compressionRate": 0.7056,
+          "deduplicationRate": 0.6888935855436965
+        },
+        "wide": {
+          "inputEvents": 10000,
+          "alarmEvents": 9463,
+          "recoveryEvents": 537,
+          "outputAlarms": 2103,
+          "mergedAlarms": 7360,
+          "reducedEvents": 7897,
+          "compressionRate": 0.7897,
+          "deduplicationRate": 0.7777660361407588
+        }
+      },
+      "timing": {
+        "samplesMs": [
+          4.3045999999999935,
+          2.3075000000000045,
+          2.3048,
+          2.369100000000003,
+          2.4344999999999857,
+          2.4343000000000075,
+          2.6211000000000126,
+          3.2864000000000146,
+          2.210199999999986,
+          2.3271000000000015,
+          2.3135999999999797,
+          2.2801999999999794,
+          2.5459000000000174,
+          2.2216999999999985,
+          2.2957000000000107
+        ],
+        "minMs": 2.210199999999986,
+        "medianMs": 2.3271000000000015,
+        "p95Ms": 4.3045999999999935
+      }
+    },
+    {
+      "id": "pressure100k",
+      "label": "压力 10 万",
+      "source": "虚构模拟",
+      "parameters": {
+        "count": 100000,
+        "stations": 24,
+        "repeatChance": 0.82,
+        "recoveryChance": 0.3,
+        "seed": 20260425
+      },
+      "results": {
+        "zero": {
+          "inputEvents": 100000,
+          "alarmEvents": 94401,
+          "recoveryEvents": 5599,
+          "outputAlarms": 94401,
+          "mergedAlarms": 0,
+          "reducedEvents": 5599,
+          "compressionRate": 0.05599,
+          "deduplicationRate": 0
+        },
+        "short": {
+          "inputEvents": 100000,
+          "alarmEvents": 94401,
+          "recoveryEvents": 5599,
+          "outputAlarms": 44575,
+          "mergedAlarms": 49826,
+          "reducedEvents": 55425,
+          "compressionRate": 0.55425,
+          "deduplicationRate": 0.5278122053791803
+        },
+        "default": {
+          "inputEvents": 100000,
+          "alarmEvents": 94401,
+          "recoveryEvents": 5599,
+          "outputAlarms": 29635,
+          "mergedAlarms": 64766,
+          "reducedEvents": 70365,
+          "compressionRate": 0.70365,
+          "deduplicationRate": 0.6860732407495683
+        },
+        "wide": {
+          "inputEvents": 100000,
+          "alarmEvents": 94401,
+          "recoveryEvents": 5599,
+          "outputAlarms": 21274,
+          "mergedAlarms": 73127,
+          "reducedEvents": 78726,
+          "compressionRate": 0.78726,
+          "deduplicationRate": 0.7746422177731168
+        }
+      },
+      "timing": {
+        "samplesMs": [
+          34.99419999999998,
+          38.11540000000002,
+          35.61270000000002,
+          36.188699999999926,
+          35.327800000000025,
+          35.83989999999994,
+          35.41010000000006,
+          34.9511,
+          34.269000000000005,
+          35.94239999999991,
+          34.4701,
+          46.97640000000001,
+          36.96199999999999,
+          38.19209999999998,
+          34.274599999999964
+        ],
+        "minMs": 34.269000000000005,
+        "medianMs": 35.61270000000002,
+        "p95Ms": 46.97640000000001
+      }
+    }
+  ],
+  "standardVerification": {
+    "matched": true,
+    "records": 6,
+    "header": "测点名称,告警级别,告警内容,首次告警时间,最后发生时间,重复次数",
+    "rows": [
+      [
+        "甲站DL1保护信号",
+        "危急",
+        "保护启动",
+        "2026-04-25 10:00:02",
+        "2026-04-25 10:00:04",
+        "1"
+      ],
+      [
+        "甲站断路器DL1分位",
+        "严重",
+        "断路器分位动作",
+        "2026-04-25 10:00:01",
+        "2026-04-25 10:00:08",
+        "3"
+      ],
+      [
+        "乙站电压越上限",
+        "一般",
+        "电压超过上限",
+        "2026-04-25 10:00:01",
+        "2026-04-25 10:00:10",
+        "1"
+      ],
+      [
+        "乙站电压越上限",
+        "一般",
+        "电压超过上限",
+        "2026-04-25 10:00:30",
+        "2026-04-25 10:00:30",
+        "0"
+      ],
+      [
+        "丙站通信中断",
+        "提示",
+        "通信中断",
+        "2026-04-25 10:00:01",
+        "2026-04-25 10:00:50",
+        "1"
+      ],
+      [
+        "丙站通信中断",
+        "提示",
+        "通信中断",
+        "2026-04-25 10:01:40",
+        "2026-04-25 10:01:40",
+        "0"
+      ]
+    ]
+  },
+  "stormTrend": {
+    "buckets": [
+      {
+        "start": 1779094800000,
+        "raw": 72,
+        "kept": 24
+      },
+      {
+        "start": 1779094823000,
+        "raw": 78,
+        "kept": 16
+      },
+      {
+        "start": 1779094846000,
+        "raw": 67,
+        "kept": 15
+      },
+      {
+        "start": 1779094869000,
+        "raw": 45,
+        "kept": 15
+      },
+      {
+        "start": 1779094892000,
+        "raw": 36,
+        "kept": 18
+      },
+      {
+        "start": 1779094915000,
+        "raw": 55,
+        "kept": 17
+      },
+      {
+        "start": 1779094938000,
+        "raw": 74,
+        "kept": 22
+      },
+      {
+        "start": 1779094961000,
+        "raw": 56,
+        "kept": 15
+      },
+      {
+        "start": 1779094984000,
+        "raw": 51,
+        "kept": 16
+      },
+      {
+        "start": 1779095007000,
+        "raw": 53,
+        "kept": 14
+      },
+      {
+        "start": 1779095030000,
+        "raw": 55,
+        "kept": 13
+      },
+      {
+        "start": 1779095053000,
+        "raw": 63,
+        "kept": 15
+      },
+      {
+        "start": 1779095076000,
+        "raw": 50,
+        "kept": 14
+      },
+      {
+        "start": 1779095099000,
+        "raw": 44,
+        "kept": 13
+      },
+      {
+        "start": 1779095122000,
+        "raw": 45,
+        "kept": 14
+      },
+      {
+        "start": 1779095145000,
+        "raw": 67,
+        "kept": 14
+      },
+      {
+        "start": 1779095168000,
+        "raw": 81,
+        "kept": 16
+      },
+      {
+        "start": 1779095191000,
+        "raw": 85,
+        "kept": 12
+      },
+      {
+        "start": 1779095214000,
+        "raw": 73,
+        "kept": 16
+      },
+      {
+        "start": 1779095237000,
+        "raw": 40,
+        "kept": 17
+      },
+      {
+        "start": 1779095260000,
+        "raw": 42,
+        "kept": 15
+      },
+      {
+        "start": 1779095283000,
+        "raw": 38,
+        "kept": 11
+      },
+      {
+        "start": 1779095306000,
+        "raw": 50,
+        "kept": 15
+      },
+      {
+        "start": 1779095329000,
+        "raw": 63,
+        "kept": 13
+      },
+      {
+        "start": 1779095352000,
+        "raw": 62,
+        "kept": 18
+      },
+      {
+        "start": 1779095375000,
+        "raw": 62,
+        "kept": 18
+      },
+      {
+        "start": 1779095398000,
+        "raw": 55,
+        "kept": 13
+      },
+      {
+        "start": 1779095421000,
+        "raw": 45,
+        "kept": 8
+      },
+      {
+        "start": 1779095444000,
+        "raw": 41,
+        "kept": 10
+      },
+      {
+        "start": 1779095467000,
+        "raw": 41,
+        "kept": 9
+      },
+      {
+        "start": 1779095490000,
+        "raw": 26,
+        "kept": 4
+      },
+      {
+        "start": 1779095513000,
+        "raw": 21,
+        "kept": 5
+      },
+      {
+        "start": 1779095536000,
+        "raw": 22,
+        "kept": 5
+      },
+      {
+        "start": 1779095559000,
+        "raw": 23,
+        "kept": 4
+      },
+      {
+        "start": 1779095582000,
+        "raw": 15,
+        "kept": 3
+      },
+      {
+        "start": 1779095605000,
+        "raw": 4,
+        "kept": 1
+      }
+    ],
+    "step": 23000,
+    "stormRanges": [
+      {
+        "start": 1779094810000,
+        "end": 1779094892000
+      },
+      {
+        "start": 1779094940000,
+        "end": 1779094985000
+      },
+      {
+        "start": 1779095068000,
+        "end": 1779095103000
+      },
+      {
+        "start": 1779095151000,
+        "end": 1779095250000
+      },
+      {
+        "start": 1779095362000,
+        "end": 1779095445000
+      }
+    ]
+  },
+  "lifecycle": {
+    "source": "三栏协同演示（虚构模拟）",
+    "seed": 20260425,
+    "stats": {
+      "inputEvents": 100,
+      "alarmEvents": 55,
+      "recoveryEvents": 45,
+      "outputAlarms": 50,
+      "mergedAlarms": 5,
+      "reducedEvents": 50,
+      "compressionRate": 0.5,
+      "deduplicationRate": 0.09090909090909091
+    },
+    "startMs": 1779098400000,
+    "points": [
+      "清序甲站保护Ⅰ",
+      "清序乙站保护Ⅱ"
+    ],
+    "checks": {
+      "stableCriticalOrder": true,
+      "continuousAcrossWindows": true,
+      "recoveryExitsAndPromotes": true,
+      "retriggerCreatesNewLife": true,
+      "lifecycleInvariance": true
+    },
+    "milestones": [
+      {
+        "second": 0,
+        "raw": 1,
+        "historical": 1,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 1,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 0,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 10,
+        "raw": 3,
+        "historical": 3,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:10",
+            "firstOffset": 10,
+            "durationSec": 0,
+            "sourceLine": 4,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 6,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 10,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 14,
+        "raw": 6,
+        "historical": 4,
+        "merged": 2,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 4,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:14",
+            "firstOffset": 10,
+            "durationSec": 4,
+            "sourceLine": 4,
+            "merged": 2,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 2,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 10,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 14,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 15,
+        "raw": 7,
+        "historical": 5,
+        "merged": 2,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "active",
+          "alarms": 5,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:15",
+            "firstOffset": 10,
+            "durationSec": 5,
+            "sourceLine": 4,
+            "merged": 2,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 3,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 11,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 15,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 18,
+        "raw": 8,
+        "historical": 5,
+        "merged": 3,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "active",
+          "alarms": 6,
+          "merges": 3
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:18",
+            "firstOffset": 10,
+            "durationSec": 8,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 6,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 14,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 18,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 35,
+        "raw": 54,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 1,
+        "active": 45,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 45,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:32",
+            "firstOffset": 10,
+            "durationSec": 25,
+            "sourceLine": 4,
+            "merged": 5,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 23,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 7,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 6,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 5,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 39,
+        "raw": 54,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 1,
+        "active": 45,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 36,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:32",
+            "firstOffset": 10,
+            "durationSec": 29,
+            "sourceLine": 4,
+            "merged": 5,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 27,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 11,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 10,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 9,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 40,
+        "raw": 55,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 2,
+        "active": 44,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 27,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 28,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 12,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 11,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 10,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟30站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 10,
+            "sourceLine": 25,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 41,
+        "raw": 55,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 2,
+        "active": 44,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 23,
+          "merges": 1
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 29,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 13,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 12,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 11,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟30站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 11,
+            "sourceLine": 25,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 49,
+        "raw": 97,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 44,
+        "active": 2,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 37,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 45,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 52,
+        "raw": 97,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 44,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 40,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 48,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 57,
+        "raw": 98,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 1,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 45,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 58,
+        "raw": 99,
+        "historical": 49,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 46,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:58",
+            "last": "2026-05-18 10:00:58",
+            "firstOffset": 58,
+            "durationSec": 0,
+            "sourceLine": 100,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 62,
+        "raw": 99,
+        "historical": 49,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 50,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:58",
+            "last": "2026-05-18 10:00:58",
+            "firstOffset": 58,
+            "durationSec": 4,
+            "sourceLine": 100,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 64,
+        "raw": 100,
+        "historical": 50,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 52,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:58",
+            "last": "2026-05-18 10:00:58",
+            "firstOffset": 58,
+            "durationSec": 6,
+            "sourceLine": 100,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:01:04",
+            "last": "2026-05-18 10:01:04",
+            "firstOffset": 64,
+            "durationSec": 0,
+            "sourceLine": 101,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      }
+    ],
+    "pulseTransitions": [
+      {
+        "second": 15,
+        "mode": "active"
+      },
+      {
+        "second": 32,
+        "mode": "storm"
+      },
+      {
+        "second": 52,
+        "mode": "steady"
+      }
+    ],
+    "series": [
+      {
+        "second": 0,
+        "raw": 1,
+        "historical": 1,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 1,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 0,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 1,
+        "raw": 1,
+        "historical": 1,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 1,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 1,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 2,
+        "raw": 1,
+        "historical": 1,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 1,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 2,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 3,
+        "raw": 1,
+        "historical": 1,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 1,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 3,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 4,
+        "raw": 2,
+        "historical": 2,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 0,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 4,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 5,
+        "raw": 2,
+        "historical": 2,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 1,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 5,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 6,
+        "raw": 2,
+        "historical": 2,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 2,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 6,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 7,
+        "raw": 2,
+        "historical": 2,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 3,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 7,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 8,
+        "raw": 2,
+        "historical": 2,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 4,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 8,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 9,
+        "raw": 2,
+        "historical": 2,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 5,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 9,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 10,
+        "raw": 3,
+        "historical": 3,
+        "merged": 0,
+        "recoveries": 0,
+        "active": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:10",
+            "firstOffset": 10,
+            "durationSec": 0,
+            "sourceLine": 4,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 6,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 10,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 11,
+        "raw": 4,
+        "historical": 3,
+        "merged": 1,
+        "recoveries": 0,
+        "active": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 3,
+          "merges": 1
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:11",
+            "firstOffset": 10,
+            "durationSec": 1,
+            "sourceLine": 4,
+            "merged": 1,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 7,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 11,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 12,
+        "raw": 5,
+        "historical": 4,
+        "merged": 1,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 4,
+          "merges": 1
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:11",
+            "firstOffset": 10,
+            "durationSec": 2,
+            "sourceLine": 4,
+            "merged": 1,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 0,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 8,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 12,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 13,
+        "raw": 5,
+        "historical": 4,
+        "merged": 1,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 4,
+          "merges": 1
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:11",
+            "firstOffset": 10,
+            "durationSec": 3,
+            "sourceLine": 4,
+            "merged": 1,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 1,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 9,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 13,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 14,
+        "raw": 6,
+        "historical": 4,
+        "merged": 2,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 4,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:14",
+            "firstOffset": 10,
+            "durationSec": 4,
+            "sourceLine": 4,
+            "merged": 2,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 2,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 10,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 14,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 15,
+        "raw": 7,
+        "historical": 5,
+        "merged": 2,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "active",
+          "alarms": 5,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:15",
+            "firstOffset": 10,
+            "durationSec": 5,
+            "sourceLine": 4,
+            "merged": 2,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 3,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 11,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 15,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 16,
+        "raw": 7,
+        "historical": 5,
+        "merged": 2,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "active",
+          "alarms": 5,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:15",
+            "firstOffset": 10,
+            "durationSec": 6,
+            "sourceLine": 4,
+            "merged": 2,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 4,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 12,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 16,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 17,
+        "raw": 7,
+        "historical": 5,
+        "merged": 2,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "active",
+          "alarms": 5,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:15",
+            "firstOffset": 10,
+            "durationSec": 7,
+            "sourceLine": 4,
+            "merged": 2,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 5,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 13,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 17,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 18,
+        "raw": 8,
+        "historical": 5,
+        "merged": 3,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "active",
+          "alarms": 6,
+          "merges": 3
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:18",
+            "firstOffset": 10,
+            "durationSec": 8,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 6,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 14,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 18,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 19,
+        "raw": 8,
+        "historical": 5,
+        "merged": 3,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "active",
+          "alarms": 6,
+          "merges": 3
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:18",
+            "firstOffset": 10,
+            "durationSec": 9,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 7,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 15,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 19,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 20,
+        "raw": 8,
+        "historical": 5,
+        "merged": 3,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "active",
+          "alarms": 5,
+          "merges": 3
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:18",
+            "firstOffset": 10,
+            "durationSec": 10,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 8,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 16,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 20,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 21,
+        "raw": 8,
+        "historical": 5,
+        "merged": 3,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "active",
+          "alarms": 4,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:18",
+            "firstOffset": 10,
+            "durationSec": 11,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 9,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 17,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 21,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 22,
+        "raw": 8,
+        "historical": 5,
+        "merged": 3,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "active",
+          "alarms": 3,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:18",
+            "firstOffset": 10,
+            "durationSec": 12,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 10,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 18,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 22,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 23,
+        "raw": 8,
+        "historical": 5,
+        "merged": 3,
+        "recoveries": 0,
+        "active": 4,
+        "pulse": {
+          "mode": "active",
+          "alarms": 3,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:18",
+            "firstOffset": 10,
+            "durationSec": 13,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 11,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 19,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:00:00",
+            "last": "2026-05-18 10:00:00",
+            "firstOffset": 0,
+            "durationSec": 23,
+            "sourceLine": 2,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 24,
+        "raw": 9,
+        "historical": 5,
+        "merged": 3,
+        "recoveries": 1,
+        "active": 3,
+        "pulse": {
+          "mode": "active",
+          "alarms": 2,
+          "merges": 1
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:18",
+            "firstOffset": 10,
+            "durationSec": 14,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 12,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 20,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 25,
+        "raw": 9,
+        "historical": 5,
+        "merged": 3,
+        "recoveries": 1,
+        "active": 3,
+        "pulse": {
+          "mode": "active",
+          "alarms": 1,
+          "merges": 1
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:18",
+            "firstOffset": 10,
+            "durationSec": 15,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 13,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 21,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 26,
+        "raw": 9,
+        "historical": 5,
+        "merged": 3,
+        "recoveries": 1,
+        "active": 3,
+        "pulse": {
+          "mode": "active",
+          "alarms": 1,
+          "merges": 1
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:18",
+            "firstOffset": 10,
+            "durationSec": 16,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 14,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 22,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 27,
+        "raw": 9,
+        "historical": 5,
+        "merged": 3,
+        "recoveries": 1,
+        "active": 3,
+        "pulse": {
+          "mode": "active",
+          "alarms": 1,
+          "merges": 1
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:18",
+            "firstOffset": 10,
+            "durationSec": 17,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 15,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 23,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 28,
+        "raw": 12,
+        "historical": 8,
+        "merged": 3,
+        "recoveries": 1,
+        "active": 6,
+        "pulse": {
+          "mode": "active",
+          "alarms": 3,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:18",
+            "firstOffset": 10,
+            "durationSec": 18,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 2
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 16,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 0,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟42站断路器DL01",
+            "level": "严重",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 0,
+            "sourceLine": 13,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 24,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 29,
+        "raw": 18,
+        "historical": 14,
+        "merged": 3,
+        "recoveries": 1,
+        "active": 11,
+        "pulse": {
+          "mode": "active",
+          "alarms": 9,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 10,
+            "durationSec": 19,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 17,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 1,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 0,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟42站断路器DL01",
+            "level": "严重",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 1,
+            "sourceLine": 13,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 30,
+        "raw": 27,
+        "historical": 23,
+        "merged": 3,
+        "recoveries": 1,
+        "active": 20,
+        "pulse": {
+          "mode": "active",
+          "alarms": 18,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 10,
+            "durationSec": 20,
+            "sourceLine": 4,
+            "merged": 3,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 18,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 2,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 1,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 0,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 31,
+        "raw": 31,
+        "historical": 26,
+        "merged": 4,
+        "recoveries": 1,
+        "active": 23,
+        "pulse": {
+          "mode": "active",
+          "alarms": 22,
+          "merges": 1
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:31",
+            "firstOffset": 10,
+            "durationSec": 21,
+            "sourceLine": 4,
+            "merged": 4,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 19,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 3,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 2,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 1,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 32,
+        "raw": 40,
+        "historical": 34,
+        "merged": 5,
+        "recoveries": 1,
+        "active": 31,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 31,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:32",
+            "firstOffset": 10,
+            "durationSec": 22,
+            "sourceLine": 4,
+            "merged": 5,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 20,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 4,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 3,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 2,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 33,
+        "raw": 43,
+        "historical": 37,
+        "merged": 5,
+        "recoveries": 1,
+        "active": 34,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 34,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:32",
+            "firstOffset": 10,
+            "durationSec": 23,
+            "sourceLine": 4,
+            "merged": 5,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 21,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 5,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 4,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 3,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 34,
+        "raw": 48,
+        "historical": 42,
+        "merged": 5,
+        "recoveries": 1,
+        "active": 39,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 39,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:32",
+            "firstOffset": 10,
+            "durationSec": 24,
+            "sourceLine": 4,
+            "merged": 5,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 22,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 6,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 5,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 4,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 35,
+        "raw": 54,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 1,
+        "active": 45,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 45,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:32",
+            "firstOffset": 10,
+            "durationSec": 25,
+            "sourceLine": 4,
+            "merged": 5,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 23,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 7,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 6,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 5,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 36,
+        "raw": 54,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 1,
+        "active": 45,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 45,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:32",
+            "firstOffset": 10,
+            "durationSec": 26,
+            "sourceLine": 4,
+            "merged": 5,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 24,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 8,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 7,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 6,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 37,
+        "raw": 54,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 1,
+        "active": 45,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 45,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:32",
+            "firstOffset": 10,
+            "durationSec": 27,
+            "sourceLine": 4,
+            "merged": 5,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 25,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 9,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 8,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 7,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 38,
+        "raw": 54,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 1,
+        "active": 45,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 42,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:32",
+            "firstOffset": 10,
+            "durationSec": 28,
+            "sourceLine": 4,
+            "merged": 5,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 26,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 10,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 9,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 8,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 39,
+        "raw": 54,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 1,
+        "active": 45,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 36,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:10",
+            "last": "2026-05-18 10:00:32",
+            "firstOffset": 10,
+            "durationSec": 29,
+            "sourceLine": 4,
+            "merged": 5,
+            "windowGroups": 3
+          },
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 27,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 11,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 10,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 9,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 40,
+        "raw": 55,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 2,
+        "active": 44,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 27,
+          "merges": 2
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 28,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 12,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 11,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 10,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟30站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 10,
+            "sourceLine": 25,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 41,
+        "raw": 55,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 2,
+        "active": 44,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 23,
+          "merges": 1
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 29,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 13,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 12,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 11,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟30站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 11,
+            "sourceLine": 25,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 42,
+        "raw": 55,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 2,
+        "active": 44,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 14,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 30,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 14,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 13,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 12,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟30站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 12,
+            "sourceLine": 25,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 43,
+        "raw": 55,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 2,
+        "active": 44,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 11,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 31,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 15,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 14,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 13,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟30站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 13,
+            "sourceLine": 25,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 44,
+        "raw": 55,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 2,
+        "active": 44,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 6,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 32,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟02站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:28",
+            "last": "2026-05-18 10:00:28",
+            "firstOffset": 28,
+            "durationSec": 16,
+            "sourceLine": 11,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟27站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 15,
+            "sourceLine": 16,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 14,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟30站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 14,
+            "sourceLine": 25,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 45,
+        "raw": 64,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 11,
+        "active": 35,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 33,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 15,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟30站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 15,
+            "sourceLine": 25,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟34站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 15,
+            "sourceLine": 26,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟13站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:31",
+            "last": "2026-05-18 10:00:31",
+            "firstOffset": 31,
+            "durationSec": 14,
+            "sourceLine": 29,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 46,
+        "raw": 73,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 20,
+        "active": 26,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 34,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 16,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟30站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 16,
+            "sourceLine": 25,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟34站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 16,
+            "sourceLine": 26,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟13站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:31",
+            "last": "2026-05-18 10:00:31",
+            "firstOffset": 31,
+            "durationSec": 15,
+            "sourceLine": 29,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 47,
+        "raw": 81,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 28,
+        "active": 18,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 35,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟04站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 17,
+            "sourceLine": 20,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟30站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 17,
+            "sourceLine": 25,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟34站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 17,
+            "sourceLine": 26,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟14站断路器DL01",
+            "level": "危急",
+            "first": "2026-05-18 10:00:31",
+            "last": "2026-05-18 10:00:31",
+            "firstOffset": 31,
+            "durationSec": 16,
+            "sourceLine": 30,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 48,
+        "raw": 89,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 36,
+        "active": 10,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 36,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟34站保护装置PR02",
+            "level": "危急",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 18,
+            "sourceLine": 26,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟24站断路器DL01",
+            "level": "严重",
+            "first": "2026-05-18 10:00:29",
+            "last": "2026-05-18 10:00:29",
+            "firstOffset": 29,
+            "durationSec": 19,
+            "sourceLine": 15,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟10站断路器DL01",
+            "level": "严重",
+            "first": "2026-05-18 10:00:30",
+            "last": "2026-05-18 10:00:30",
+            "firstOffset": 30,
+            "durationSec": 18,
+            "sourceLine": 21,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "模拟12站断路器DL01",
+            "level": "严重",
+            "first": "2026-05-18 10:00:32",
+            "last": "2026-05-18 10:00:32",
+            "firstOffset": 32,
+            "durationSec": 16,
+            "sourceLine": 37,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 49,
+        "raw": 97,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 44,
+        "active": 2,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 37,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 45,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 50,
+        "raw": 97,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 44,
+        "active": 2,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 38,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 46,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 51,
+        "raw": 97,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 44,
+        "active": 2,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 39,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 47,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 52,
+        "raw": 97,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 44,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 40,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丙站母线",
+            "level": "一般",
+            "first": "2026-05-18 10:00:04",
+            "last": "2026-05-18 10:00:04",
+            "firstOffset": 4,
+            "durationSec": 48,
+            "sourceLine": 3,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 53,
+        "raw": 98,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 1,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 41,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 54,
+        "raw": 98,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 1,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 42,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 55,
+        "raw": 98,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 1,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 43,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 56,
+        "raw": 98,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 1,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 44,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 57,
+        "raw": 98,
+        "historical": 48,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 1,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 45,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 58,
+        "raw": 99,
+        "historical": 49,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 46,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:58",
+            "last": "2026-05-18 10:00:58",
+            "firstOffset": 58,
+            "durationSec": 0,
+            "sourceLine": 100,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 59,
+        "raw": 99,
+        "historical": 49,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 47,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:58",
+            "last": "2026-05-18 10:00:58",
+            "firstOffset": 58,
+            "durationSec": 1,
+            "sourceLine": 100,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 60,
+        "raw": 99,
+        "historical": 49,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 48,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:58",
+            "last": "2026-05-18 10:00:58",
+            "firstOffset": 58,
+            "durationSec": 2,
+            "sourceLine": 100,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 61,
+        "raw": 99,
+        "historical": 49,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 49,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:58",
+            "last": "2026-05-18 10:00:58",
+            "firstOffset": 58,
+            "durationSec": 3,
+            "sourceLine": 100,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 62,
+        "raw": 99,
+        "historical": 49,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 50,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:58",
+            "last": "2026-05-18 10:00:58",
+            "firstOffset": 58,
+            "durationSec": 4,
+            "sourceLine": 100,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 63,
+        "raw": 99,
+        "historical": 49,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 51,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:58",
+            "last": "2026-05-18 10:00:58",
+            "firstOffset": 58,
+            "durationSec": 5,
+            "sourceLine": 100,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      },
+      {
+        "second": 64,
+        "raw": 100,
+        "historical": 50,
+        "merged": 5,
+        "recoveries": 45,
+        "active": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 0
+        },
+        "leaders": [
+          {
+            "point": "清序乙站保护Ⅱ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:12",
+            "last": "2026-05-18 10:00:12",
+            "firstOffset": 12,
+            "durationSec": 52,
+            "sourceLine": 6,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序甲站保护Ⅰ",
+            "level": "危急",
+            "first": "2026-05-18 10:00:58",
+            "last": "2026-05-18 10:00:58",
+            "firstOffset": 58,
+            "durationSec": 6,
+            "sourceLine": 100,
+            "merged": 0,
+            "windowGroups": 1
+          },
+          {
+            "point": "清序丁站远动终端",
+            "level": "提示",
+            "first": "2026-05-18 10:01:04",
+            "last": "2026-05-18 10:01:04",
+            "firstOffset": 64,
+            "durationSec": 0,
+            "sourceLine": 101,
+            "merged": 0,
+            "windowGroups": 1
+          }
+        ]
+      }
+    ]
+  }
+}
