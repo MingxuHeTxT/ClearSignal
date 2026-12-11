@@ -1,0 +1,15 @@
+/materials/
+/node_modules/
+/dist/
+/coverage/
+/.cache/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+/data/private/
+/data/imports/
+/data/generated/
+/assets/raw/
+~$*
