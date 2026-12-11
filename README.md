@@ -1,12 +1,20 @@
 <div align="center">
-  <img src="public/clearsignal.svg" width="64" height="64" alt="清序标志" />
+  <img src="assets/brand/readme-cover.svg" alt="ClearSignal 清序 SCADA 告警治理" />
   <h1>清序 · ClearSignal</h1>
   <p><strong>SCADA 告警压缩与智能治理平台</strong></p>
   <p>把重复上报合并为一条可追溯的告警，保留需要处置的首报与恢复过程。</p>
   <p><code>React</code> · <code>TypeScript</code> · <code>Vite</code> · 本地计算</p>
 </div>
 
-![清序运行总览，显示常规模拟数据的统计、趋势、级别分布和信息流](assets/screenshots/phase-2/overview.png)
+[快速启动](#快速启动) · [三栏协同](#三栏协同) · [赛题验收](#赛题验收) · [功能预览](#功能预览) · [算法与文档](#算法与文档)
+
+## 三栏协同
+
+![三栏回放在告警风暴中同步展示原始上报、压缩处理过程和活动队列](assets/screenshots/phase-3/demo-storm-1440.png)
+
+同一模拟时间轴让原始告警、压缩处理与当前活动告警可同时核对。活动队列按级别优先，同级别按本轮首报时间排列。跨窗口时持续计时，收到唯一匹配的恢复后退出队列并保留历史。Signal Pulse 根据原始告警密度和当前最高级别活动给出聚合提示。
+
+[查看三栏协同试录（约 8 秒）](assets/previews/replay-pilot.gif) · [查看恢复与补位](assets/screenshots/phase-3/recovery-transition.png) · [打开生命周期抽屉截图](assets/screenshots/phase-3/lifecycle-drawer.png)
 
 ## 赛题验收
 
@@ -24,12 +32,12 @@
 
 | 页面 | 主要功能 |
 | --- | --- |
-| 运行总览 | 切换内置场景，查看真实指标、时间趋势、级别分布，联动时间片与信息流 |
-| 告警治理 | 本地 CSV 校验与预览、模拟数据生成、筛选与分页、原始记录追溯、CSV 导出 |
-| 场景回放 | 原始与压缩后同步播放，支持暂停、倍速、重置及时间轴定位 |
-| 规则配置 | 独立调整四级窗口，直接对比同一数据的默认结果和当前结果 |
+| [运行总览](assets/screenshots/phase-3/overview.png) | 场景切换、趋势、级别分布、时间片联动及 Signal Pulse |
+| [告警治理](assets/screenshots/phase-3/governance.png) | 本地 CSV 校验与预览、模拟数据生成、筛选、追溯与结果导出 |
+| [场景回放](assets/screenshots/phase-3/demo-storm-1920.png) | 三栏同步、优先队列、活动持续时间、恢复与再次触发 |
+| [规则配置](assets/screenshots/phase-3/rules.png) | 四级窗口、默认与调整前对比及真实窗口事件示例 |
 
-阶段截图还有 [风暴回放](assets/screenshots/phase-2/storm-replay.png)、[告警追溯](assets/screenshots/phase-2/trace.png) 和 [规则对比](assets/screenshots/phase-2/rules.png)。真实功能 GIF 将在界面稳定后按 [演示素材计划](docs/demo-capture.md) 录制。
+完整功能操作见 [使用手册](docs/user-guide.md)。最终素材按 [14 段演示计划](docs/demo-capture.md) 整理。
 
 ## 快速启动
 
@@ -41,6 +49,8 @@ npm run dev
 ```
 
 打开 [localhost:5173](http://localhost:5173/)。默认使用 200 条常规模拟数据。首次启动安装依赖，业务数据与计算留在浏览器。运行 `npm test`、`npm run typecheck` 和 `npm run build` 进行代码验证。
+
+进入「场景回放」，点击「载入三栏演示」和「播放」，可在约 32 秒内看到活动排队、风暴、恢复补位和再次告警。
 
 ## 算法与文档
 
@@ -55,7 +65,7 @@ flowchart LR
 | 目录 | 内容 |
 | --- | --- |
 | [开始使用](docs/user-guide.md) · [需求与验收](docs/requirements.md) | 场景、操作和长期交付标准 |
-| [架构](docs/architecture.md) · [算法](docs/algorithm.md) · [模拟数据](docs/data-generation.md) | 模块关系、窗口、恢复和复现参数 |
+| [架构](docs/architecture.md) · [算法](docs/algorithm.md) · [模拟数据](docs/data-generation.md) · [视觉规范](docs/design-system.md) | 模块关系、窗口、恢复、复现参数和品牌规范 |
 | [实验](docs/experiments.md) · [测试](docs/testing.md) | 实际结果、浏览器回归与已知限制 |
 | [开发记录](docs/ai-development.md) · [变更日志](CHANGELOG.md) · [项目进度](PROGRESS.md) | 可验证的 Git 里程碑、AI 辅助内容和当前阶段 |
 | [汇报材料](deliverables/README.md) · [演示素材清单](docs/demo-capture.md) | 现场素材和最终交付索引 |

@@ -9,4 +9,5 @@
 - 以 `docs/requirements.md` 为长期验收依据。常规运行是默认模拟场景，告警风暴用于演示，标准赛题用于准确性验收，压力数据按需生成。界面明确显示来源，大数据表格分页、图表聚合。
 - 按阶段调用实际安装的相关技能。前端以 Build Web Apps、Data Visualization 与 Browser / Playwright 为主，网站稳定后再制作汇报材料。
 - README 是 GitHub 产品主页，以相对链接导航手册、实验和开发记录。每个真实功能里程碑更新 `CHANGELOG.md` 与 `PROGRESS.md`，在 `docs/ai-development.md` 留下可核验的决策、反馈、技能和测试证据。
-- 保留阶段性真实截图。最终视觉稳定后按 `docs/demo-capture.md` 统一录制约 8–10 个真实功能 GIF，优先复用可脚本化的浏览器操作。
+- 明确区分原始事件、历史压缩组和当前活动生命周期。回放三栏和 Signal Pulse 共用观察时钟。跨窗沿用本轮首报，只有唯一匹配的恢复信号结束活动状态。
+- 视觉与动效规范见 `docs/design-system.md`。保留阶段性真实截图，阶段四按 `docs/demo-capture.md` 录制约 12–14 段真实功能 GIF，复用已验证的浏览器操作脚本。
