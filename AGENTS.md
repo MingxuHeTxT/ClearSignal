@@ -10,4 +10,5 @@
 - 按阶段调用实际安装的相关技能。前端以 Build Web Apps、Data Visualization 与 Browser / Playwright 为主，网站稳定后再制作汇报材料。
 - README 是 GitHub 产品主页，以相对链接导航手册、实验和开发记录。每个真实功能里程碑更新 `CHANGELOG.md` 与 `PROGRESS.md`，在 `docs/ai-development.md` 留下可核验的决策、反馈、技能和测试证据。
 - 明确区分原始事件、历史压缩组和当前活动生命周期。回放三栏和 Signal Pulse 共用观察时钟。跨窗沿用本轮首报，只有唯一匹配的恢复信号结束活动状态。
-- 视觉与动效规范见 `docs/design-system.md`。保留阶段性真实截图，阶段四按 `docs/demo-capture.md` 录制约 12–14 段真实功能 GIF，复用已验证的浏览器操作脚本。
+- 视觉与动效规范见 `docs/design-system.md`。保留阶段性真实截图和 `docs/demo-capture.md` 索引，修复后优先重录受影响的真实 GIF。
+- 实验、README 和汇报使用 `data/results/phase4-experiments.json` 的同一证据快照。复测优先另存文件，避免让已发布的实验数字失去对应来源。

@@ -29,3 +29,26 @@
 | 对照已有画面统一信息层级，再在真实浏览器复查 | [阶段二基线](../assets/screenshots/phase-2/) · [阶段三截图](../assets/screenshots/phase-3/) |
 | 通过代码审查与回归检验交互并保留事实证据 | [验收](testing.md) · [变更记录](../CHANGELOG.md) |
 | 使用固定种子的真实页面生成演示素材 | [录制流程](demo-capture.md) · [汇报索引](../deliverables/README.md) |
+
+## 阶段四 · 从运行证据到展示材料
+
+用户明确了本阶段的使用者与交付口径，提出 12–14 个独立功能 GIF、四档同批窗口对比、活动专项、可编辑 PPTX 和逐页讲稿。沿用阶段三的品牌与网站版本，AI 补充本地实验、浏览器采集、可编辑图文和资料组织，汇报中保留赛题原有结果及辅助关注的业务边界。
+
+```mermaid
+flowchart LR
+    A[用户定义业务和交付范围] --> B[核心算法与标准样例验收]
+    B --> C[网站与固定种子回放]
+    C --> D[三栏协同和Signal Pulse]
+    D --> E[结构化实验与真实浏览器录制]
+    E --> F[README / 使用手册 / PPTX / Word]
+    F --> G[本地复验与阶段五交接]
+```
+
+| 决策或证据 | 本轮做法 |
+| --- | --- |
+| 多处使用同一数字 | 在 Node.js 跑固定输入，逐行对照官方 CSV，并冻结 [实验 JSON](../data/results/phase4-experiments.json)。图表和汇报读取同一批结果。用 Data Visualization 指导 Matplotlib 图表的编码、轴与标注。实验提交为 `d3bdc88`。 |
+| 真实动态素材 | 以阶段三浏览器用例中的定位器、真实本地上传、播放和导出动作录制，保留资产索引与可复用入口。[录制流程](demo-capture.md) |
+| 面向汇报读者 | 使用本地 Presentations 和 Documents 工作流编排可编辑文件。内容依次介绍核心赛题、完整业务路径、三栏模型、实测限制与人机协作。[汇报索引](../deliverables/README.md) |
+| README 端的发布边界 | 在本地用相对链接、主题中性的品牌画布和 GitHub 支持的 Markdown、HTML、Mermaid 完成展示。以本地预览与引用检查确认交付范围。[GitHub Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) · [GitHub Mermaid](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) |
+
+关键人机协同案例仍可由前后画面核对。用户指出旧的“压缩后信息流”实际展示算法处理，并提出独立的活动列表、等级与首报联合排序和持续时间。AI 将累计历史组、活动状态和原始事件建模为各自可检查的结果。用户提出舒适的单行冒泡，AI 补全了信息优先级、观察时钟、风暴滞回、暂停与减少动画。[阶段二双栏](../assets/screenshots/phase-2/storm-replay.png) · [阶段三三栏](../assets/screenshots/phase-3/demo-storm-1920.png)

@@ -1,32 +1,33 @@
-# 演示素材清单
+# 完整演示素材
 
-阶段三保存 [真实界面截图](../assets/screenshots/phase-3/) 和 [三栏回放试录](../assets/previews/replay-pilot.gif)。阶段四集中制作 12–14 段最终 GIF，每段建议约 6–12 秒。窗口示例与规则调整可共用一段。
+以下 14 段均采集自本地运行的网站。同一套截图及 GIF 用于项目主页、使用手册和汇报。标准赛题采用原始样例，风暴与活动队列采用标明来源的固定种子虚构模拟。规则短片合并了窗口示例，以便直接用同一批输入比较窗口。
 
-| 文件名 | 录制起点与操作 | 成功帧 |
+| 片段 | 核心操作与观察点 | 适合位置 |
 | --- | --- | --- |
-| `showcase.gif` | 由总览进入治理，再进入三栏演示 | 场景指标、信号状态与三栏协同 |
-| `overview.gif` | 常规总览，点击级别并移动时间片 | 趋势、分桶读数和信息流联动 |
-| `scenario-switch.gif` | 常规运行 → 标准赛题 → 告警风暴 | 来源和统计同步变化 |
-| `csv-import.gif` | 用标准样例打开预览，再应用 | 显示 15 条预览与 6 条压缩结果 |
-| `alarm-storm.gif` | 三栏演示进入密集片段，展示同一时点三栏 | 原始输入、处理与活动数各自变化 |
-| `recovery-lifecycle.gif` | 三栏演示观察 40 秒恢复、58 秒重触发 | 原队列退出、次位补位及新一轮首报 |
-| `rule-config.gif` | 标准赛题，危急窗口由 5 改为 0 再恢复，切换窗口示例 | 6→7→6，窗口边界有真实事件定位 |
-| `data-generator.gif` | 生成自定义模拟并检查参数 | 场站、种子和计数可复核 |
-| `alarm-trace.gif` | 打开观察时点的活动生命周期和关联组 | 源行、首报、重复、跨窗口及恢复时间可查 |
-| `export-results.gif` | 筛选危急告警后导出 | 下载提示与实际 CSV 对应 |
-| `signal-pulse.gif` | 总览控制普通提示，切到有危急活动的时间片 | 单行消息上浮、暂停及重点抢占 |
-| `storm-transition.gif` | 三栏演示经过前段、密集区及退出区 | 平稳、活跃、风暴到回落，危急仍保留 |
-| `priority-queue.gif` | 甲站与乙站危急告警先后出现，甲站后来恢复 | 重复不移动排序，恢复后乙站补位 |
-| `alarm-duration.gif` | 观察甲站跨窗持续、暂停和再触发 | 暂停冻结，新的生命周期重新计时 |
+| [综合演示](../assets/demo/showcase.gif) | 浏览总览、治理、回放与规则，看到端到端结果 | README，汇报备用 |
+| [运行总览](../assets/demo/overview.gif) | 点选级别和时间片，观察趋势与信息流联动 | 使用手册 |
+| [场景切换](../assets/demo/scenario-switch.gif) | 常规、标准赛题与风暴依次切换，来源与计数同步 | 使用手册 |
+| [CSV 导入](../assets/demo/csv-import.gif) | 打开实际文件，核对 15 条预览并压缩为 6 条 | 使用手册 |
+| [告警风暴](../assets/demo/alarm-storm.gif) | 同一时钟下查看三栏、合并数与活动优先队列 | README，PPT |
+| [恢复生命周期](../assets/demo/recovery-lifecycle.gif) | 甲站 40 秒恢复、乙站补位、甲站 58 秒再次告警 | README，PPT |
+| [规则与窗口](../assets/demo/rule-config.gif) | 调整危急窗口，对比 6→7→6 并查看真实事件标尺 | README，使用手册 |
+| [模拟生成](../assets/demo/data-generator.gif) | 修改参数、应用并查看数据来源 | 使用手册 |
+| [告警追溯](../assets/demo/alarm-trace.gif) | 打开生命周期、关联历史组和源行历史 | 使用手册，汇报备用 |
+| [结果导出](../assets/demo/export-results.gif) | 筛选并触发真实下载 | 使用手册 |
+| [Signal Pulse](../assets/demo/signal-pulse.gif) | 浏览使用提示、暂停并观察危急内容抢占 | README，PPT |
+| [风暴状态切换](../assets/demo/storm-transition.gif) | 平稳、活跃、风暴、回落，危急活动保持可见 | 专项实验，汇报备用 |
+| [活动优先队列](../assets/demo/priority-queue.gif) | 多级先后进队、同级首报顺序、恢复后补位 | 专项实验，汇报备用 |
+| [持续时间](../assets/demo/alarm-duration.gif) | 跨窗口沿用首报，暂停时冻结，重触发从新时点计时 | 使用手册，汇报备用 |
 
-## 可复用流程
+## 复现与更新
 
-先启动 `npm run dev`。用 Playwright 操作真实时间轴，固定 1440×900 和种子，输出带模式、时刻和帧序的 `frames.json`。有 Pillow 的 Python 可统一编码，默认输出 1080×675。试录用时间轴采样以便复现，最终呈现动效的片段可在同一视口用浏览器播放并保留完整过渡。
+完整 [编码清单](../assets/demo/manifest.json) 记录帧数、时长、分辨率及体积。综合片段为 18.48 秒，其余为 7.20–11.45 秒，单个最大约 1.44 MB。录制指针为辅助标记。界面、结果和动态状态均取自真实运行。
+
+启动 `npm run dev` 后，用本机 Chrome、Playwright 和 Python Pillow 录制。`scripts/capture-demo.mjs` 复用已验证的页面定位器及真实时间轴操作。使用固定 1440×900 的浏览器窗口，编码为 1152×720，便于 Markdown 和幻灯片共用。回放跨时刻部分通过实际页面时间轴采样，动作和过渡片段保留变化帧。
 
 ```powershell
-npm run capture:replay
-python scripts/encode-preview.py artifacts/capture/alarm-storm assets/previews/replay-pilot.gif
-node scripts/capture-replay.mjs recovery-lifecycle
+node scripts/capture-demo.mjs alarm-storm
+python scripts/encode-preview.py artifacts/capture/final/alarm-storm assets/demo/alarm-storm.gif --width 1152
 ```
 
-脚本另支持 `signal-pulse`、`priority-queue`。阶段四可复用 `scripts/replay-actions.mjs` 的定位方法及 `scripts/browser-smoke.mjs` 的导入、筛选、参数变更与导出操作。录制先确认断言，再审查可读性与首尾帧。README 只放核心预览，汇报索引集中管理其余素材。
+批量复现可运行 `node scripts/capture-demo.mjs`，再运行 `python scripts/encode-preview.py artifacts/capture/final assets/demo --width 1152 --batch`。原始帧留在 Git 忽略的 `artifacts/`。阶段三 [试录素材](../assets/previews/replay-pilot.gif) 独立保留，作为流程验证证据。

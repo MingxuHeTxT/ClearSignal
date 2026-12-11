@@ -1,0 +1,145 @@
+{
+  "clips": [
+    {
+      "file": "alarm-duration.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 10630,
+      "frames": 23,
+      "bytes": 320160,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    },
+    {
+      "file": "alarm-storm.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 7700,
+      "frames": 27,
+      "bytes": 793699,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    },
+    {
+      "file": "alarm-trace.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 8100,
+      "frames": 4,
+      "bytes": 437690,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    },
+    {
+      "file": "csv-import.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 7750,
+      "frames": 4,
+      "bytes": 212453,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    },
+    {
+      "file": "data-generator.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 9200,
+      "frames": 5,
+      "bytes": 261362,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    },
+    {
+      "file": "export-results.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 7200,
+      "frames": 3,
+      "bytes": 75913,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    },
+    {
+      "file": "overview.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 9170,
+      "frames": 17,
+      "bytes": 134804,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    },
+    {
+      "file": "priority-queue.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 10810,
+      "frames": 26,
+      "bytes": 452578,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    },
+    {
+      "file": "recovery-lifecycle.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 10350,
+      "frames": 24,
+      "bytes": 411055,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    },
+    {
+      "file": "rule-config.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 9250,
+      "frames": 5,
+      "bytes": 144865,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    },
+    {
+      "file": "scenario-switch.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 7400,
+      "frames": 3,
+      "bytes": 125756,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    },
+    {
+      "file": "showcase.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 18480,
+      "frames": 30,
+      "bytes": 984112,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    },
+    {
+      "file": "signal-pulse.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 11450,
+      "frames": 27,
+      "bytes": 186400,
+      "sourceWidth": 1440,
+      "sourceHeight": 900,
+      "pulseTransitionFrames": 19
+    },
+    {
+      "file": "storm-transition.gif",
+      "width": 1152,
+      "height": 720,
+      "durationMs": 10390,
+      "frames": 46,
+      "bytes": 1444044,
+      "sourceWidth": 1440,
+      "sourceHeight": 900
+    }
+  ]
+}
