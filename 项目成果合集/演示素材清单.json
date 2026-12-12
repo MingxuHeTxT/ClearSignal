@@ -1,0 +1,488 @@
+{
+  "version": "1.2.0",
+  "clips": [
+    {
+      "id": "showcase",
+      "name": "01_平台综合演示",
+      "scene": "常规与完整演练",
+      "slide": 5,
+      "gif": "01_平台综合演示.gif",
+      "gifBytes": 4737813,
+      "mp4": "01_平台综合演示.mp4",
+      "mp4Bytes": 3460462,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "28.240000"
+        }
+      }
+    },
+    {
+      "id": "overview",
+      "name": "02_运行总览与级别筛选",
+      "scene": "常规运行",
+      "slide": 6,
+      "gif": "02_运行总览与级别筛选.gif",
+      "gifBytes": 1437309,
+      "mp4": "02_运行总览与级别筛选.mp4",
+      "mp4Bytes": 828904,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "7.920000"
+        }
+      }
+    },
+    {
+      "id": "scenario-switch",
+      "name": "03_多场景切换",
+      "scene": "常规、风暴与赛题",
+      "slide": 6,
+      "gif": "03_多场景切换.gif",
+      "gifBytes": 2281036,
+      "mp4": "03_多场景切换.mp4",
+      "mp4Bytes": 1367131,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "9.200000"
+        }
+      }
+    },
+    {
+      "id": "signal-pulse",
+      "name": "04_平稳期知识轮播",
+      "scene": "完整演练",
+      "slide": 7,
+      "gif": "04_平稳期知识轮播.gif",
+      "gifBytes": 1050248,
+      "mp4": "04_平稳期知识轮播.mp4",
+      "mp4Bytes": 338634,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "11.960000"
+        }
+      }
+    },
+    {
+      "id": "storm-transition",
+      "name": "05_从平稳到风暴回落",
+      "scene": "完整演练",
+      "slide": 7,
+      "gif": "05_从平稳到风暴回落.gif",
+      "gifBytes": 3656897,
+      "mp4": "05_从平稳到风暴回落.mp4",
+      "mp4Bytes": 2311954,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "19.200000"
+        }
+      }
+    },
+    {
+      "id": "csv-import",
+      "name": "06_CSV校验与导入",
+      "scene": "合成异常与标准赛题",
+      "slide": 12,
+      "gif": "06_CSV校验与导入.gif",
+      "gifBytes": 1304683,
+      "mp4": "06_CSV校验与导入.mp4",
+      "mp4Bytes": 640192,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "7.600000"
+        }
+      }
+    },
+    {
+      "id": "data-generator",
+      "name": "07_固定种子模拟生成",
+      "scene": "自定义240条",
+      "slide": 12,
+      "gif": "07_固定种子模拟生成.gif",
+      "gifBytes": 1101464,
+      "mp4": "07_固定种子模拟生成.mp4",
+      "mp4Bytes": 526530,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "6.280000"
+        }
+      }
+    },
+    {
+      "id": "alarm-storm",
+      "name": "08_告警风暴三栏回放",
+      "scene": "完整演练",
+      "slide": 8,
+      "gif": "08_告警风暴三栏回放.gif",
+      "gifBytes": 2618920,
+      "mp4": "08_告警风暴三栏回放.mp4",
+      "mp4Bytes": 1972542,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "11.720000"
+        }
+      }
+    },
+    {
+      "id": "priority-queue",
+      "name": "09_优先排序与恢复补位",
+      "scene": "完整演练",
+      "slide": 9,
+      "gif": "09_优先排序与恢复补位.gif",
+      "gifBytes": 1941519,
+      "mp4": "09_优先排序与恢复补位.mp4",
+      "mp4Bytes": 961238,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "13.400000"
+        }
+      }
+    },
+    {
+      "id": "duration",
+      "name": "10_活动持续时间与暂停",
+      "scene": "完整演练",
+      "slide": 9,
+      "gif": "10_活动持续时间与暂停.gif",
+      "gifBytes": 2754510,
+      "mp4": "10_活动持续时间与暂停.mp4",
+      "mp4Bytes": 1495539,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "13.640000"
+        }
+      }
+    },
+    {
+      "id": "recovery-lifecycle",
+      "name": "11_恢复退出与重新触发",
+      "scene": "完整演练",
+      "slide": 9,
+      "gif": "11_恢复退出与重新触发.gif",
+      "gifBytes": 2182781,
+      "mp4": "11_恢复退出与重新触发.mp4",
+      "mp4Bytes": 1115931,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "11.720000"
+        }
+      }
+    },
+    {
+      "id": "signal-timeline",
+      "name": "12_动态脉冲轴与拖动追溯",
+      "scene": "完整演练",
+      "slide": 10,
+      "gif": "12_动态脉冲轴与拖动追溯.gif",
+      "gifBytes": 7020274,
+      "mp4": "12_动态脉冲轴与拖动追溯.mp4",
+      "mp4Bytes": 5158974,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "33.000000"
+        }
+      }
+    },
+    {
+      "id": "recovery-flow",
+      "name": "13_有效恢复与生命周期",
+      "scene": "完整演练",
+      "slide": 9,
+      "gif": "13_有效恢复与生命周期.gif",
+      "gifBytes": 1696066,
+      "mp4": "13_有效恢复与生命周期.mp4",
+      "mp4Bytes": 907750,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "9.240000"
+        }
+      }
+    },
+    {
+      "id": "controls",
+      "name": "14_回放倍速定位与重置",
+      "scene": "完整演练",
+      "slide": 8,
+      "gif": "14_回放倍速定位与重置.gif",
+      "gifBytes": 1398385,
+      "mp4": "14_回放倍速定位与重置.mp4",
+      "mp4Bytes": 749971,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "10.840000"
+        }
+      }
+    },
+    {
+      "id": "rule-config",
+      "name": "15_分级窗口调整与比较",
+      "scene": "常规运行",
+      "slide": 11,
+      "gif": "15_分级窗口调整与比较.gif",
+      "gifBytes": 1464401,
+      "mp4": "15_分级窗口调整与比较.mp4",
+      "mp4Bytes": 868330,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "6.280000"
+        }
+      }
+    },
+    {
+      "id": "windows",
+      "name": "16_时间窗口边界可视化",
+      "scene": "标准赛题",
+      "slide": 11,
+      "gif": "16_时间窗口边界可视化.gif",
+      "gifBytes": 861442,
+      "mp4": "16_时间窗口边界可视化.mp4",
+      "mp4Bytes": 112762,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "9.800000"
+        }
+      }
+    },
+    {
+      "id": "alarm-trace",
+      "name": "17_历史组与原始事件追溯",
+      "scene": "标准赛题",
+      "slide": 12,
+      "gif": "17_历史组与原始事件追溯.gif",
+      "gifBytes": 901749,
+      "mp4": "17_历史组与原始事件追溯.mp4",
+      "mp4Bytes": 393652,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "6.640000"
+        }
+      }
+    },
+    {
+      "id": "trend",
+      "name": "18_趋势图与信息流联动",
+      "scene": "常规运行",
+      "slide": 6,
+      "gif": "18_趋势图与信息流联动.gif",
+      "gifBytes": 824129,
+      "mp4": "18_趋势图与信息流联动.mp4",
+      "mp4Bytes": 216233,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "7.840000"
+        }
+      }
+    },
+    {
+      "id": "export-results",
+      "name": "19_筛选与导出",
+      "scene": "标准赛题",
+      "slide": 12,
+      "gif": "19_筛选与导出.gif",
+      "gifBytes": 1216401,
+      "mp4": "19_筛选与导出.mp4",
+      "mp4Bytes": 692685,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "5.720000"
+        }
+      }
+    },
+    {
+      "id": "workflow",
+      "name": "20_导入调参追溯与导出",
+      "scene": "标准赛题",
+      "slide": 12,
+      "gif": "20_导入调参追溯与导出.gif",
+      "gifBytes": 2189956,
+      "mp4": "20_导入调参追溯与导出.mp4",
+      "mp4Bytes": 1039862,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "13.960000"
+        }
+      }
+    },
+    {
+      "id": "governance-priority",
+      "name": "21_治理页活动告警队列",
+      "scene": "完整演练",
+      "slide": 5,
+      "gif": "21_治理页活动告警队列.gif",
+      "gifBytes": 1037650,
+      "mp4": "21_治理页活动告警队列.mp4",
+      "mp4Bytes": 462295,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "5.960000"
+        }
+      }
+    }
+  ]
+}

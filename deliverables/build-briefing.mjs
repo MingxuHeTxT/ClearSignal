@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import os from 'node:os'
@@ -22,7 +23,7 @@ const { defineLayoutSlot, fillLayoutSlot, addSlideNumber } = await import(pathTo
 const { finalizePresentation, makeSpeakerNotesParagraphs } = await import(pathToFileURL(path.join(toolsDir, 'artifact_tool_utils.mjs')).href)
 
 const exam = JSON.parse(await fs.readFile(path.join(root, 'data', 'results', 'phase6-experiments.json'), 'utf8'))
-const output = process.argv[2] ? path.resolve(process.argv[2]) : path.join(here, 'clearsignal-briefing.pptx')
+const output = process.argv[2] ? path.resolve(process.argv[2]) : path.join(root,'项目成果合集','01_项目汇报','清序·告警压缩与智能治理平台.pptx')
 const work = path.join(root, 'artifacts', 'briefing')
 await fs.mkdir(work, { recursive: true })
 await fs.mkdir(path.dirname(output), { recursive: true })
@@ -49,19 +50,23 @@ const font = (size, options = {}) => ({
 const stroke = (fill = C.line, width = 1, style = 'solid') => ({ style, fill, width })
 
 const titles = [
-  '清序 ClearSignal\n让告警回归有序',
-  '告警风暴让重点异常难以辨认',
-  '从赛题要求到本地工作台',
-  '首报窗口与恢复匹配',
-  '四个页面串起完整使用流程',
-  '同一时点看清三种告警状态',
-  '危急优先与活动生命周期',
-  '从一根告警柱追溯到原始上报',
-  '同批数据验证规则与压缩效果',
-  '从人工构想到团队协作交付',
-  '清序的适用边界与下一步',
+  "清序 ClearSignal\n让告警回归有序",
+  "告警风暴中，哪些异常仍在持续？",
+  "从原始上报到可追溯的压缩结果",
+  "首报决定窗口，恢复结束本轮活动",
+  "四个页面完成一次告警治理",
+  "从总量定位到异常时段",
+  "平稳时轮播，异常时优先提示",
+  "同一时刻，三栏分别回答三个问题",
+  "重复上报不重置活动时长",
+  "从一根告警柱追溯到原始上报",
+  "调整窗口后，用同一批数据复算",
+  "从导入校验到结果导出",
+  "标准赛题的六行输出逐条一致",
+  "六个场景验证压缩效果和适用范围",
+  "业务判断如何变成可验证的功能",
+  "让重复上报更少，让活动异常可查"
 ]
-
 const presentation = Presentation.create({ slideSize: { width: W, height: H } })
 presentation.theme.defaultFont = family
 presentation.theme.colorScheme = {
@@ -150,7 +155,7 @@ function notes(slide, cues, sources) {
   slide.speakerNotes.text = makeSpeakerNotesParagraphs({ cues, sources })
 }
 async function screenshot(slide, filename, alt, x, y, w, h, crop) {
-  const file = path.join(root, 'assets', 'screenshots', 'phase-6', filename)
+  const file = path.join(root, '项目成果合集', '04_产品界面截图', filename)
   const image = sharp(file)
   const pipeline = crop ? image.extract(crop) : image
   const jpeg = await pipeline.jpeg({ quality: 96, chromaSubsampling: '4:4:4' }).toBuffer()
@@ -158,7 +163,7 @@ async function screenshot(slide, filename, alt, x, y, w, h, crop) {
   return slide.images.add({ blob: jpeg, contentType: 'image/jpeg', position: pos(x, y, w, h), alt, fit: 'contain' })
 }
 async function animation(slide, filename, alt, x, y, w, h) {
-  const file = path.join(root, 'assets', 'demo', 'v1.1', filename)
+  const file = path.join(root, '项目成果合集', '02_功能演示GIF', filename)
   const bytes = await fs.readFile(file)
   box(slide, `${alt}边框`, x - 1, y - 1, w + 2, h + 2)
   slide.images.add({ blob: bytes, contentType: 'image/gif', position: pos(x, y, w, h), alt, fit: 'contain' })
@@ -181,13 +186,13 @@ const pct = (value, decimals = 2) => `${(value * 100).toFixed(decimals)}%`
   box(slide, '产品画面承托', 610, 145, 617, 431, C.white, null, 22)
   slide.images.add({ blob: brandLogo, contentType: 'image/png', alt: '清序标志', position: pos(X, 135, 66, 66) })
   fillLayoutSlot(slide, coverTitle, titles[0])
-  text(slide, 'Subtitle', 'SCADA 告警压缩与治理工作台 V1.1', X, 410, 485, 43, 19, { color: C.sub })
+  text(slide, 'Subtitle', 'SCADA 告警压缩与治理工作台 V1.2', X, 410, 485, 43, 19, { color: C.sub })
   label(slide, '赛题验收与本地模拟演示', X, 575, 450, 28)
-  await screenshot(slide, 'overview.png', '运行总览实际画面', 625, 172, 585, 365,
+  await screenshot(slide, '01_运行总览.png', '运行总览实际画面', 625, 172, 585, 365,
     { left: 0, top: 0, width: 1440, height: 900 })
   label(slide, '运行总览  /  虚构模拟数据', 627, 540, 560, 24)
   notes(slide, ['从一条持续异常开始讲。减少重复上报之后，值班人员仍要判断眼下哪些异常值得先看。'],
-    ['assets/screenshots/phase-6/overview.png；常规运行，种子 20260425', 'docs/requirements.md；项目目标与数据范围'])
+    ['项目成果合集/04_产品界面截图/01_运行总览.png；常规运行，种子 20260425', 'docs/requirements.md；项目目标与数据范围'])
 }
 
 // 02 / 背景
@@ -200,11 +205,11 @@ const pct = (value, decimals = 2) => `${(value * 100).toFixed(decimals)}%`
   text(slide, '同批事件的组成', `${formatInt(stats.alarmEvents)} 条告警 · ${stats.recoveryEvents} 条恢复`, X + 3, 326, 420, 35, 16, { color: C.sub })
   line(slide, '场景规模与业务问题分隔', X, 395, 416, 395)
   text(slide, '值班人员关注的问题', '完成去重后，\n哪些异常仍要优先看？', X, 432, 410, 98, 25, { bold: true })
-  await screenshot(slide, 'storm-replay.png', '告警风暴原始信息流和压缩处理截图', 498, 193, 714, 421,
+  await screenshot(slide, '03_告警风暴回放.png', '告警风暴原始信息流和压缩处理截图', 498, 193, 714, 421,
     { left: 247, top: 61, width: 1640, height: 967 })
   notes(slide, ['这里的 1,800 条是完整的模拟风暴样本，另有一组专门用来展示生命周期的短场景。先说明重复占据视野如何增加寻找当前异常的工作。'],
     ['data/results/phase6-experiments.json；scenarios[storm].results.default',
-      'assets/screenshots/phase-6/storm-replay.png；告警风暴实录'])
+      '项目成果合集/04_产品界面截图/03_告警风暴回放.png；告警风暴实录'])
 }
 
 // 03 / 任务与架构
@@ -280,137 +285,246 @@ const pct = (value, decimals = 2) => `${(value * 100).toFixed(decimals)}%`
     ['docs/algorithm.md；窗口、恢复与活动生命周期', 'src/web/replay-demo.ts；甲站事件 10、11、14、15、18 秒'])
 }
 
-// 05 / 四页与操作
-{
-  const slide = body(5, '从选场景或导入 CSV，到观察、调参、回查和导出',
-    '来源  清序实际界面，常规运行与三栏协同虚构模拟')
-  const pages = [
-    ['运行总览', '看压缩率、趋势和时段分布。', 'overview.png', { left: 218, top: 82, width: 1196, height: 725 }],
-    ['告警治理', '关注活动告警，筛选并追溯。', 'governance-priority-1440.png', { left: 218, top: 82, width: 1196, height: 725 }],
-    ['场景回放', '控时间和倍速，观察三栏联动。', 'demo-storm-1440.png', { left: 218, top: 82, width: 1196, height: 725 }],
-    ['规则配置', '调分级窗口，对照同批数据。', 'rules.png', { left: 218, top: 82, width: 1196, height: 725 }],
+const movieSlides = new Map()
+const kit = path.join(root, '项目成果合集')
+const clips = JSON.parse(await fs.readFile(path.join(kit, '演示素材清单.json'), 'utf8')).clips
+const stories = [
+ [
+  5,
+  1,
+  "mp4",
+  16,
+  "运行总览先看规模，告警治理查记录，场景回放看过程，规则配置复核参数",
+  "常规运行与完整演练",
+  [
+   [
+    "先看来源",
+    "切换赛题、模拟或导入场景，核对运行总览的统计口径。"
+   ],
+   [
+    "再查异常",
+    "治理页左侧查历史组，右侧看截至数据末尾仍活动的异常。"
+   ],
+   [
+    "最后验证",
+    "在回放中核对处理过程，调整窗口后再比较结果。"
+   ]
   ]
-  for (const [i, [name, detail, file, crop]] of pages.entries()) {
-    const x = X + (i % 2) * 583
-    const y = 184 + Math.floor(i / 2) * 190
-    await screenshot(slide, file, `${name}实际界面`, x, y, 259, 157, crop)
-    heading(slide, name, x + 281, y + 27, 279, 39, 19)
-    text(slide, `${name}动作`, detail, x + 281, y + 78, 278, 39, 14, { color: C.sub })
+ ],
+ [
+  6,
+  18,
+  "gif",
+  0,
+  "只看整批压缩率容易漏掉短时集中上报。选择趋势图上的一个时间片，再核对下方事件",
+  "常规运行，种子 20260425",
+  [
+   [
+    "200 条原始事件",
+    "137 条告警、63 条恢复，默认窗口保留 96 个历史组。"
+   ],
+   [
+    "按级别缩小范围",
+    "点击级别条，趋势和原始事件流只看所选级别。"
+   ],
+   [
+    "按时间核实细节",
+    "蓝虚线为原始事件，绿实线为压缩结果。选中分桶查看源行。"
+   ]
+  ]
+ ],
+ [
+  7,
+  5,
+  "gif",
+  0,
+  "Signal Pulse 根据最近 10 个模拟秒内的告警量切换状态，优先呈现仍需关注的异常",
+  "完整演练，种子 20261212",
+  [
+   [
+    "0–23 秒　平稳",
+    "单行轮播知识、操作和业务提示，可暂停或手动切换。"
+   ],
+   [
+    "31 秒活跃，46 秒风暴",
+    "近 10 秒达到 5 条转活跃，达到 30 条聚合提示，避免刷屏。"
+   ],
+   [
+    "87 秒　密度回落",
+    "低于退出阈值持续 10 秒才降级。尚未恢复的危急提示仍有优先权。"
+   ]
+  ]
+ ],
+ [
+  8,
+  8,
+  "mp4",
+  7,
+  "回放共享模拟时钟。暂停、倍速和跳转同步作用于事件、压缩决策和活动队列",
+  "完整演练，观察第 39 秒起的密集上报",
+  [
+   [
+    "左栏　收到什么",
+    "逐条呈现原始告警与恢复信号，保留事件时间和测点。"
+   ],
+   [
+    "中栏　如何处理",
+    "说明首报保留、窗口内合并、跨窗开组及恢复匹配原因。"
+   ],
+   [
+    "右栏　还要看什么",
+    "只排列当前活动的异常。第 78 秒累计 33 个历史组，活动仅 6 轮。"
+   ]
+  ]
+ ],
+ [
+  9,
+  11,
+  "mp4",
+  4,
+  "危急、严重、一般、提示依次排列。同级按本轮首报先后排序，持续时间从首报算起",
+  "完整演练，甲站保护Ⅰ与乙站保护Ⅱ",
+  [
+   [
+    "77 秒　甲站持续 53 秒",
+    "甲站从第 24 秒到现在跨了 7 个历史组，仍是同一轮异常。"
+   ],
+   [
+    "78 秒　乙站补位",
+    "甲站收到唯一匹配的恢复，退出队列。历史记录继续保留。"
+   ],
+   [
+    "95 秒　甲站重新触发",
+    "新一轮从零计时。查看或确认告警不会触发恢复。"
+   ]
+  ]
+ ],
+ [
+  10,
+  12,
+  "mp4",
+  20,
+  "Signal Timeline 从左累积有效告警片，跳过空闲和纯恢复时段。真实时间标在柱下",
+  "完整演练，169 条告警分布在 41 个有效秒",
+  [
+   [
+    "悬浮查看测点",
+    "第 42 秒有 8 条告警，红色的 3 条危急已计入总数。"
+   ],
+   [
+    "单击固定，展开源行",
+    "按测点、级别和内容聚合。恢复后仍能回查当时的上报。"
+   ],
+   [
+    "右拖回看，左拖向前",
+    "浏览时三栏继续播放。返回最新恢复跟随，主动跳转才改时钟。"
+   ]
+  ]
+ ],
+ [
+  11,
+  15,
+  "gif",
+  0,
+  "分级窗口可以单独修改。压缩结果随规则重算，原始输入保持一致",
+  "常规运行。右侧示例另取标准赛题",
+  [
+   [
+    "先选比较基线",
+    "可对照默认值或上一次配置，避免把输入变化误认成规则影响。"
+   ],
+   [
+    "再看边界样例",
+    "赛题乙站一般告警首报在第 1 秒。第 10 秒合并，第 30 秒另开一组。"
+   ],
+   [
+    "复核权衡",
+    "赛题危急窗口由 5 秒改为 0 秒，保留行数从 6 增至 7。"
+   ]
+  ]
+ ],
+ [
+  12,
+  20,
+  "mp4",
+  11,
+  "导入、重算、回查、导出均沿用同一份数据，便于核实每一行结果的来源",
+  "标准赛题 CSV 导入，调整危急窗口后导出",
+  [
+   [
+    "校验五列输入",
+    "字段、级别或时间不合规时提示源行。预览无误再压缩。"
+   ],
+   [
+    "没有现场数据也能复测",
+    "生成器可设数量、场站、重复程度、恢复比例和随机种子。"
+   ],
+   [
+    "从输出返回源行",
+    "按级别或关键词筛选，展开历史组及生命周期，导出全部匹配行。"
+   ]
+  ]
+ ]
+]
+for (const [page, sequence, format, second, subtitle, context, rows] of stories) {
+  const clip = clips[sequence - 1]
+  const name = clip.name
+  const video = format === 'mp4'
+  const slide = body(page, subtitle, `来源  ${context}    /    实录 ${name}    /    ${video ? '放映时单击播放' : '放映时循环播放'}`)
+  const bounds = [X, 182, 800, 450]
+  if (video) {
+    const file = path.join(kit, '03_功能演示视频', clip.mp4)
+    movieSlides.set(page, file)
+    const poster = execFileSync('ffmpeg', ['-v','error','-ss',String(second),'-i',file,'-frames:v','1','-f','image2pipe','-vcodec','mjpeg','-q:v','2','-'], { maxBuffer: 4000000, windowsHide: true })
+    slide.images.add({blob: poster, contentType:'image/jpeg', position:pos(...bounds), alt:name, fit:'contain'})
+  } else await animation(slide, clip.gif, name, ...bounds)
+  for (const [i, [headline, copy]] of rows.entries()) {
+    const y = 184 + i * 152
+    heading(slide, headline, 897, y, 315, 39, 17, i === 0 ? C.green : C.ink)
+    text(slide, headline+'说明', copy, 897, y+47, 315, 88, 14, { color:C.sub, verticalAlignment:'top' })
+    if (i < 2) line(slide, '观察点分隔', 897, y+137, R, y+137)
   }
-  const steps = ['选场景或导入', '校验与压缩', '统计与回放', '调参和追溯', '导出 CSV']
-  const nodes = steps.map((step, index) => {
-    const x = X + index * 233
-    const node = box(slide, step, x, 586, 211, 50, index === 4 ? C.mint : C.white, C.line, 8)
-    text(slide, step, step, x + 4, 590, 203, 42, 13, { alignment: 'center', bold: true })
-    return node
+  notes(slide, [video ? '单击画面播放，等待演示结束。' : '进入放映后观察循环演示。', ...rows.map(row => row.join('。'))],
+    [context, name + '.' + format, 'docs/user-guide.md'])
+}
+
+// 13 / 原题逐行验收
+{
+  const slide = body(13, '分母决定指标含义。完整输入包括恢复，纯告警去重只计算实际告警',
+    '来源  标准赛题原始样例  /  六列 CSV 逐行核对，表内省略相同日期')
+  const source = (await fs.readFile(path.join(root,'data/standard-expected.csv'),'utf8')).trim().split(/\r?\n/).slice(1)
+  const rows = [['测点','级别','内容','首报','末报','重复'],...source.map(row => row.split(',').map(v => v.replace('2026-04-25 ','')))]
+  const table = slide.tables.add({rows:7,columns:6,left:X,top:215,width:746,height:330,
+    columnWidths:[180,73,170,120,123,80],values:rows})
+  table.styleOptions = {headerRow:false,bandedRows:false}
+  table.borders.assign(stroke(C.line))
+  rows.forEach((row, i) => {
+    table.rows[i].height = 46
+    row.forEach((_, j) => {
+      const cell = table.getCell(i,j)
+      cell.fill = i ? C.white : C.mint
+      cell.text.style = font(12, {bold:!i,alignment:j < 3 ? 'left':'center'})
+    })
   })
-  nodes.slice(1).forEach((node, i) => connect(slide, nodes[i], node))
-  notes(slide, ['现场时可从总览切换种子固定的常规运行，也可以先在告警治理导入赛题 CSV。规则配置保留基线和当前窗口，对照后再从治理页导出。'],
-    ['docs/user-guide.md；四页导航和操作步骤', 'assets/screenshots/phase-6/；overview、governance、demo-storm-1440、rules'])
-}
-
-// 06 / 三栏在同一观察时点
-{
-  const sample = moment(78)
-  const slide = body(6, '同一个模拟时钟连接三栏与有效恢复。这里停在演练第 78 秒',
-    '来源  完整治理演练，预设虚构数据，种子 20261212')
-  const roles = [
-    [formatInt(sample.totals.raw), '原始事件', '完整输入，包括恢复信号', C.ice, C.blue],
-    [formatInt(sample.totals.kept), '累计压缩后告警', '可查窗口判断、合并和恢复处理', C.white, C.ink],
-    [formatInt(sample.active), '当前活动告警', '仍未恢复，按关注优先级排队', C.mint, C.green],
-  ]
-  for (const [i, [number, name, detail, fill, accent]] of roles.entries()) {
-    const x = X + i * 390
-    box(slide, `${name}说明`, x, 176, 364, 121, fill, C.line, 10)
-    text(slide, `${name}数量`, number, x + 16, 191, 86, 53, 34, { color: accent, bold: true })
-    heading(slide, name, x + 107, 202, 235, 35, 17)
-    text(slide, `${name}定义`, detail, x + 18, 251, 329, 34, 13, { color: C.sub })
+  heading(slide,'15 条事件中，12 条为告警，3 条为恢复', X, 162, 760, 43, 18)
+  text(slide,'首报说明','首报单独保留。表中 6 次重复分别并入对应历史组。',X,564,740,46,16,{color:C.sub})
+  for (const [i,[v,t,rule,fill]] of [
+    ['60%','综合压缩率','（15 − 6）÷ 15 条原始事件',C.mint],
+    ['50%','纯告警去重率','6 次重复 ÷ 12 条实际告警',C.ice]
+  ].entries()) {
+    const y=195+i*214
+    box(slide,t,848,y,364,191,fill,null,14)
+    heading(slide,t,871,y+16,305,37,17)
+    text(slide,t+'数值',v,870,y+51,300,81,46,{bold:true,color:i?C.blue:C.green})
+    text(slide,t+'分母',rule,871,y+136,306,36,15,{color:C.sub})
   }
-  await screenshot(slide, 'drill-recovery-1920.png', '恢复时点三栏真实截图', X, 318, width, 326,
-    { left: 248, top: 611, width: 1628, height: 469 })
-  notes(slide, ['向观众指左、中、右三栏。168 条原始事件含 2 条恢复，压缩后累计 33 条告警，当前活动 6 轮。甲站刚恢复，乙站补到首位。',
-    '现场进入场景回放，载入完整告警治理演练，观察 11:01:18。'],
-    ['data/results/phase6-experiments.json；drill.milestones[78 秒]', 'assets/screenshots/phase-6/drill-recovery-1920.png；回放 11:01:18',
-     'assets/demo/v1.1/alarm-storm.gif'])
+  notes(slide, ['以甲站断路器为例，四条上报生成一组，重复三次。恢复行不直接作为输出告警，仍可从源记录追溯。'],['data/standard-expected.csv','data/results/phase6-experiments.json'])
 }
 
-// 07 / 活动生命周期
-{
-  const before = moment(77)
-  const recovered = moment(78)
-  const restarted = moment(95)
-  const first = before.leaders[0]
-  const second = before.leaders[1]
-  const renewed = restarted.leaders.find(row => row.point === first.point)
-  const slide = body(7, '先按告警级别，再按本轮首报时间。持续时间等于观察时点减本轮首报',
-    '来源  完整预设演练，虚构模拟，种子 20261212')
-  const panels = [
-    { second: before.second, title: '跨窗仍是同一轮', summary: '甲站跨窗，首报仍是第 24 秒。', rows: [
-      ['甲站', `首报 ${first.firstOffset}s  /  已持续 ${first.durationSec}s`], ['乙站', `首报 ${second.firstOffset}s  /  已持续 ${second.durationSec}s`],
-    ] },
-    { second: recovered.second, title: '恢复退出，乙站补位', summary: '甲站退出，源事件与历史组可回查。', rows: [
-      ['乙站', `首报 ${recovered.leaders[0].firstOffset}s  /  已持续 ${recovered.leaders[0].durationSec}s`], ['甲站', '已恢复，退出本轮'],
-    ] },
-    { second: restarted.second, title: '甲站再触发', summary: '己站同级首报更早，先于甲站。', rows: [
-      ['己站', `首报 ${restarted.leaders[0].firstOffset}s  /  已持续 ${restarted.leaders[0].durationSec}s`],
-      ['甲站', `新首报 ${renewed.firstOffset}s  /  已持续 ${renewed.durationSec}s`],
-    ] },
-  ]
-  line(slide, '生命周期顺序线', 248, 224, 1028, 224, C.mid, 2)
-  for (const [i, panel] of panels.entries()) {
-    const x = X + i * 390
-    label(slide, `第 ${panel.second} 秒`, x + 90, 175, 180, 33, { alignment: 'center', color: C.green, bold: true })
-    point(slide, `第 ${panel.second} 秒`, x + 180, 224, 8, C.green, C.paper)
-    box(slide, panel.title, x, 257, 364, 300, C.white, C.line, 13)
-    heading(slide, panel.title, x + 17, 277, 330, 39, 19)
-    for (const [j, [station, detail]] of panel.rows.entries()) {
-      const y = 343 + 61 * j
-      const fill = j === 0 ? C.mint : i === 1 ? C.rose : C.paper
-      box(slide, `${station}队列状态`, x + 16, y, 332, 49, fill, null, 7)
-      text(slide, `${station}危急告警`, station, x + 27, y + 5, 71, 39, 15, { bold: true })
-      text(slide, `${station}的时间`, detail, x + 110, y + 5, 229, 39, 12, { color: C.sub })
-    }
-    text(slide, `${panel.title}说明`, panel.summary, x + 17, 484, 329, 47, 13, { color: C.sub })
-  }
-  text(slide, '业务范围', '队列辅助安排关注顺序。实际调度和故障处置由值班人员决定。', X, 594, width, 34, 16, { color: C.sub })
-  notes(slide, ['第 77 秒时，甲站自第 24 秒首报已持续 53 秒。乙站同级，首报是第 30 秒。',
-    '第 78 秒甲站恢复、乙站补位。第 88 秒乙站恢复、己站补位。第 95 秒甲站重新上报，建立新生命周期。'],
-    ['data/results/phase6-experiments.json；drill.milestones', 'assets/demo/v1.1/recovery-lifecycle.gif；assets/demo/v1.1/priority-queue.gif'])
-}
-
-// 08 / Signal Pulse
-{
-  const slide = body(8, '横轴只排列有告警的时间片，柱下时间保留实际间隔信息',
-    '来源  完整告警治理演练，真实浏览器录制')
-  const demo = await animation(slide, 'signal-timeline.gif', '从首报累积到固定详情和历史拖动', X, 191, 748, 421)
-  heading(slide, '第 42 秒有哪些告警？', 849, 179, 360, 42, 19)
-  const sample = exam.drill.series.find(item => item.second === 42).bucket
-  label(slide, `共 ${sample.total} 条上报，其中 ${sample.critical} 条危急`, 849, 223, 360, 29)
-  const states = [
-    [1, '悬浮', '看级别、测点与重复次数', C.mint, C.green],
-    [2, '固定', '展开原始行，追溯压缩组', C.ice, C.blue],
-    [3, '右拖', '回看历史，三栏继续回放', C.ice, C.blue],
-    [4, '返回', '回到最新，恢复自动跟随', C.mint, C.green],
-  ]
-  for (const [i, [step, mode, detail, fill, color]] of states.entries()) {
-    const y = 273 + 66 * i
-    line(slide, `${mode}状态行分隔`, 849, y + 51, R, y + 51)
-    label(slide, `0${step}`, 849, y, 52, 40, { alignment: 'left', bold: true, color })
-    box(slide, `${mode}状态`, 905, y + 3, 61, 34, fill, null, 6)
-    label(slide, mode, 905, y + 4, 61, 31, { alignment: 'center', bold: true, color })
-    label(slide, detail, 979, y + 1, 231, 38, { color: C.sub })
-  }
-  text(slide, '恢复口径', '纯恢复不生成告警柱。有效恢复仍可在 Recovery Flow 追溯。', 849, 570, 361, 60, 13,
-    { color: C.sub, verticalAlignment: 'top' })
-  notes(slide, ['第 24 秒首报，第 26 秒紧邻出现。红柱包含在蓝柱中。回看第 42 秒，单击固定后展开源行。拖动改变视图，主动跳转才改变时钟。',
-    '第 78 秒只收到恢复，甲站退出队列，第 24 秒的历史上报仍在。Signal Pulse 按模拟时间计算密度。可用 signal-timeline.mp4 离线放映。'],
-    ['data/results/phase6-experiments.json；drill.series', 'docs/algorithm.md；有效告警片与恢复统计', demo])
-}
-
-// 09 / 原题、场景与窗口实验
+// 14 / 原题、场景与窗口实验
 {
   const base = standard.results.default
-  const slide = body(9,
+  const slide = body(14,
     `标准赛题 ${base.inputEvents} 条原始事件含 ${base.alarmEvents} 条告警和 ${base.recoveryEvents} 条恢复，逐条核对 ${exam.standardVerification.records} 条输出`,
     `来源  标准赛题与清序实验  /  随机模拟 20260425，演练 20261212  /  ${exam.environment.node.replace('v', 'Node.js ')}`)
   for (const [i, [value, name, definition, fill, color]] of [
@@ -476,9 +590,9 @@ const pct = (value, decimals = 2) => `${(value * 100).toFixed(decimals)}%`
     ['data/results/phase6-experiments.json；scenarios、configurations、environment、standardVerification', 'docs/experiments.md；数据来源与方法'])
 }
 
-// 10 / 协同历程
+// 15 / 协同历程
 {
-  const slide = body(10, '人工提出业务目标与界面反馈，Codex 将其落成可回放、可测试的功能',
+  const slide = body(15, '人工提出业务目标与界面反馈，Codex 将其落成可回放、可测试的功能',
     '来源  《AI 协同开发记录》与 GitHub 私有仓库')
   heading(slide, '人工提出', X, 175, 377, 41, 20)
   heading(slide, 'AI 协助实现与验证', 490, 175, 722, 41, 20)
@@ -486,7 +600,7 @@ const pct = (value, decimals = 2) => `${(value * 100).toFixed(decimals)}%`
   const decisions = [
     ['治理与回放共用关注队列', '复用活动索引和详情，两处队列按各自观察时点计算。'],
     ['恢复由事件和持续时间驱动', '建立分类型模拟恢复模型及固定种子生命周期演练。'],
-    ['同时看到密度走势、重点提示和恢复', '接入动态脉冲轴、恢复动态及共享时钟，执行全量浏览器回归。'],
+    ['直接回看历史并追溯每根告警柱', '分开存储浏览位置与模拟时钟，按源行验证固定与拖动行为。'],
   ]
   for (const [i, [request, implementation]] of decisions.entries()) {
     const y = 232 + i * 68
@@ -495,10 +609,10 @@ const pct = (value, decimals = 2) => `${(value * 100).toFixed(decimals)}%`
     line(slide, `协同记录分隔 ${i + 1}`, X, y + 62, R, y + 62)
   }
   const evidence = [
-    ['赛题算法', '0aed372', '原题样例和核心测试'],
-    ['四页工作台', '5eca347', 'Build Web Apps 与浏览器验证'],
-    ['活动状态与演示', '36979ef', 'Data Visualization 与回放测试'],
-    ['团队协作', 'V1.1', 'GitHub Private 仓库及演示'],
+    ['赛题算法', '15 条输入', '原题样例和核心测试'],
+    ['四页工作台', '可重复操作', 'Build Web Apps 与浏览器验证'],
+    ['活动状态与演示', '120 秒演练', 'Data Visualization 与回放测试'],
+    ['团队交付', 'V1.2', '私有仓库与可复现实录'],
   ]
   for (const [i, [labelText, version, detail]] of evidence.entries()) {
     const x = X + i * 292
@@ -512,9 +626,9 @@ const pct = (value, decimals = 2) => `${(value * 100).toFixed(decimals)}%`
       'README.md；主页及证据导航'])
 }
 
-// 11 / 当前边界及后续验证
+// 16 / 当前边界及后续验证
 {
-  const slide = body(11, '从减少重复上报延伸到识别当前仍需关注的异常',
+  const slide = body(16, '从减少重复上报延伸到识别当前仍需关注的异常',
     '依据  清序需求、实验记录与现场演示索引')
   box(slide, '适用边界', X, 184, 667, 424, C.mint, null, 17)
   heading(slide, '当前可验证', X + 32, 217, 585, 45, 24, C.dark)
@@ -542,7 +656,28 @@ const rawFile = path.join(work, `${stem}-raw.pptx`)
 const candidate = path.join(work, `${stem}-candidate.pptx`)
 await (await PresentationFile.exportPptx(presentation)).save(rawFile)
 const archive = await JSZip.loadAsync(await fs.readFile(rawFile))
-for (const number of [2, 6, 8]) {
+// Preserve the rendered still as the video poster. Use the two internal media
+// relationships and click action emitted by PowerPoint AddMediaObject2.
+for (const [page, file] of movieSlides) {
+  const entry = `ppt/slides/slide${page}.xml`
+  const rels = `ppt/slides/_rels/slide${page}.xml.rels`
+  const xml = await archive.file(entry).async('string')
+  const rel = await archive.file(rels).async('string')
+  const relationships = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+  if (xml.split('<p:pic>').length !== 2) throw new Error('Expected one video poster on slide ' + page)
+  const updated = xml.replace(/<p:pic>[\s\S]*?<\/p:pic>/, poster => poster
+    .replace('<p:pic>', `<p:pic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="${relationships}">`)
+    .replace(/<p:cNvPr [^>]*>/, tag => tag + '<a:hlinkClick action="ppaction://media"/>')
+    .replace(/<p:nvPr\s*\/>/, '<p:nvPr><a:videoFile r:link="rIdVideo"/><p:extLst><p:ext uri="{DAA4B4D4-6D71-4841-9C94-3DE7FCFB9230}"><p14:media xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" r:embed="rIdMedia"/></p:ext></p:extLst></p:nvPr>'))
+  if (!updated.includes('rIdMedia')) throw new Error('Missing video anchor')
+  const target = `media${page}.mp4`
+  archive.file(entry, updated)
+  archive.file(rels, rel.replace('</Relationships>', `<Relationship Id="rIdVideo" Type="${relationships}/video" Target="../media/${target}"/><Relationship Id="rIdMedia" Type="http://schemas.microsoft.com/office/2007/relationships/media" Target="../media/${target}"/></Relationships>`))
+  archive.file('ppt/media/' + target, await fs.readFile(file), {compression:'STORE'})
+}
+const types = await archive.file('[Content_Types].xml').async('string')
+archive.file('[Content_Types].xml',types.replace('</Types>', '<Default Extension="mp4" ContentType="video/mp4"/></Types>'))
+for (const number of [2, 5, 8, 13]) {
   const entry = `ppt/slides/slide${number}.xml`
   const xml = await archive.file(entry).async('string')
   const anchor = '</p:sld>'
@@ -559,12 +694,12 @@ await finalizePresentation({
   layoutValidatorPath: path.join(toolsDir, 'inspect_presentation_layout_geometry.py'),
   explicitTotalSlideCount: titles.length,
   requiredVerbatimHeadings: titles.slice(1).map((wording, index) => ({ slide: index + 2, text: wording })),
-  requiredNativeChartOwnerSlides: [9],
+  requiredNativeChartOwnerSlides: [14],
   materializeLiteralChartWorkbooks: true,
   chartSources: { 'ppt/slides/charts/chart1.xml': '清序场景实验 data/results/phase6-experiments.json。四种窗口配置使用相同的 15 条赛题事件。' },
-  requiredNativeTableOwnerSlides: [9],
+  requiredNativeTableOwnerSlides: [13, 14],
   fontPolicy: { basis: 'design', families: [family] },
-  layoutArgs: ['--expected-slide-size-emu', '12192000,6858000', '--validate-bullet-geometry', '--require-native-table-slide', '9'],
+  layoutArgs: ['--expected-slide-size-emu', '12192000,6858000', '--validate-bullet-geometry', '--require-native-table-slide', '13', '--require-native-table-slide', '14'],
   verifyArtifactToolImport: true,
   receiptPath: path.join(work, `${stem}.validation.json`),
 })
