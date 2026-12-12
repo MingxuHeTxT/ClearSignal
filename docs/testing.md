@@ -70,3 +70,11 @@ Playwright 使用本机 Chrome 对四页在 1440×900 与 1920×1080 运行回�
 - 完整演练检查前三条平稳知识、零片、当前片数值、纵轴扩大、危急子柱、固定密度、真实鼠标拖动、显式跳转、回归跟随、恢复五项联动与两页同一观察截止的一致性。
 - 首次 GitHub 克隆可读取 V1.0 历史。旧锁文件的镜像源被 npm 拒绝，V1.1 切回官方源并完成清洁依赖安装与生产构建。测试记录、数据和页面截图按版本保留。
 - 完整时间、压缩和恢复指标见 [V1.1 实验](experiments.md)。 [真实截图](../assets/screenshots/phase-6/)
+
+## Signal Timeline 专项回归
+
+- 运行 `npm test`（26 项通过）、`npm run typecheck`、`npm run build`。通过 `node scripts/phase6-experiments.mjs artifacts/timeline-experiments.json` 另存实验，逐项比对原快照的 drill 对象，121 个观测点一致。
+- 对生产预览执行 `node scripts/browser-smoke.mjs`。Chrome 与 Edge 均通过全流程，包含标准输出、CSV、规则、三栏、生命周期、Signal Pulse、Recovery Flow 和换场景。测试可用 `CLEARSIGNAL_BROWSER_CHANNEL=msedge` 指定 Edge，`CLEARSIGNAL_URL` 指定服务地址。
+- [1440×900](../assets/screenshots/phase-6/timeline-history-1440.png) 下检查开场为空、24 秒左起、下一片为 26 秒、满窗滚动和 42 秒分级计数。真实指针双向拖动、移出释放、无误点、固定展开、追溯返回、播放期间保持历史、独立跳转和返回跟随均通过。[1920×1080](../assets/screenshots/phase-6/timeline-first-1920.png) 下定位到末尾，拖回最早一片，仍能打开已恢复的首报。
+- 合成 10 小时 CSV，5 秒片内从 1 条增加到 35 条，恢复到达前不可见，抵达后独立计数。展开、继续加载共 35 行，纵轴从 50 延迟降至 5。10 万条模拟数据下，单次十步拖动至预览可见，Chrome 191 ms、Edge 170 ms，含 Playwright 调度，仅作本机交互抽测。
+- 原生 PowerPoint 渲染 11 页，保留第 9 页的可编辑图表与表格。Word 渲染 4 页，逐页标题 11 个，讲稿时长 6 分 22 秒。专项动图和视频格式见[演示索引](demo-capture.md)。

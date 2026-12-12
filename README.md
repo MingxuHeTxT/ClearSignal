@@ -12,7 +12,7 @@
 
 ![清序综合演示，从运行总览进入告警治理并播放完整的生命周期演练](assets/demo/v1.1/showcase.gif)
 
-告警治理在数据截止时刻列出仍需关注的异常。场景回放用同一活动队列重建历史状态，同时显示原始上报、窗口处理和恢复。Signal Pulse 提示重点，Signal Timeline 观察告警密度，Recovery Flow 保留有效恢复的追溯入口。
+告警治理在数据截止时刻列出仍需关注的异常。场景回放用同一活动队列重建历史状态，同时显示原始上报、窗口处理和恢复。Signal Pulse 提示重点，Signal Timeline 按有效时间片追溯上报，Recovery Flow 保留有效恢复的追溯入口。
 
 <table>
   <tr>
@@ -20,10 +20,14 @@
     <td width="50%"><strong>恢复、补位与再次告警</strong><br /><img src="assets/demo/v1.1/recovery-lifecycle.gif" alt="甲站危急恢复后乙站补位，甲站再次告警时重新计时" /></td>
   </tr>
   <tr>
-    <td><strong>Signal Timeline</strong><br /><img src="assets/demo/v1.1/signal-timeline.gif" alt="滑动时间片与独立历史浏览" /></td>
+    <td><strong>Signal Timeline</strong><br /><img src="assets/demo/v1.1/signal-timeline.gif" alt="从首报累积到悬浮查看、固定详情、右拖浏览与恢复跟随" /></td>
     <td><strong>Signal Pulse</strong><br /><img src="assets/demo/v1.1/signal-pulse.gif" alt="平稳时单行呼吸带轮换知识和操作提示" /></td>
   </tr>
 </table>
+
+**第 42 秒发生了什么？** 完整演练中，这一秒有 8 条告警，其中 3 条危急。悬浮看具体测点，单击固定后展开源行。向右拖动可回看更早的告警，三栏继续播放。横轴跳过空闲与纯恢复时段，实际间隔请看柱下时间。
+
+[观看时间轴专项演示 · 1080p](assets/demo/v1.1/signal-timeline.mp4) · [查看固定详情](assets/screenshots/phase-6/timeline-history-1440.png) · [操作手册](docs/user-guide.md#signal-timeline)
 
 静态界面见 [总览](assets/screenshots/phase-6/overview.png) · [告警治理](assets/screenshots/phase-6/governance-priority-1440.png) · [三栏恢复](assets/screenshots/phase-6/drill-recovery-1920.png) · [规则配置](assets/screenshots/phase-6/rules.png)。 [GIF 与高清 MP4](docs/demo-capture.md)
 
@@ -72,7 +76,7 @@ flowchart LR
 | --- | --- |
 | 运行总览 | 切换标准赛题、常规运行、告警风暴或完整演练，联动级别、时间片与 Signal Pulse |
 | 告警治理 | 导入和预览 CSV，生成模拟数据，核对观察截止、优先关注、历史追溯及导出 |
-| 场景回放 | 同步查看三栏、动态脉冲轴、Signal Pulse 和恢复统计，独立拖动历史趋势 |
+| 场景回放 | 同步查看三栏、动态脉冲轴、Signal Pulse 和恢复统计，拖动浏览历史，固定后展开原始行 |
 | 规则配置 | 修改四级窗口，比较默认值或调整前结果，检查实际首报、合并和跨窗位置 |
 
 完整演练长 120 模拟秒，4× 约 30 秒。识别平稳知识轮播时可先用 1×，展示风暴和恢复时再加速。 [图文使用手册](docs/user-guide.md) · [现场演示顺序](deliverables/README.md)
@@ -91,7 +95,7 @@ flowchart TD
     E --> G
     E --> F
     E --> H[治理优先队列与 Recovery Flow]
-    C --> I[Signal Timeline 已观测时间片]
+    C --> I[Signal Timeline 有效告警片]
 ```
 
 同测点、级别和内容在首报固定窗口内合并。唯一匹配的恢复结束活动状态。历史压缩组使用窗口计数，活动生命周期跨窗口沿用本轮首报。活动队列按级别、首报时间和源行排序。[模块架构](docs/architecture.md) · [压缩、恢复和呼吸带算法](docs/algorithm.md)

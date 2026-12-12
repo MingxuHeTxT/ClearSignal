@@ -93,9 +93,24 @@
     },
     {
       "id": "signal-timeline",
-      "title": "脉冲轴与历史拖动",
+      "title": "有效告警片、固定追溯与历史拖动",
       "gif": "signal-timeline.gif",
-      "gifBytes": 2982328
+      "gifBytes": 7572089,
+      "mp4": "signal-timeline.mp4",
+      "mp4Bytes": 6065555,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "32.400000"
+        }
+      }
     },
     {
       "id": "recovery-flow",

@@ -1,6 +1,6 @@
 # V1.1 演示素材
 
-全部素材使用本地虚构数据或标准赛题。点击片段名称查看 GIF。两份高清 MP4 可下载供离线放映。
+全部素材使用本地虚构数据或标准赛题。点击片段名称查看 GIF。三份高清 MP4 可下载供离线放映。
 
 | 片段 | GIF 时长 | MP4 |
 | --- | ---: | --- |
@@ -14,12 +14,16 @@
 | [恢复与重新触发](../assets/demo/v1.1/recovery-lifecycle.gif) | 10.3 秒 | [1080p](../assets/demo/v1.1/recovery-lifecycle.mp4) |
 | [平稳知识提示](../assets/demo/v1.1/signal-pulse.gif) | 11.1 秒 | — |
 | [平稳、活跃、风暴与回落](../assets/demo/v1.1/storm-transition.gif) | 18.0 秒 | — |
-| [脉冲轴与历史拖动](../assets/demo/v1.1/signal-timeline.gif) | 12.0 秒 | — |
+| [有效告警片、固定追溯与历史拖动](../assets/demo/v1.1/signal-timeline.gif) | 32.0 秒 | [1080p](../assets/demo/v1.1/signal-timeline.mp4) |
 | [有效恢复与历史链路](../assets/demo/v1.1/recovery-flow.gif) | 9.6 秒 | — |
 | [分级窗口调整与比较](../assets/demo/v1.1/rule-config.gif) | 6.8 秒 | — |
 | [种子参数生成](../assets/demo/v1.1/data-generator.gif) | 6.4 秒 | — |
 | [原始记录与生命周期追溯](../assets/demo/v1.1/alarm-trace.gif) | 6.0 秒 | — |
 | [筛选并导出](../assets/demo/v1.1/export-results.gif) | 6.1 秒 | — |
+
+## 时间轴专项
+
+从演练起点播放，空白期使用 8×，首报前切到 4×。窗口滚动后暂停，局部放大第 52 秒并固定、展开源行。按住向右拖动，再选第 42 秒，恢复 1× 播放，观察历史新增片数，点击返回最新并拉远。Playwright 实际发送鼠标事件，画面叠加跟随指针与按下圆环。仅替换本段，其他片段保留 V1.1 原录画面。GIF 256 帧，MP4 32.4 秒。
 
 ## 复录
 

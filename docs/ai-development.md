@@ -61,3 +61,11 @@ flowchart LR
 - Browser Video Recording 用于评估鼠标、镜头和抽帧检查方法。Cutaway 实际完成规则配置试录，样片为 1080p、约 6.7 秒。Screen Recording and Demos 指导批量流程，使用 Playwright 真操作、仅录制期间注入的指针与点击环、FFmpeg 编码。两份视频源尺寸 1600×900，输出 1920×1080。素材以自动化检查和代表性抽帧验收。
 - Presentations 与 Documents 用于沿用原版 11 页结构、真实截图及可编辑图表，更新逐页讲稿。实验记录同一份 V1.1 JSON，重新采样后同步耗时。
 - 用户通过 GitHub CLI 完成设备授权并要求隐去历史邮箱。GitHub 连接器验证账号，CLI 创建私有仓库，独立副本替换作者、提交者和标签邮箱。原始提交保留在本地，远程哈希与旧开发记录不同。首次全新克隆暴露 npm 镜像地址兼容问题，改为官方注册表。
+
+## Signal Timeline · 从连续秒到事件追溯
+
+用户希望告警到达时才推进横轴，直接拖回历史，看到一根柱内的具体上报。AI 保留 React 柱图和原有时钟，在五条计数索引外增加有效告警片序列。以首条告警可见时间控制出现，以物理片号固定详情，避免跨片、恢复或滚动后更换记录。逐秒实验单独使用原物理分桶，复测 121 个时点一致。
+
+- 参考 Data Visualization、Product Design 和前端测试流程，用 Playwright 驱动 Chrome、Edge。首轮发现 Esc 同时关闭原生追溯抽屉和固定卡片，改为优先处理打开的 dialog，补入回归断言。另用合成 CSV 验证重复计数、延迟缩轴和恢复分离。
+- 结合 Browser Video Recording 的镜头检查、Cutaway 的录制能力评估和 Screen Recording and Demos 工作流，连续拖动采用现有 Playwright 与 FFmpeg 脚本。只重录时间轴。Presentations 与 Documents 用于同步可编辑汇报、演讲稿和原生渲染检查。
+- [专项测试](testing.md#signal-timeline-专项回归) · [操作路径](user-guide.md#signal-timeline) · [录制索引](demo-capture.md#时间轴专项)

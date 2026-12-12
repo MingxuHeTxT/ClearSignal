@@ -85,7 +85,7 @@ function controls(page) {
     await page.getByText('完整告警治理演练 · 预设虚构演练', { exact: false }).waitFor()
   }
   const seek = second => seekReplay(page, second)
-  return { page, button, hold, nav, click, fill, setScenario, play, pause, speed, pulse, queue, chart, flow, drill, seek, glide }
+  return { page, button, hold, nav, click, fill, setScenario, play, pause, speed, pulse, queue, chart, flow, drill, seek, glide, operate, zoom }
 }
 
 const records = [
@@ -166,21 +166,50 @@ const records = [
     assert.equal(await c.pulse.getAttribute('data-mode'), 'steady')
     assert.equal(await c.pulse.getAttribute('data-priority'), 'P0')
   } },
-  { id: 'signal-timeline', title: '脉冲轴与历史拖动', route: 'replay', preset: 'drill', second: 39, async run(c) {
-    await c.speed(4)
+  { id: 'signal-timeline', title: '有效告警片、固定追溯与历史拖动', route: 'replay', preset: 'drill', video: true, async run(c) {
+    const bar = index => c.chart.locator('.signal-bin[data-index="' + index + '"]')
+    const preview = c.chart.getByRole('tooltip')
+    const fixed = c.chart.getByRole('region', { name: '固定时间片详情' })
+    assert.equal(await c.chart.locator('.signal-bin').count(), 0)
+    await c.speed(8)
     await c.play()
-    await c.hold(4800)
+    await c.hold(2150)
+    await c.speed(4)
+    await bar(24).waitFor()
+    await bar(60).waitFor()
+    await c.pause()
+    await c.hold(550)
+    await c.operate(bar(52), async ({ x, y }) => {
+      await preview.waitFor()
+      await c.hold(1550)
+      await c.page.mouse.click(x, y)
+      await fixed.waitFor()
+      await c.hold(850)
+    })
+    await c.click(fixed.getByText('展开原始事件').first(), false)
+    await c.hold(1000)
     const box = await c.chart.locator('.signal-plot-viewport').boundingBox()
-    const y = box.y + box.height / 2
-    await c.glide({ x: box.x + box.width * .39, y })
+    const y = box.y + 30
+    await c.glide({ x: box.x + box.width * .12, y })
     await c.page.mouse.down()
-    await c.page.mouse.move(box.x + box.width * .76, y, { steps: 25 })
+    await c.page.mouse.move(box.x + box.width * .88, y, { steps: 60 })
     await c.page.mouse.up()
     assert.equal(await c.chart.getAttribute('data-mode'), 'history')
+    assert.match(await fixed.innerText(), /11:00:52/)
+    await c.hold(850)
+    await c.click(bar(42), false)
+    assert.match(await fixed.innerText(), /11:00:42/)
     await c.hold(1500)
+    await c.speed(1)
+    await c.play()
+    await c.hold(1350)
+    await c.zoom({ x: box.x + box.width * .92, y }, 1.18)
+    await c.hold(480)
     await c.click(c.button('返回最新'), false)
     assert.equal(await c.chart.getAttribute('data-mode'), 'follow')
-    await c.pause()
+    await c.hold(1350)
+    await c.zoom({ x: 0, y: 0 }, 1)
+    await c.hold(1400)
   } },
   { id: 'recovery-flow', title: '有效恢复与历史链路', route: 'replay', preset: 'drill', second: 74, async run(c) {
     await c.speed(2)

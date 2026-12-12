@@ -56,7 +56,7 @@ const titles = [
   '四个页面串起完整使用流程',
   '同一时点看清三种告警状态',
   '危急优先与活动生命周期',
-  '一条时钟联动趋势、提示与恢复',
+  '从一根告警柱追溯到原始上报',
   '同批数据验证规则与压缩效果',
   '从人工构想到团队协作交付',
   '清序的适用边界与下一步',
@@ -169,7 +169,7 @@ const standard = exam.scenarios.find(scenario => scenario.id === 'standard')
 const storm = exam.scenarios.find(scenario => scenario.id === 'storm')
 const pressure = exam.scenarios.find(scenario => scenario.id === 'pressure100k')
 const moment = seconds => exam.drill.milestones.find(item => item.second === seconds)
-const pulseTransitions = exam.drill.series.filter((item, index, items) => index && item.pulse.mode !== items[index - 1].pulse.mode)
+
 const formatInt = value => new Intl.NumberFormat('en-US').format(value)
 const pct = (value, decimals = 2) => `${(value * 100).toFixed(decimals)}%`
 
@@ -327,7 +327,7 @@ const pct = (value, decimals = 2) => `${(value * 100).toFixed(decimals)}%`
     text(slide, `${name}定义`, detail, x + 18, 251, 329, 34, 13, { color: C.sub })
   }
   await screenshot(slide, 'drill-recovery-1920.png', '恢复时点三栏真实截图', X, 318, width, 326,
-    { left: 248, top: 588, width: 1628, height: 477 })
+    { left: 248, top: 611, width: 1628, height: 469 })
   notes(slide, ['向观众指左、中、右三栏。168 条原始事件含 2 条恢复，压缩后累计 33 条告警，当前活动 6 轮。甲站刚恢复，乙站补到首位。',
     '现场进入场景回放，载入完整告警治理演练，观察 11:01:18。'],
     ['data/results/phase6-experiments.json；drill.milestones[78 秒]', 'assets/screenshots/phase-6/drill-recovery-1920.png；回放 11:01:18',
@@ -380,30 +380,31 @@ const pct = (value, decimals = 2) => `${(value * 100).toFixed(decimals)}%`
 
 // 08 / Signal Pulse
 {
-  const slide = body(8, 'Pulse 提醒重点，Timeline 观察密度，Recovery Flow 追溯有效恢复',
-    '来源  完整告警治理演练与同一观察时钟')
-  const demo = await animation(slide, 'storm-transition.gif', 'Signal Pulse 在真实回放中切换状态', X, 171, 748, 467.5)
-  heading(slide, '回放中的状态顺序', 849, 179, 360, 42, 19)
-  label(slide, '近 10 个模拟秒内的实际告警', 849, 223, 360, 29)
+  const slide = body(8, '横轴只排列有告警的时间片，柱下时间保留实际间隔信息',
+    '来源  完整告警治理演练，真实浏览器录制')
+  const demo = await animation(slide, 'signal-timeline.gif', '从首报累积到固定详情和历史拖动', X, 191, 748, 421)
+  heading(slide, '第 42 秒有哪些告警？', 849, 179, 360, 42, 19)
+  const sample = exam.drill.series.find(item => item.second === 42).bucket
+  label(slide, `共 ${sample.total} 条上报，其中 ${sample.critical} 条危急`, 849, 223, 360, 29)
   const states = [
-    [0, '平稳', '知识提示轮播', C.mint, C.green],
-    [pulseTransitions[0].second, '活跃', '达到 5 条', C.ice, C.blue],
-    [pulseTransitions[1].second, '风暴', '达到 30 条', C.rose, C.red],
-    [pulseTransitions[2].second, '回落', '返回平稳，危急提示仍可保留', C.mint, C.green],
+    [1, '悬浮', '看级别、测点与重复次数', C.mint, C.green],
+    [2, '固定', '展开原始行，追溯压缩组', C.ice, C.blue],
+    [3, '右拖', '回看历史，三栏继续回放', C.ice, C.blue],
+    [4, '返回', '回到最新，恢复自动跟随', C.mint, C.green],
   ]
-  for (const [i, [seconds, mode, detail, fill, color]] of states.entries()) {
+  for (const [i, [step, mode, detail, fill, color]] of states.entries()) {
     const y = 273 + 66 * i
     line(slide, `${mode}状态行分隔`, 849, y + 51, R, y + 51)
-    label(slide, `${seconds}s`, 849, y, 52, 40, { alignment: 'left', bold: true, color })
+    label(slide, `0${step}`, 849, y, 52, 40, { alignment: 'left', bold: true, color })
     box(slide, `${mode}状态`, 905, y + 3, 61, 34, fill, null, 6)
     label(slide, mode, 905, y + 4, 61, 31, { alignment: 'center', bold: true, color })
     label(slide, detail, 979, y + 1, 231, 38, { color: C.sub })
   }
-  text(slide, '风暴退出机制', '低于退出阈值持续 10 个模拟秒后回落。', 849, 570, 361, 50, 13,
+  text(slide, '恢复口径', '纯恢复不生成告警柱。有效恢复仍可在 Recovery Flow 追溯。', 849, 570, 361, 60, 13,
     { color: C.sub, verticalAlignment: 'top' })
-  notes(slide, ['优先现场演示回放状态变化，可在放映视图播放嵌入 GIF。若演示设备不播放嵌入动图，可用本地素材进行备用。回落后注意危急提示仍有可能继续出现。',
-    '风暴退出阈值低于 22 条、活跃退出阈值低于 3 条，均需持续 10 个模拟秒。恢复信号不参与风暴计数。系统减少动态效果模式保留文字和状态。'],
-    ['data/results/phase6-experiments.json；drill.series', 'docs/algorithm.md；呼吸带状态与恢复统计', demo])
+  notes(slide, ['第 24 秒首报，第 26 秒紧邻出现。红柱包含在蓝柱中。回看第 42 秒，单击固定后展开源行。拖动改变视图，主动跳转才改变时钟。',
+    '第 78 秒只收到恢复，甲站退出队列，第 24 秒的历史上报仍在。Signal Pulse 按模拟时间计算密度。可用 signal-timeline.mp4 离线放映。'],
+    ['data/results/phase6-experiments.json；drill.series', 'docs/algorithm.md；有效告警片与恢复统计', demo])
 }
 
 // 09 / 原题、场景与窗口实验
