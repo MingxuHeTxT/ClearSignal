@@ -72,7 +72,8 @@ export function Replay({ run, activity, onDrill, onDemo, onGroup, onLifecycle }:
           </select></label></div>
         <div className="clock digits">{formatAlarmTime(Math.max(first, clock.now))}</div>
       </div>
-      <SignalTimeline model={timeline} now={clock.now} revision={clock.revision} onSeek={clock.seek} />
+      <SignalTimeline key={clock.revision} model={timeline} now={clock.now} onSeek={clock.seek}
+        onTrace={id => { if (clock.playing) clock.toggle(); onGroup(id, clock.now) }} />
       <input className="timeline" type="range" aria-label="回放时间轴" min={0} max={divisions} step={1}
         value={Math.round((clock.now - initial) / span * divisions)} aria-valuetext={formatAlarmTime(Math.max(first, clock.now))}
         onChange={event => clock.seek(initial + Math.round(Number(event.target.value) / divisions * span))} />

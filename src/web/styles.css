@@ -241,24 +241,46 @@ dialog .panel-head { padding-bottom: 14px; }
 .signal-timeline-head .button, .signal-timeline-head select { min-height: 26px; font-size: 11px; padding: 0 6px; }
 .timeline-mode { color: var(--accent-dark); font-size: 11px; }
 .signal-timeline[data-mode="history"] .timeline-mode { color: #784f24; }
-.signal-chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; }
-.signal-scale { display: grid; align-content: space-between; justify-items: end; color: var(--muted); font-size: 10px; line-height: 1; }
-.signal-plot-viewport { height: 56px; overflow: hidden; touch-action: pan-y; border-block: 1px solid #dde9e4; background: #f6faf8; border-radius: 3px; }
-.signal-plot { display: grid; height: 100%; gap: clamp(1px, .2vw, 3px); background: linear-gradient(transparent 49%, #e2ebe6 50%, transparent 51%); }
-.signal-bin { position: relative; min-width: 0; padding: 0; border: 0; background: transparent; cursor: grab; }
-.signal-bin::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: #cadcd4; }
-.signal-bin[aria-pressed="true"] { background: #e8f0ee; }
+.signal-chart { position: relative; display: grid; grid-template-columns: 35px minmax(0, 1fr); gap: 6px; }
+.signal-scale { display: grid; height: 60px; align-content: space-between; justify-items: end; color: var(--muted); font-size: 10px; line-height: 1; }
+.signal-plot-viewport { height: 80px; overflow: clip; touch-action: pan-y; user-select: none; cursor: grab; border-radius: 5px;
+  background: linear-gradient(#f6faf8 29px, #e2ebe6 30px, #f6faf8 31px 59px, #cfdfda 59px 60px, transparent 60px); }
+.signal-plot-viewport:has(small) { height: 92px; }
+.signal-plot-viewport:active, .signal-plot-viewport[data-dragging=true] { cursor: grabbing; }
+.signal-plot { position: relative; height: 60px; }
+.signal-plot button { position: absolute; top: 0; height: 100%; padding: 0; border: 0; background: transparent; cursor: inherit; }
+.signal-plot time { position: absolute; top: 100%; left: 0; width: 100%; padding-top: 4px; color: #526b64; font-size: 10px; line-height: 13px; }
+.signal-plot time small { display: block; font-size: 10px; }
+.signal-bin[data-highlight=true] { background: #e1efe9; box-shadow: inset 0 -2px #2e8268; }
+.signal-bin[data-highlight=true] .signal-total { background: #679bbb; }
+.signal-bin[data-highlight=true] time { color: var(--accent-dark); font-weight: 700; }
 .signal-bin:focus-visible { outline-offset: -2px; z-index: 1; }
-.signal-bin i { position: absolute; bottom: 0; border-radius: 2px 2px 0 0; transition: height 190ms ease-out; }
-.signal-bin .signal-total { inset-inline: 0; background: #9dbed2; }
-.signal-bin .signal-critical { right: 0; width: 42%; background: #a6535c; }
-.signal-bin .signal-recovery { top: 3px; right: 2px; bottom: auto; width: 4px; height: 4px; border-radius: 50%; background: #287b55; }
+.signal-plot i { position: absolute; bottom: 0; border-radius: 3px 3px 0 0; transition: height 190ms ease-out; }
+.signal-total { inset-inline: 19%; background: #9dbed2; }
+.signal-critical { right: 19%; width: 25%; background: #a6535c; }
+.signal-plot .signal-recovery { top: 3px; right: 4px; bottom: auto; width: 5px; height: 5px; border-radius: 50%; background: #287b55; }
+.slot-detail { position: absolute; z-index: 5; top: calc(100% + 5px); width: min(402px, 100%); padding: 12px 15px;
+  background: #fff; border: 1px solid #bfd8cc; border-radius: 12px; box-shadow: 0 10px 30px #16352c20; font-size: 12px; }
+.slot-detail[data-pinned=false] { pointer-events: none; }
+.slot-detail header, .slot-counts, .slot-detail footer, .slot-event > div:not(.slot-source) { display: flex; align-items: center; gap: 8px; }
+.slot-detail header strong { font-size: 14px; }
+.slot-detail header span { color: var(--accent); font-size: 11px; }
+.slot-detail button, .slot-event b { margin-left: auto; flex: none; }
+.slot-counts { margin: 8px 0 2px; background: #f3f8f6; padding: 6px 8px; border-radius: 6px; flex-wrap: wrap; }
+.slot-counts span { color: #97363b; }
+.slot-list { max-height: min(32vh, 300px); overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere; }
+.slot-event { padding: 8px 3px; display: grid; gap: 4px; }
+.slot-event + .slot-event, .slot-detail footer { border-top: 1px solid var(--border); }
+.slot-event time, .slot-detail footer { color: var(--muted); }
+.slot-source { padding: 6px; background: #f6f9fb; font-size: 11px; margin-block: 3px; }
+.slot-source button { float: right; }
+.slot-detail footer { padding-top: 8px; }
+.slot-recovered { padding-top: 6px; color: var(--accent-dark); }
 .signal-timeline-foot { min-height: 20px; color: var(--muted); font-size: 11px; }
 .signal-legend { display: flex; gap: 5px; align-items: center; }
 .signal-legend i { width: 8px; height: 8px; border-radius: 2px; background: #9dbed2; }
 .signal-legend i:nth-child(2) { background: #a6535c; }
 .signal-legend i:nth-child(3) { background: #287b55; border-radius: 50%; }
-.signal-reading { font-size: 11px; }
 .replay-controls .timeline { margin-top: 4px; display: block; }
 .replay-controls .timeline-labels { margin-top: 3px; }
 .replay-metrics { display: grid; grid-template-columns: repeat(5,minmax(0, 1fr)); padding-block: 10px; }

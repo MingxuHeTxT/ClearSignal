@@ -9,7 +9,7 @@ import { generateScenario } from '../src/core/simulate.ts'
 import { activityAt, buildActivity, lifecycleAt } from '../src/web/activity.ts'
 import { buildPulse, pulseAt } from '../src/web/pulse.ts'
 import { buildReplay, replayFrame } from '../src/web/presentation.ts'
-import { buildTimeline, timelineFrame } from '../src/web/timeline.ts'
+import { buildTimeline, timelineBucket } from '../src/web/timeline.ts'
 
 const standard = parseAlarmCsv(readFileSync(new URL('../data/standard-input.csv', import.meta.url)))
 assert(standard.ok)
@@ -73,7 +73,7 @@ const replay = buildReplay(drillResult.decisions, drillResult.groups)
 const series = Array.from({ length: 121 }, (_, second) => {
   const now = DRILL_START + second * 1000
   const frame = activityAt(activity, now)
-  const bucket = timelineFrame(timeline, now, 1).bins[0]
+  const bucket = timelineBucket(timeline, second, now)
   const leaders = frame.active.map(row => {
     const info = lifecycleAt(row, drillResult.decisions, frame.countThrough, now)
     return { point: row.first.point, level: row.first.level, firstOffset: (row.first.timeMs - DRILL_START) / 1000,
