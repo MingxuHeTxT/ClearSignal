@@ -14,3 +14,6 @@
 设计参考用于信息层级、动画时长、稳定布局及提示状态。阶段二真实截图提供基线，阶段三的图像概念只用于构图，所有页面读数来自实际输入和算法。[Apple Motion](https://developer.apple.com/design/human-interface-guidelines/motion) · [Linear 设计更新](https://linear.app/now/behind-the-latest-design-refresh) · [Carbon Notification](https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines) · [Material Motion](https://m1.material.io/motion/duration-easing.html) · [Atlassian Motion](https://atlassian.design/foundations/motion)
 
 呼吸带知识条目引用 SCADA 监控中心采集、呈现和分析现场信息的通用说明。业务提示只描述清序的回放与匹配逻辑。[NIST SP 800-82r3，图 2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf#page=30)
+## V1.1 动态信息
+
+Signal Pulse 高 50 px，入场上浮 16 px、460 ms，退场上浮 14 px、360 ms。平稳沿用浅绿，活跃采用浅蓝，严重与危急分别使用琥珀及浅红，并保留文字状态。脉冲轴用浅蓝主柱、暗红危急子柱及独立绿点编码恢复输入。恢复动态保持低饱和绿色底，显示结束时间、级别及持续时长。减少动态效果关闭 CSS 与列表、柱区的位置动画。

@@ -1,33 +1,30 @@
-# 完整演示素材
+# V1.1 演示素材
 
-以下 14 段均采集自本地运行的网站。同一套截图及 GIF 用于项目主页、使用手册和汇报。标准赛题采用原始样例，风暴与活动队列采用标明来源的固定种子虚构模拟。规则短片合并了窗口示例，以便直接用同一批输入比较窗口。
+全部素材使用本地虚构数据或标准赛题。点击片段名称查看 GIF。两份高清 MP4 可下载供离线放映。
 
-| 片段 | 核心操作与观察点 | 适合位置 |
-| --- | --- | --- |
-| [综合演示](../assets/demo/showcase.gif) | 浏览总览、治理、回放与规则，看到端到端结果 | README，汇报备用 |
-| [运行总览](../assets/demo/overview.gif) | 点选级别和时间片，观察趋势与信息流联动 | 使用手册 |
-| [场景切换](../assets/demo/scenario-switch.gif) | 常规、标准赛题与风暴依次切换，来源与计数同步 | 使用手册 |
-| [CSV 导入](../assets/demo/csv-import.gif) | 打开实际文件，核对 15 条预览并压缩为 6 条 | 使用手册 |
-| [告警风暴](../assets/demo/alarm-storm.gif) | 同一时钟下查看三栏、合并数与活动优先队列 | README，PPT |
-| [恢复生命周期](../assets/demo/recovery-lifecycle.gif) | 甲站 40 秒恢复、乙站补位、甲站 58 秒再次告警 | README，PPT |
-| [规则与窗口](../assets/demo/rule-config.gif) | 调整危急窗口，对比 6→7→6 并查看真实事件标尺 | README，使用手册 |
-| [模拟生成](../assets/demo/data-generator.gif) | 修改参数、应用并查看数据来源 | 使用手册 |
-| [告警追溯](../assets/demo/alarm-trace.gif) | 打开生命周期、关联历史组和源行历史 | 使用手册，汇报备用 |
-| [结果导出](../assets/demo/export-results.gif) | 筛选并触发真实下载 | 使用手册 |
-| [Signal Pulse](../assets/demo/signal-pulse.gif) | 浏览使用提示、暂停并观察危急内容抢占 | README，PPT |
-| [风暴状态切换](../assets/demo/storm-transition.gif) | 平稳、活跃、风暴、回落，危急活动保持可见 | 专项实验，汇报备用 |
-| [活动优先队列](../assets/demo/priority-queue.gif) | 多级先后进队、同级首报顺序、恢复后补位 | 专项实验，汇报备用 |
-| [持续时间](../assets/demo/alarm-duration.gif) | 跨窗口沿用首报，暂停时冻结，重触发从新时点计时 | 使用手册，汇报备用 |
+| 片段 | GIF 时长 | MP4 |
+| --- | ---: | --- |
+| [产品综合演示](../assets/demo/v1.1/showcase.gif) | 24.0 秒 | [1080p](../assets/demo/v1.1/showcase.mp4) |
+| [总览级别联动](../assets/demo/v1.1/overview.gif) | 6.4 秒 | — |
+| [数据场景切换](../assets/demo/v1.1/scenario-switch.gif) | 8.1 秒 | — |
+| [CSV 导入与压缩](../assets/demo/v1.1/csv-import.gif) | 6.3 秒 | — |
+| [治理优先关注](../assets/demo/v1.1/governance-priority.gif) | 5.9 秒 | — |
+| [三栏风暴协同](../assets/demo/v1.1/alarm-storm.gif) | 10.9 秒 | — |
+| [危急排序与补位](../assets/demo/v1.1/priority-queue.gif) | 12.8 秒 | — |
+| [恢复与重新触发](../assets/demo/v1.1/recovery-lifecycle.gif) | 10.3 秒 | [1080p](../assets/demo/v1.1/recovery-lifecycle.mp4) |
+| [平稳知识提示](../assets/demo/v1.1/signal-pulse.gif) | 11.1 秒 | — |
+| [平稳、活跃、风暴与回落](../assets/demo/v1.1/storm-transition.gif) | 18.0 秒 | — |
+| [脉冲轴与历史拖动](../assets/demo/v1.1/signal-timeline.gif) | 12.0 秒 | — |
+| [有效恢复与历史链路](../assets/demo/v1.1/recovery-flow.gif) | 9.6 秒 | — |
+| [分级窗口调整与比较](../assets/demo/v1.1/rule-config.gif) | 6.8 秒 | — |
+| [种子参数生成](../assets/demo/v1.1/data-generator.gif) | 6.4 秒 | — |
+| [原始记录与生命周期追溯](../assets/demo/v1.1/alarm-trace.gif) | 6.0 秒 | — |
+| [筛选并导出](../assets/demo/v1.1/export-results.gif) | 6.1 秒 | — |
 
-## 复现与更新
+## 复录
 
-完整 [编码清单](../assets/demo/manifest.json) 记录帧数、时长、分辨率及体积。综合片段为 18.48 秒，其余为 7.20–11.45 秒，单个最大约 1.44 MB。录制指针为辅助标记。界面、结果和动态状态均取自真实运行。
+在本地启动网站，准备 Chrome、FFmpeg 和 ffprobe。首次使用 Playwright 视频录制时执行 `npx playwright install ffmpeg`。另开终端执行 `node scripts/record-v11.mjs`，或追加片段名，例如 `node scripts/record-v11.mjs signal-timeline`。复录会替换对应的 V1.1 片段并更新清单。原始视频保存在忽略目录 `artifacts/record-v11/`。
 
-启动 `npm run dev` 后，用本机 Chrome、Playwright 和 Python Pillow 录制。`scripts/capture-demo.mjs` 复用已验证的页面定位器及真实时间轴操作。使用固定 1440×900 的浏览器窗口，编码为 1152×720，便于 Markdown 和幻灯片共用。回放跨时刻部分通过实际页面时间轴采样，动作和过渡片段保留变化帧。
+导览和局部操作采用浏览器内录制专用指针、点击反馈及局部镜头。回放片段重点展示连续时间变化，起始场景和观察时点由脚本预设。录制源为 1600×900，MP4 经缩放编码为 1920×1080，GIF 为 960×540。 [文件清单](../assets/demo/v1.1/manifest.json)
 
-```powershell
-node scripts/capture-demo.mjs alarm-storm
-python scripts/encode-preview.py artifacts/capture/final/alarm-storm assets/demo/alarm-storm.gif --width 1152
-```
-
-批量复现可运行 `node scripts/capture-demo.mjs`，再运行 `python scripts/encode-preview.py artifacts/capture/final assets/demo --width 1152 --batch`。原始帧留在 Git 忽略的 `artifacts/`。阶段三 [试录素材](../assets/previews/replay-pilot.gif) 独立保留，作为流程验证证据。
+V1.0 的截图与动图作为历史档案留在原目录。 [旧版清单](../assets/demo/manifest.json)

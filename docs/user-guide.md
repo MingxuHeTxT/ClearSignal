@@ -1,14 +1,29 @@
 # 使用手册
 
+## V1.1 操作流程
+
+团队成员先按 [协作指南](team-workflow.md) 克隆私有仓库，安装依赖并启动。已在项目目录时可双击 `start.cmd`。运行总览默认加载常规运行，顶部场景选择器可切换标准赛题、告警风暴或完整告警治理演练。
+
+1. 在告警治理导入 CSV 或生成模拟数据。导入先查看预览及行号校验，通过后点「使用此数据并压缩」。生成表单支持场站数、事件数、续报和恢复概率及种子。
+2. 左侧筛选历史压缩记录、查看原始源行，右侧查看「活动告警 · 优先关注」。窗口标题下的观察截止是数据末尾，完整演练使用 120 秒截止。静态数据的持续时间固定。
+3. 进入场景回放并载入完整演练。播放、暂停、调倍速或用下方进度条改变观察时钟。Signal Pulse 在前 24 秒轮播知识，随后与告警状态同步。
+4. 在动态脉冲轴悬停查看各级告警和恢复，或拖动柱区浏览已发生的时间片。图表显示「历史浏览」，三栏继续随自己的回放时钟更新。点「跳转至此时刻」才改回放位置，点「返回最新」恢复图表自动跟随。
+5. 在 Recovery Flow 查看恢复时间和本轮持续时间。通过恢复项或活动告警打开生命周期抽屉，可从最近压缩组返回历史视角。
+6. 到规则配置测试同批数据的四级窗口，对照默认值或上次参数。回到告警治理筛选并导出，导出包含符合条件的全部历史压缩组。
+
+[治理与活动队列截图](../assets/screenshots/phase-6/governance-priority-1440.png) · [恢复与动态脉冲轴截图](../assets/screenshots/phase-6/drill-recovery-1920.png) · [真实操作素材](demo-capture.md)
+
+
+
 ## 启动与切换
 
 在项目根目录运行 `npm ci` 和 `npm run dev`，打开 [本地工作台](http://localhost:5173/)。Windows 也可双击 `start.cmd`。首次启动安装依赖，运行时只需本地服务。
 
 环境需要 Node.js 24 或更新版本，以及现代 Chromium 浏览器。现场机器可以提前完成 `npm ci` 与 `npm run build`。建议同时打开 [现场演示与备用素材](../deliverables/README.md)，方便切换到本地 GIF。
 
-顶部的「数据场景」可选常规运行、告警风暴、标准赛题或三栏协同演示。导入和模拟生成后，各自最近一次数据也加入选单。页面标题下方显示来源和模拟种子。刷新页面可回到初始场景和规则。
+顶部的「数据场景」可选常规运行、告警风暴、标准赛题、完整告警治理演练或三栏协同演示。导入和模拟生成后，各自最近一次数据也加入选单。页面标题下方显示来源和模拟种子。刷新页面可回到初始场景和规则。
 
-[操作预览 · 场景切换](../assets/demo/scenario-switch.gif)
+[操作预览 · 场景切换](../assets/demo/v1.1/scenario-switch.gif)
 
 ## 运行总览
 
@@ -17,9 +32,9 @@
 - 「播放信息流」按当前场景的事件时间推进。点击一条记录可按当前观察时点追溯。
 - 趋势下方的 Signal Pulse 汇总当前时点的告警和治理状态。可以暂停普通提示、手动切换知识内容，或打开完整信息。危急和风暴仍会优先显示。历史 CSV 默认以最后一条源事件的时刻为观察截止。
 
-![实际运行总览，四项指标、时间趋势、颜色与文字标识和呼吸带同屏](../assets/screenshots/phase-3/overview.png)
+![实际运行总览，四项指标、时间趋势、颜色与文字标识和呼吸带同屏](../assets/screenshots/phase-6/overview.png)
 
-[操作预览 · 总览联动](../assets/demo/overview.gif) · [Signal Pulse](../assets/demo/signal-pulse.gif)
+[操作预览 · 总览联动](../assets/demo/v1.1/overview.gif) · [Signal Pulse](../assets/demo/v1.1/signal-pulse.gif)
 
 ## 告警治理
 
@@ -31,7 +46,7 @@
 
 级别应为「危急」「严重」「一般」「提示」，类型为「告警」或「恢复」，时间格式为 `YYYY-MM-DD HH:mm:ss`。内容有逗号或换行时用双引号包裹，内容内的双引号应写成两个。校验失败会指出源行并保留之前的数据。修正后重新导入。
 
-[操作预览 · CSV 导入](../assets/demo/csv-import.gif) · [模拟参数](../assets/demo/data-generator.gif) · [结果导出](../assets/demo/export-results.gif)
+[操作预览 · CSV 导入](../assets/demo/v1.1/csv-import.gif) · [模拟参数](../assets/demo/v1.1/data-generator.gif) · [结果导出](../assets/demo/v1.1/export-results.gif)
 
 ## 场景回放
 
@@ -47,15 +62,15 @@
 
 支持暂停、重置、1×–128× 倍速、拖动时间轴与键盘控制。`Home` 回到起点，`End` 跳到结束，方向键微调。改变倍速只调整模拟时钟，压缩参数继续以 CSV 记录时间判断。
 
-![三栏并列的实际告警风暴回放，累计历史组和当前活动显示为独立读数](../assets/screenshots/phase-3/demo-storm-1440.png)
+![三栏并列的实际告警风暴回放，累计历史组和当前活动显示为独立读数](../assets/screenshots/phase-6/demo-storm-1440.png)
 
-[操作预览 · 风暴回放](../assets/demo/alarm-storm.gif) · [恢复与重触发](../assets/demo/recovery-lifecycle.gif) · [完整追溯](../assets/demo/alarm-trace.gif)
+[操作预览 · 风暴回放](../assets/demo/v1.1/alarm-storm.gif) · [恢复与重触发](../assets/demo/v1.1/recovery-lifecycle.gif) · [完整追溯](../assets/demo/v1.1/alarm-trace.gif)
 
 ## 规则配置
 
 四级窗口分别编辑整数秒，零秒使该级每条实际告警保留。点击「应用并重新压缩」更新当前结果。右侧可选默认窗口或本次调整前窗口作为比较基线。点击「恢复默认」按默认值重算。下方从实际决策挑选首报、边界和可用的合并、跨窗或恢复事件，可按级别切换示例。
 
-[操作预览 · 窗口配置](../assets/demo/rule-config.gif)
+[操作预览 · 窗口配置](../assets/demo/v1.1/rule-config.gif)
 
 ## 常见问题
 

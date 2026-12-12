@@ -1,13 +1,15 @@
 # 项目进度
 
-## 阶段六进行中 · V1.1
+## 阶段六 · V1.1.0 本地验收完成
 
 - 基线为 `97dce5e`，本地标记 `v1.0.0`，V1.1 在 `codex/v1.1-enhancement` 开发。
-- 6.1：GitHub CLI 2.107.0 完成设备授权，创建并核实 [MingxuHeTxT/ClearSignal](https://github.com/MingxuHeTxT/ClearSignal) 为 Private。按用户指示从独立临时仓库发布隐去邮箱的历史，逐个验证 11 个提交及标签对象，替换 19 个身份字段。远程 `main` / `develop` 为 `3172b74`，`codex/v1.1-enhancement` 为 `d86a567`，`v1.0.0` 已发布。全新克隆成功。本地原始历史保留。
+- 6.1：GitHub CLI 2.107.0 完成设备授权，创建并核实 [MingxuHeTxT/ClearSignal](https://github.com/MingxuHeTxT/ClearSignal) 为 Private。按用户指示从独立临时仓库发布隐去邮箱的历史，逐个验证 11 个提交及标签对象，替换 19 个身份字段。首次发布时远程 `main` / `develop` 为 `3172b74`，`codex/v1.1-enhancement` 为 `d86a567`，`v1.0.0` 已发布。全新克隆成功。本地原始历史保留。
 - 6.2：`src/core/simulate.ts` 已改为分类型持续时间模型；原三栏演示冻结为 V1.0 固定输入。独立演练 `src/core/drill.ts` 使用固定种子，0–24 秒无事件，随后活动、风暴、恢复补位及重新触发，观察结束保留活动异常。24 项测试及类型检查通过。
 - 6.3：告警治理和回放共用 `ActivityQueue`、活动索引及追溯。新增 Signal Timeline 历史拖动和 Recovery Flow，Pulse 加强浮入浮出。Chrome 生产构建全量回归通过，含两处队列同截止时点一致、10 万条分页、双桌面视口及减少动效。
 - 6.4：25 项单测、类型检查和构建通过。阶段截图在 `assets/screenshots/phase-6/`。Cutaway 规则样片已验证为 1920×1080，Chrome 与 Edge 生产构建回归通过。已完成 16 段 GIF 与 2 份 1080p MP4，见 docs/demo-capture.md。
 - 6.5：`data/results/phase6-experiments.json` 已保存六场景和四档窗口。原题 6 行逐条一致。完整演练 176 条，保留 35 条，7 轮有效恢复、3 轮危急恢复，截止时仍有 2 轮活动。
+
+- 代码与交互回归提交 c315f18，录制和实验提交 7700779（本地原始历史）。PowerPoint 已渲染 11 页，原生图表和表格各 1 个。Word 已渲染 4 页，讲稿 6 分 22 秒。发布使用独立脱敏历史，远端版本按 v1.1.0 标签核对。
 
 ## 阶段一交付
 
@@ -48,4 +50,4 @@
 - 22 项单元测试、TypeScript 检查、正式构建及 Chrome 生产预览回归全部通过。标准赛题六行导出逐行一致，三栏、Signal Pulse、规则配置与 10 万条生成和分页通过验收。
 - Edge 实际执行 `start.cmd`，拦截外网请求，并以虚拟时钟跑完两轮 1,800 条风暴，检查暂停、续播、重置、回拨、恢复补位与换场景。两轮终值均为 1,800 条原始事件和 468 条历史压缩记录。
 - 最终材料及现场准备见 [汇报索引](deliverables/README.md)，分项证据与限制见 [最终验收记录](docs/testing.md#阶段五最终验收)。
-- 本项目开发已结束。本地 Git 是交付基线。现场设备上的动画全屏放映、投屏字体和真人排练仍需预检。
+- 阶段五以本地 Git 为交付基线。现场设备上的动画全屏放映、投屏字体和真人排练仍需预检。
