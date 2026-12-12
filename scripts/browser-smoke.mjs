@@ -8,6 +8,7 @@ import { compressAlarms } from '../src/core/compress.ts'
 
 const base = process.env.CLEARSIGNAL_URL ?? 'http://localhost:5173/'
 const captureDir = process.env.CLEARSIGNAL_CAPTURE_DIR
+const shotNames = JSON.parse(await readFile(new URL('./screenshots.json', import.meta.url)))
 const browser = await chromium.launch({ channel: process.env.CLEARSIGNAL_BROWSER_CHANNEL ?? 'chrome' })
 const failures = []
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, acceptDownloads: true })
@@ -19,9 +20,9 @@ page.on('request', request => {
 })
 
 async function capture(name) {
-  if (!captureDir) return
+  if (!captureDir || !shotNames[name]) return
   await mkdir(captureDir, { recursive: true })
-  await page.screenshot({ path: resolve(captureDir, `${name}.png`), animations: 'disabled' })
+  await page.screenshot({ path: resolve(captureDir, `${shotNames[name]}.png`), animations: 'disabled' })
 }
 
 const nav = (name) => page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name, exact: true }).click()
@@ -380,7 +381,6 @@ try {
   await capture('governance-priority-1440')
   console.log('✓ 完整演练、动态时间片、拖动与独立跳转、有效恢复、两页活动队列截止时刻一致')
 
-  await capture('governance')
   await page.getByRole('button', { name: '生成模拟数据' }).click()
   const generator = page.getByRole('dialog', { name: '生成模拟数据' })
   await generator.getByLabel('场景模板').selectOption('pressure')

@@ -1,0 +1,16 @@
+{
+  "overview": "01_运行总览",
+  "governance-priority-1440": "02_治理与活动队列",
+  "storm-replay": "03_告警风暴回放",
+  "rules": "04_规则重算对比",
+  "trace": "05_原始告警追溯",
+  "drill-quiet-1440": "06_平稳知识提示",
+  "demo-storm-1440": "07_三栏同步回放",
+  "demo-storm-1920": "08_三栏同步全高清",
+  "drill-recovery-1920": "09_恢复与补位",
+  "timeline-history-1440": "10_时间片固定与展开",
+  "timeline-first-1920": "11_回放结束追溯首报",
+  "lifecycle-drawer": "12_活动生命周期",
+  "recovery-transition": "13_恢复退出过渡",
+  "overview-mobile": "14_窄屏总览"
+}

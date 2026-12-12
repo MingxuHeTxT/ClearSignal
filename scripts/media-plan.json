@@ -1,0 +1,128 @@
+[
+  {
+    "id": "showcase",
+    "name": "01_平台综合演示",
+    "scene": "常规与完整演练",
+    "slide": 5
+  },
+  {
+    "id": "overview",
+    "name": "02_运行总览与级别筛选",
+    "scene": "常规运行",
+    "slide": 6
+  },
+  {
+    "id": "scenario-switch",
+    "name": "03_多场景切换",
+    "scene": "常规、风暴与赛题",
+    "slide": 6
+  },
+  {
+    "id": "signal-pulse",
+    "name": "04_平稳期知识轮播",
+    "scene": "完整演练",
+    "slide": 7
+  },
+  {
+    "id": "storm-transition",
+    "name": "05_从平稳到风暴回落",
+    "scene": "完整演练",
+    "slide": 7
+  },
+  {
+    "id": "csv-import",
+    "name": "06_CSV校验与导入",
+    "scene": "合成异常与标准赛题",
+    "slide": 12
+  },
+  {
+    "id": "data-generator",
+    "name": "07_固定种子模拟生成",
+    "scene": "自定义240条",
+    "slide": 12
+  },
+  {
+    "id": "alarm-storm",
+    "name": "08_告警风暴三栏回放",
+    "scene": "完整演练",
+    "slide": 8
+  },
+  {
+    "id": "priority-queue",
+    "name": "09_优先排序与恢复补位",
+    "scene": "完整演练",
+    "slide": 9
+  },
+  {
+    "id": "duration",
+    "name": "10_活动持续时间与暂停",
+    "scene": "完整演练",
+    "slide": 9
+  },
+  {
+    "id": "recovery-lifecycle",
+    "name": "11_恢复退出与重新触发",
+    "scene": "完整演练",
+    "slide": 9
+  },
+  {
+    "id": "signal-timeline",
+    "name": "12_动态脉冲轴与拖动追溯",
+    "scene": "完整演练",
+    "slide": 10
+  },
+  {
+    "id": "recovery-flow",
+    "name": "13_有效恢复与生命周期",
+    "scene": "完整演练",
+    "slide": 9
+  },
+  {
+    "id": "controls",
+    "name": "14_回放倍速定位与重置",
+    "scene": "完整演练",
+    "slide": 8
+  },
+  {
+    "id": "rule-config",
+    "name": "15_分级窗口调整与比较",
+    "scene": "常规运行",
+    "slide": 11
+  },
+  {
+    "id": "windows",
+    "name": "16_时间窗口边界可视化",
+    "scene": "标准赛题",
+    "slide": 11
+  },
+  {
+    "id": "alarm-trace",
+    "name": "17_历史组与原始事件追溯",
+    "scene": "标准赛题",
+    "slide": 12
+  },
+  {
+    "id": "trend",
+    "name": "18_趋势图与信息流联动",
+    "scene": "常规运行",
+    "slide": 6
+  },
+  {
+    "id": "export-results",
+    "name": "19_筛选与导出",
+    "scene": "标准赛题",
+    "slide": 12
+  },
+  {
+    "id": "workflow",
+    "name": "20_导入调参追溯与导出",
+    "scene": "标准赛题",
+    "slide": 12
+  },
+  {
+    "id": "governance-priority",
+    "name": "21_治理页活动告警队列",
+    "scene": "完整演练",
+    "slide": 5
+  }
+]

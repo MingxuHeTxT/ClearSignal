@@ -7,9 +7,12 @@ import { seekReplay } from './replay-actions.mjs'
 
 const base = new URL(process.env.CLEARSIGNAL_URL ?? 'http://localhost:5173/')
 if (!['localhost', '127.0.0.1', '[::1]'].includes(base.hostname)) throw new Error('录制仅使用本地网站。')
-const assets = resolve('assets/demo/v1.1')
-const raw = resolve('artifacts/record-v11')
-const viewport = { width: 1600, height: 900 }
+const assets = resolve('项目成果合集')
+const plan = JSON.parse(await readFile(new URL('./media-plan.json', import.meta.url)))
+const gifs = resolve(assets, '02_功能演示GIF')
+const videos = resolve(assets, '03_功能演示视频')
+const raw = resolve('artifacts/final-recordings')
+const viewport = { width: 1920, height: 1080 }
 const standardInput = resolve('data/standard-input.csv')
 const only = new Set(process.argv.slice(2))
 const byteSize = async file => (await stat(file)).size
@@ -89,7 +92,7 @@ function controls(page) {
 }
 
 const records = [
-  { id: 'showcase', title: '产品综合演示', route: 'overview', video: true, async run(c) {
+  { id: 'showcase', route: 'overview', async run(c) {
     await c.click(c.nav('告警治理'))
     await c.page.getByRole('region', { name: '活动告警 · 优先关注' }).waitFor()
     await c.hold(1400)
@@ -99,19 +102,27 @@ const records = [
     await c.play()
     await c.hold(15_600)
     assert.equal(await c.pulse.getAttribute('data-priority'), 'P0')
+    await c.click(c.nav('规则配置'), false)
+    await c.hold(1750)
   } },
-  { id: 'overview', title: '总览级别联动', route: 'overview', async run(c) {
+  { id: 'overview', route: 'overview', async run(c) {
     await c.click(c.page.locator('.severity-row').filter({ hasText: '危急' }))
     await c.page.locator('.severity-row[aria-pressed="true"]').waitFor()
-    await c.hold(1600)
+    await c.hold(2700)
   } },
-  { id: 'scenario-switch', title: '数据场景切换', route: 'overview', async run(c) {
+  { id: 'scenario-switch', route: 'overview', async run(c) {
     await c.setScenario('storm', '告警风暴 · 虚构模拟')
     await c.hold(750)
     await c.setScenario('standard', '标准赛题 · 任务书原始样例')
     await c.hold(1000)
   } },
-  { id: 'csv-import', title: 'CSV 导入与压缩', route: 'governance', async run(c) {
+  { id: 'csv-import', route: 'governance', async run(c) {
+    const invalid = c.page.waitForEvent('filechooser')
+    await c.click(c.button('导入 CSV'), false)
+    await (await invalid).setFiles({ name: '合成异常.csv', mimeType: 'text/csv',
+      buffer: Buffer.from('测点名称,告警级别,告警内容,时间,类型\n验证点,未知,验证,2026-04-25 10:00:00,告警') })
+    await c.page.getByText('第 2 行', { exact: false }).waitFor()
+    await c.hold(1700)
     const chooser = c.page.waitForEvent('filechooser')
     await c.click(c.button('导入 CSV'), false)
     await (await chooser).setFiles(standardInput)
@@ -121,7 +132,7 @@ const records = [
     await c.button('压缩结果 6').waitFor()
     await c.hold(1400)
   } },
-  { id: 'governance-priority', title: '治理优先关注', route: 'governance', preset: 'drill', async run(c) {
+  { id: 'governance-priority', route: 'governance', preset: 'drill', async run(c) {
     const panel = c.page.getByRole('region', { name: '活动告警 · 优先关注' })
     await c.click(panel.getByRole('button', { name: '查看生命周期 演练甲站保护Ⅰ' }), false)
     await c.page.getByRole('dialog', { name: '活动告警生命周期' }).waitFor()
@@ -129,14 +140,14 @@ const records = [
     await c.page.keyboard.press('Escape')
     await c.hold(1000)
   } },
-  { id: 'alarm-storm', title: '三栏风暴协同', route: 'replay', preset: 'drill', second: 39, async run(c) {
+  { id: 'alarm-storm', route: 'replay', preset: 'drill', second: 39, async run(c) {
     await c.speed(4)
     await c.play()
     await c.hold(7000)
     assert.equal(await c.pulse.getAttribute('data-mode'), 'storm')
     await c.pause()
   } },
-  { id: 'priority-queue', title: '危急排序与补位', route: 'replay', preset: 'drill', second: 72, async run(c) {
+  { id: 'priority-queue', route: 'replay', preset: 'drill', second: 72, async run(c) {
     await c.speed(2)
     await c.play()
     await c.queue.locator('.activity-row').first().getByText('演练乙站保护Ⅱ', { exact: true }).waitFor()
@@ -144,7 +155,7 @@ const records = [
     await c.pause()
     assert.equal(await c.queue.locator('.activity-main strong').first().textContent(), '演练己站保护Ⅲ')
   } },
-  { id: 'recovery-lifecycle', title: '恢复与重新触发', route: 'replay', preset: 'drill', second: 75, video: true, async run(c) {
+  { id: 'recovery-lifecycle', route: 'replay', preset: 'drill', second: 75, async run(c) {
     await c.speed(4)
     await c.play()
     await c.flow.getByRole('button', { name: '追溯已恢复生命周期 演练甲站保护Ⅰ' }).waitFor()
@@ -152,21 +163,21 @@ const records = [
     await c.pause()
     assert.equal(await c.queue.locator('.activity-main strong').first().textContent(), '演练甲站保护Ⅰ')
   } },
-  { id: 'signal-pulse', title: '平稳知识提示', route: 'replay', preset: 'drill', async run(c) {
+  { id: 'signal-pulse', route: 'replay', preset: 'drill', async run(c) {
     await c.speed(2)
     await c.play()
     await c.pulse.getByText('业务提示', { exact: true }).waitFor()
     await c.hold(1150)
     await c.pause()
   } },
-  { id: 'storm-transition', title: '平稳、活跃、风暴与回落', route: 'replay', preset: 'drill', async run(c) {
+  { id: 'storm-transition', route: 'replay', preset: 'drill', async run(c) {
     await c.speed(8)
     await c.play()
     await c.hold(15_500)
     assert.equal(await c.pulse.getAttribute('data-mode'), 'steady')
     assert.equal(await c.pulse.getAttribute('data-priority'), 'P0')
   } },
-  { id: 'signal-timeline', title: '有效告警片、固定追溯与历史拖动', route: 'replay', preset: 'drill', video: true, async run(c) {
+  { id: 'signal-timeline', route: 'replay', preset: 'drill', async run(c) {
     const bar = index => c.chart.locator('.signal-bin[data-index="' + index + '"]')
     const preview = c.chart.getByRole('tooltip')
     const fixed = c.chart.getByRole('region', { name: '固定时间片详情' })
@@ -211,7 +222,7 @@ const records = [
     await c.zoom({ x: 0, y: 0 }, 1)
     await c.hold(1400)
   } },
-  { id: 'recovery-flow', title: '有效恢复与历史链路', route: 'replay', preset: 'drill', second: 74, async run(c) {
+  { id: 'recovery-flow', route: 'replay', preset: 'drill', second: 74, async run(c) {
     await c.speed(2)
     await c.play()
     const recovery = c.flow.getByRole('button', { name: '追溯已恢复生命周期 演练甲站保护Ⅰ' })
@@ -222,13 +233,13 @@ const records = [
     await c.hold(1350)
     await c.page.keyboard.press('Escape')
   } },
-  { id: 'rule-config', title: '分级窗口调整与比较', route: 'rules', async run(c) {
+  { id: 'rule-config', route: 'rules', async run(c) {
     await c.fill(c.page.getByLabel('危急压缩窗口'), '0')
     await c.click(c.button('应用并重新压缩'))
     await c.page.getByRole('status').filter({ hasText: '已按当前窗口重新计算' }).waitFor()
     await c.hold(1400)
   } },
-  { id: 'data-generator', title: '种子参数生成', route: 'governance', async run(c) {
+  { id: 'data-generator', route: 'governance', async run(c) {
     await c.click(c.button('生成模拟数据'), false)
     const form = c.page.getByRole('dialog', { name: '生成模拟数据' })
     await c.fill(form.getByLabel('记录数量'), '240')
@@ -237,7 +248,7 @@ const records = [
     await c.button('原始记录 240').waitFor()
     await c.hold(1500)
   } },
-  { id: 'alarm-trace', title: '原始记录与生命周期追溯', route: 'governance', preset: 'standard', async run(c) {
+  { id: 'alarm-trace', route: 'governance', preset: 'standard', async run(c) {
     await c.click(c.page.getByRole('button', { name: /^查看追溯/ }).first(), false)
     const drawer = c.page.getByRole('dialog', { name: '原始告警追溯' })
     await drawer.waitFor()
@@ -245,7 +256,7 @@ const records = [
     await c.hold(1800)
     await c.page.keyboard.press('Escape')
   } },
-  { id: 'export-results', title: '筛选并导出', route: 'governance', preset: 'standard', async run(c) {
+  { id: 'export-results', route: 'governance', preset: 'standard', async run(c) {
     await c.page.getByLabel('告警级别').selectOption('危急')
     const download = c.page.waitForEvent('download')
     await c.click(c.button('导出结果 CSV'))
@@ -253,60 +264,142 @@ const records = [
     await c.page.getByRole('status').filter({ hasText: '已发起' }).waitFor()
     await c.hold(1500)
   } },
+  { id: 'duration', route: 'replay', preset: 'drill', second: 53, async run(c) {
+    await c.speed(2)
+    await c.play()
+    await c.hold(3500)
+    await c.pause()
+    const clock = c.queue.locator('.activity-duration').first()
+    const frozen = await clock.innerText()
+    await c.hold(1650)
+    assert.equal(await clock.innerText(), frozen)
+    await c.play()
+    await c.hold(2300)
+    assert.notEqual(await clock.innerText(), frozen)
+  } },
+  { id: 'controls', route: 'replay', preset: 'drill', async run(c) {
+    await c.speed(8)
+    await c.play()
+    await c.hold(4150)
+    await c.pause()
+    const slider = c.page.getByLabel('回放时间轴')
+    const box = await slider.boundingBox()
+    await c.glide({ x: box.x + box.width * .55, y: box.y + box.height / 2 })
+    await c.page.mouse.down()
+    await c.page.mouse.up()
+    await c.hold(1450)
+    await c.click(c.button('重置'), false)
+    assert.equal(await c.chart.locator('.signal-bin').count(), 0)
+    await c.hold(850)
+  } },
+  { id: 'windows', route: 'rules', preset: 'standard', async run(c) {
+    const selector = c.page.getByLabel('窗口示例级别')
+    for (const level of ['严重', '一般']) {
+      await c.operate(selector, () => selector.selectOption(level), false)
+      await c.hold(2100)
+    }
+    await c.page.getByText('跨窗新组 10:00:30', { exact: true }).waitFor()
+  } },
+  { id: 'trend', route: 'overview', async run(c) {
+    const plot = await c.page.locator('.chart-plot').boundingBox()
+    for (const ratio of [.31, .73]) {
+      const x = plot.x + plot.width * ratio
+      const y = plot.y + plot.height * .55
+      await c.glide({ x, y })
+      await c.hold(550)
+      await c.page.mouse.click(x, y)
+      await c.hold(1500)
+    }
+    await c.page.getByLabel('查看时间片').press('Home')
+  } },
+  { id: 'workflow', route: 'governance', async run(c) {
+    const chooser = c.page.waitForEvent('filechooser')
+    await c.click(c.button('导入 CSV'), false)
+    await (await chooser).setFiles(standardInput)
+    await c.hold(1400)
+    await c.click(c.button('使用此数据并压缩'), false)
+    await c.button('压缩结果 6').waitFor()
+    await c.hold(1000)
+    await c.click(c.nav('规则配置'), false)
+    await c.fill(c.page.getByLabel('危急压缩窗口'), '0')
+    await c.click(c.button('应用并重新压缩'), false)
+    await c.page.getByText('默认 5 秒 · 当前 0 秒', { exact: true }).waitFor()
+    await c.hold(1400)
+    await c.click(c.nav('告警治理'), false)
+    await c.button('压缩结果 7').waitFor()
+    await c.click(c.page.getByRole('button', { name: /^查看追溯/ }).first(), false)
+    await c.hold(1450)
+    await c.page.keyboard.press('Escape')
+    const download = c.page.waitForEvent('download')
+    await c.click(c.button('导出结果 CSV'), false)
+    assert.match((await download).suggestedFilename(), /压缩结果\.csv$/)
+    await c.hold(1300)
+  } },
 ]
 
-await mkdir(assets, { recursive: true })
+await mkdir(gifs, { recursive: true })
+await mkdir(videos, { recursive: true })
 await mkdir(raw, { recursive: true })
 const browser = await chromium.launch({ channel: process.env.CLEARSIGNAL_BROWSER_CHANNEL ?? 'chrome' })
-const manifestFile = resolve(assets, 'manifest.json')
+const manifestFile = resolve(assets, '演示素材清单.json')
 const manifest = new Map((await readFile(manifestFile, 'utf8')
   .then(contents => JSON.parse(contents).clips)
   .catch(error => { if (error.code === 'ENOENT') return []; throw error }))
   .map(clip => [clip.id, clip]))
 try {
-  for (const { id, title, route, preset, second, run, video } of records.filter(record => !only.size || only.has(record.id))) {
-    const context = await browser.newContext({ viewport, recordVideo: { dir: raw, size: viewport }, acceptDownloads: true })
-    await context.route('**/*', route => new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort())
-    const page = await context.newPage()
-    const recording = page.video()
+  for (const entry of plan) {
+    const { id, name } = entry
+    if (only.size ? !only.has(id) : manifest.has(id)) continue
+    const { route, preset, second, run } = records.find(item => item.id === id)
+    console.log('Recording', name)
     try {
-      await page.goto(new URL(`#${route}`, base).href)
-      await page.getByRole('heading', { level: 1 }).waitFor()
-      await page.evaluate(cursorLayer)
-      const c = controls(page)
-      if (preset) {
-        const label = preset === 'drill' ? '完整告警治理演练 · 预设虚构演练' : '标准赛题 · 任务书原始样例'
-        await page.getByLabel('数据场景').selectOption(preset)
-        await page.getByText(label, { exact: false }).first().waitFor()
+      const context = await browser.newContext({ viewport, recordVideo: { dir: raw, size: viewport }, acceptDownloads: true })
+      await context.route('**/*', route => new URL(route.request().url()).origin === base.origin ? route.continue() : route.abort())
+      const page = await context.newPage()
+      page.setDefaultTimeout(14000)
+      const recording = page.video()
+      try {
+        await page.goto(new URL(`#${route}`, base).href)
+        await page.getByRole('heading', { level: 1 }).waitFor()
+        await page.evaluate(cursorLayer)
+        const c = controls(page)
+        if (preset) {
+          const label = preset === 'drill' ? '完整告警治理演练 · 预设虚构演练' : '标准赛题 · 任务书原始样例'
+          await page.getByLabel('数据场景').selectOption(preset)
+          await page.getByText(label, { exact: false }).first().waitFor()
+        }
+        if (second !== undefined) await c.seek(second)
+        await c.glide({ x: 250, y: 145 })
+        await c.hold(1050)
+        await run(c)
+        await c.hold(1000)
+      } finally {
+        await context.close()
       }
-      if (second !== undefined) await c.seek(second)
-      await c.glide({ x: 250, y: 145 })
-      await c.hold(1050)
-      await run(c)
-      await c.hold(1000)
-    } finally {
-      await context.close()
+      const input = await recording.path()
+      const gif = resolve(gifs, name + ".gif")
+      await ff('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', '0.65', '-i', input,
+        '-filter_complex', 'fps=8,scale=960:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=72:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
+        '-loop', '0', gif])
+      const description = { ...entry, gif: name + ".gif", gifBytes: await byteSize(gif) }
+      {
+        const mp4 = resolve(videos, name + ".mp4")
+        await ff('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', '0.65', '-i', input, '-vf', 'scale=1920:1080:flags=lanczos',
+          '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '4', '-crf', '21', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4])
+        description.mp4 = name + ".mp4"
+        description.mp4Bytes = await byteSize(mp4)
+        description.probe = JSON.parse(await ff('ffprobe',
+          ['-v', 'error', '-show_entries', 'stream=width,height,codec_name:format=duration', '-of', 'json', mp4], true))
+      }
+      manifest.set(id, description)
+      const clips = plan.flatMap(({ id }) => manifest.has(id) ? [manifest.get(id)] : [])
+      await writeFile(manifestFile, JSON.stringify({ version: '1.2.0', clips }, null, 2) + '\n')
+      console.log('Ready', name, description.probe.format.duration)
+    } catch (error) {
+      console.error('Failed', id, error)
+      process.exitCode = 1
     }
-    const input = await recording.path()
-    const gif = resolve(assets, `${id}.gif`)
-    await ff('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', preset ? '0.8' : '0.3', '-i', input,
-      '-filter_complex', 'fps=8,scale=960:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=72:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle',
-      '-loop', '0', gif])
-    const description = { id, title, gif: `${id}.gif`, gifBytes: await byteSize(gif) }
-    if (video) {
-      const mp4 = resolve(assets, `${id}.mp4`)
-      await ff('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-ss', '0.35', '-i', input, '-vf', 'scale=1920:1080:flags=lanczos',
-        '-c:v', 'libx264', '-preset', 'fast', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4])
-      description.mp4 = `${id}.mp4`
-      description.mp4Bytes = await byteSize(mp4)
-      description.probe = JSON.parse(await ff('ffprobe',
-        ['-v', 'error', '-show_entries', 'stream=width,height,codec_name:format=duration', '-of', 'json', mp4], true))
-    }
-    manifest.set(id, description)
-    console.log(`${id}: ${Math.round(description.gifBytes / 1024)} KiB`)
   }
 } finally {
   await browser.close()
-  const clips = records.flatMap(({ id }) => manifest.has(id) ? [manifest.get(id)] : [])
-  await writeFile(manifestFile, JSON.stringify({ version: '1.1', clips }, null, 2) + '\n')
 }

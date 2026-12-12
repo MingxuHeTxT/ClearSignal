@@ -15,7 +15,7 @@ from matplotlib.patches import Patch
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data/results/phase4-experiments.json").read_text(encoding="utf-8"))
-OUT = ROOT / "assets/experiments"
+OUT = ROOT / "artifacts/phase4-figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
 MIST, WHITE, TEXT, MUTED, GRID = "#F4F8F6", "#FFFFFF", "#17392E", "#4C665B", "#DDE9E3"
