@@ -3,6 +3,9 @@ import { test } from 'node:test'
 import { compressAlarms } from '../src/core/compress.ts'
 import { exportEventsCsv, parseAlarmCsv } from '../src/core/csv.ts'
 import { generateScenario } from '../src/core/simulate.ts'
+import { DRILL_START, DRILL_END, generateLifecycleDrill } from '../src/core/drill.ts'
+import { activityAt, buildActivity, lifecycleAt } from '../src/web/activity.ts'
+import { buildPulse, pulseAt } from '../src/web/pulse.ts'
 
 test('reproduces event sequences and parameter labels from the same seed', () => {
   const regular = generateScenario('regular')
@@ -57,4 +60,42 @@ test('supports maximum scale on demand and rejects unsupported parameters', () =
   for (const params of [{ count: 0 }, { count: 100_001 }, { stations: 0 }, { seed: -1 }, { recoveryChance: NaN }, { repeatChance: 1.01 }]) {
     assert.throws(() => generateScenario('storm', params), RangeError)
   }
+})
+
+test('simulated recovery occurs after a typed minimum lifetime and never extends a closed episode', () => {
+  for (const preset of ['regular', 'storm', 'pressure']) {
+    const { events } = generateScenario(preset, { count: 1800 })
+    const result = compressAlarms(events)
+    const activity = buildActivity(result.decisions)
+    const closed = activity.closed.map(row => lifecycleAt(row, result.decisions, events.length, events.at(-1).timeMs))
+    assert.equal(closed.length, result.stats.recoveryEvents)
+    assert(closed.every(row => row.duration >= 5000 && row.last.timeMs < row.recovery.timeMs))
+    assert(new Set(closed.map(row => row.duration)).size > 10)
+    assert(activityAt(activity, events.at(-1).timeMs).count > 0)
+  }
+  assert(generateScenario('storm', { recoveryChance: 0 }).events.every(event => event.type === '告警'))
+})
+
+test('fixed drill progresses from silence to storm, recovery, resequencing and retrigger', () => {
+  const input = generateLifecycleDrill()
+  assert.deepEqual(input, generateLifecycleDrill())
+  assert.equal(input[0].timeMs, DRILL_START + 24_000)
+  const result = compressAlarms(input)
+  const activity = buildActivity(result.decisions)
+  const pulse = buildPulse(result.decisions)
+  const at = seconds => activityAt(activity, DRILL_START + seconds * 1000)
+  assert.equal(at(23).count, 0)
+  assert.equal(pulseAt(pulse, DRILL_START + 36_000).mode, 'active')
+  assert.equal(pulseAt(pulse, DRILL_START + 60_000).mode, 'storm')
+  const first = at(77).active[0]
+  assert.match(first.first.point, /甲站/)
+  assert.equal(first.first.timeMs, DRILL_START + 24_000)
+  assert.match(at(78).active[0].first.point, /乙站/)
+  assert.match(at(88).active[0].first.point, /己站/)
+  assert.equal(result.decisions[first.end].event.timeMs, DRILL_START + 78_000)
+  const triggered = at(98).active.find(row => row.first.point === first.first.point)
+  assert.notEqual(triggered.id, first.id)
+  assert.equal(triggered.first.timeMs, DRILL_START + 95_000)
+  assert.equal(pulseAt(pulse, DRILL_END).mode, 'steady')
+  assert(activityAt(activity, DRILL_END).count > 0)
 })

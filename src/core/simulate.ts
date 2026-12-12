@@ -27,21 +27,22 @@ interface Signal {
   level: AlarmLevel
   alarm: string
   recovery: string
+  duration: readonly [minimum: number, usualMaximum: number]
 }
 
 const SIGNALS: readonly Signal[] = [
-  { point: '断路器DL01', level: '严重', alarm: '断路器分位动作', recovery: '断路器分位复归' },
-  { point: '断路器DL01', level: '严重', alarm: '机构储能异常', recovery: '机构储能异常' },
-  { point: '断路器DL01', level: '危急', alarm: '保护启动', recovery: '保护信号复归' },
-  { point: '保护装置PR02', level: '危急', alarm: '保护启动', recovery: '保护信号复归' },
-  { point: 'I母电压', level: '一般', alarm: '电压超过上限', recovery: '电压恢复正常' },
-  { point: 'II母电压', level: '一般', alarm: '电压超过上限', recovery: '电压恢复正常' },
-  { point: '远动终端RT01', level: '提示', alarm: '通信中断', recovery: '通信恢复' },
+  { point: '断路器DL01', level: '严重', alarm: '断路器分位动作', recovery: '断路器分位复归', duration: [5, 25] },
+  { point: '断路器DL01', level: '严重', alarm: '机构储能异常', recovery: '机构储能异常', duration: [60, 240] },
+  { point: '断路器DL01', level: '危急', alarm: '保护启动', recovery: '保护信号复归', duration: [14, 60] },
+  { point: '保护装置PR02', level: '危急', alarm: '保护启动', recovery: '保护信号复归', duration: [24, 90] },
+  { point: 'I母电压', level: '一般', alarm: '电压超过上限', recovery: '电压恢复正常', duration: [40, 150] },
+  { point: 'II母电压', level: '一般', alarm: '电压超过上限', recovery: '电压恢复正常', duration: [40, 150] },
+  { point: '远动终端RT01', level: '提示', alarm: '通信中断', recovery: '通信恢复', duration: [20, 100] },
 ]
 
 const START_TIME = Date.UTC(2026, 4, 18, 9)
 
-function randomSource(seed: number): () => number {
+export function randomSource(seed: number): () => number {
   // Mulberry32, with unsigned 32-bit state. All seeds including zero are supported.
   let state = seed
   return () => {
@@ -50,6 +51,16 @@ function randomSource(seed: number): () => number {
     mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61)
     return ((mixed ^ (mixed >>> 14)) >>> 0) / 0x1_0000_0000
   }
+}
+
+function recoveryDelay(signal: Signal, chance: number, random: () => number) {
+  if (chance === 0) return Infinity
+  const [minimum, maximum] = signal.duration
+  // A seeded duration within the first interval, followed by more intervals when
+  // the event stays active. This samples the same schedule at any replay speed.
+  const intervals = chance === 1 ? 0 : Math.floor(Math.log1p(-random()) / Math.log1p(-chance))
+  const width = maximum - minimum + 1
+  return minimum + Math.floor(random() * width) + intervals * width
 }
 
 function validateParameters(parameters: SimulationParameters): void {
@@ -72,30 +83,44 @@ export function generateScenario(preset: SimulationPreset, overrides: Partial<Si
   validateParameters(parameters)
   const random = randomSource(parameters.seed)
   const whole = (limit: number) => Math.floor(random() * limit)
-  const stationTimes = Array.from({ length: parameters.stations }, () => START_TIME + whole(8) * 1000)
+  const stations = Array.from({ length: parameters.stations }, () => ({
+    time: START_TIME + whole(8) * 1000,
+    active: new Set<string>(),
+    nextDevice: 2,
+  }))
   const events: AlarmEvent[] = []
 
   for (let episode = 0; events.length < parameters.count; episode++) {
-    const station = episode % parameters.stations
+    const stationIndex = episode % parameters.stations
+    const station = stations[stationIndex]!
     const signal = SIGNALS[whole(SIGNALS.length)]!
-    const point = `模拟${String(station + 1).padStart(2, '0')}站${signal.point}`
+    const identity = `${signal.point}|${signal.alarm}`
+    const open = station.active.has(identity)
+    const device = open ? `${signal.point}·间隔${station.nextDevice++}` : signal.point
+    const point = `模拟${String(stationIndex + 1).padStart(2, '0')}站${device}`
     const slowerReports = random() < 0.18
     // Reserve one event per station that has yet to appear in the first cycle.
     const episodeLimit = parameters.count - Math.max(0, parameters.stations - episode - 1)
-    const hasRecovery = random() < parameters.recoveryChance && events.length + 1 < episodeLimit
-    const alarmLimit = episodeLimit - Number(hasRecovery)
-    let timeMs = stationTimes[station]!
+    const delay = recoveryDelay(signal, parameters.recoveryChance, random)
+    const recoverable = delay <= signal.duration[1] * 2 && events.length + 1 < episodeLimit
+    const recoveryTime = recoverable ? station.time + delay * 1000 : Infinity
+    const alarmLimit = episodeLimit - Number(recoverable)
+    let timeMs = station.time
 
     for (let reports = 1; ; reports++) {
       events.push({ point, level: signal.level, content: signal.alarm, type: '告警', timeMs, time: formatAlarmTime(timeMs), sourceLine: 0 })
       if (events.length >= alarmLimit || reports === 12 || random() >= parameters.repeatChance) break
-      timeMs += (slowerReports ? 6 + whole(9) : 1 + whole(2)) * 1000
+      const next = timeMs + (slowerReports ? 6 + whole(9) : 1 + whole(2)) * 1000
+      if (next >= recoveryTime) break
+      timeMs = next
     }
-    if (hasRecovery) {
-      timeMs += (1 + whole(4)) * 1000
+    if (recoverable) {
+      timeMs = recoveryTime
       events.push({ point, level: signal.level, content: signal.recovery, type: '恢复', timeMs, time: formatAlarmTime(timeMs), sourceLine: 0 })
+    } else if (!open) {
+      station.active.add(identity)
     }
-    stationTimes[station] = timeMs + (preset === 'regular' ? 15 + whole(61) : 1 + whole(4)) * 1000
+    station.time = timeMs + (preset === 'regular' ? 15 + whole(61) : 1 + whole(4)) * 1000
   }
 
   events.sort((a, b) => a.timeMs - b.timeMs)

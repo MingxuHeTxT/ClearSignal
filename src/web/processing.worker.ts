@@ -2,6 +2,7 @@ import sample from '../../data/standard-input.csv?raw'
 import { compressAlarms, DEFAULT_WINDOWS } from '../core/compress.ts'
 import type { CompressionStats, WindowSettings } from '../core/compress.ts'
 import { parseAlarmCsv } from '../core/csv.ts'
+import { DRILL_START, DRILL_END, DRILL_SEED, generateLifecycleDrill } from '../core/drill.ts'
 import { LEVELS } from '../core/model.ts'
 import { generateScenario } from '../core/simulate.ts'
 import { SCENARIOS } from './data.ts'
@@ -27,6 +28,8 @@ async function processWork(work: Work): Promise<WorkResult> {
   }
   if (preset === 'demo') return run({ id: 'demo', name: SCENARIOS.demo, source: `虚构模拟 · 种子 ${DEMO_SEED}`,
     events: generateReplayDemo(), reordered: false }, work.windows)
+  if (preset === 'drill') return run({ id: 'drill', name: SCENARIOS.drill, source: `预设虚构演练 · 种子 ${DRILL_SEED}`,
+    events: generateLifecycleDrill(), reordered: false, observation: { start: DRILL_START, end: DRILL_END } }, work.windows)
   const simulation = generateScenario(preset, work.kind === 'simulate' ? work.parameters : undefined)
   const parameters = simulation.source.parameters
   return run({ id: work.kind === 'simulate' ? 'custom' : work.id,

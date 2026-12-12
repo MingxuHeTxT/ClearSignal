@@ -3,7 +3,8 @@ import type { CsvImport } from '../core/csv.ts'
 import type { AlarmEvent } from '../core/model.ts'
 import type { SimulationParameters, SimulationPreset } from '../core/simulate.ts'
 
-export const SCENARIOS = { regular: '常规运行', storm: '告警风暴', standard: '标准赛题', demo: '三栏协同演示' } as const
+export const SCENARIOS = { regular: '常规运行', storm: '告警风暴', standard: '标准赛题',
+  drill: '完整告警治理演练', demo: '三栏协同演示' } as const
 export type ScenarioId = keyof typeof SCENARIOS
 
 export interface Dataset {
@@ -12,6 +13,7 @@ export interface Dataset {
   source: string
   events: AlarmEvent[]
   reordered: boolean
+  observation?: { start: number; end: number }
   parameters?: SimulationParameters
 }
 
