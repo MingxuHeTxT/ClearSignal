@@ -1,34 +1,26 @@
-# V1.1 演示素材
+# 实录与复现
 
-全部素材使用本地虚构数据或标准赛题。点击片段名称查看 GIF。三份高清 MP4 可下载供离线放映。
+[21 组演示实录](../项目成果合集/功能演示索引.md) · [对应场景与推荐页码](../scripts/media-plan.json) · [文件大小与时长](../项目成果合集/演示素材清单.json)
 
-| 片段 | GIF 时长 | MP4 |
-| --- | ---: | --- |
-| [产品综合演示](../assets/demo/v1.1/showcase.gif) | 24.0 秒 | [1080p](../assets/demo/v1.1/showcase.mp4) |
-| [总览级别联动](../assets/demo/v1.1/overview.gif) | 6.4 秒 | — |
-| [数据场景切换](../assets/demo/v1.1/scenario-switch.gif) | 8.1 秒 | — |
-| [CSV 导入与压缩](../assets/demo/v1.1/csv-import.gif) | 6.3 秒 | — |
-| [治理优先关注](../assets/demo/v1.1/governance-priority.gif) | 5.9 秒 | — |
-| [三栏风暴协同](../assets/demo/v1.1/alarm-storm.gif) | 10.9 秒 | — |
-| [危急排序与补位](../assets/demo/v1.1/priority-queue.gif) | 12.8 秒 | — |
-| [恢复与重新触发](../assets/demo/v1.1/recovery-lifecycle.gif) | 10.3 秒 | [1080p](../assets/demo/v1.1/recovery-lifecycle.mp4) |
-| [平稳知识提示](../assets/demo/v1.1/signal-pulse.gif) | 11.1 秒 | — |
-| [平稳、活跃、风暴与回落](../assets/demo/v1.1/storm-transition.gif) | 18.0 秒 | — |
-| [有效告警片、固定追溯与历史拖动](../assets/demo/v1.1/signal-timeline.gif) | 32.0 秒 | [1080p](../assets/demo/v1.1/signal-timeline.mp4) |
-| [有效恢复与历史链路](../assets/demo/v1.1/recovery-flow.gif) | 9.6 秒 | — |
-| [分级窗口调整与比较](../assets/demo/v1.1/rule-config.gif) | 6.8 秒 | — |
-| [种子参数生成](../assets/demo/v1.1/data-generator.gif) | 6.4 秒 | — |
-| [原始记录与生命周期追溯](../assets/demo/v1.1/alarm-trace.gif) | 6.0 秒 | — |
-| [筛选并导出](../assets/demo/v1.1/export-results.gif) | 6.1 秒 | — |
+## 录制条件
+
+准备 Node.js 24+、Chrome、FFmpeg 和 ffprobe。执行 `npm ci` 和 `npx playwright install ffmpeg`。网站先构建并在 localhost 启动。Playwright 只允许目标本地服务的请求，使用 1920×1080 视口。鼠标指针、点击圆环和局部放大仅用于录制，不改变业务数据。
+
+```powershell
+npm run build
+npm run preview -- --port 5173 --strictPort
+```
+
+另开终端。下列第一行从清单断点继续，第二行示范明确指定一段重录，已存在的同名片段会被替换。新一轮全部重录时，先将旧文件和清单归档，再从空清单开始，或者传入计划中的全部 ID。
+
+```powershell
+node scripts/record-final.mjs
+node scripts/record-final.mjs signal-timeline
+python scripts/check-recordings.py
+```
+
+原始 WebM 仅保存在忽略目录 artifacts/final-recordings。两种编码均从同一原片起始去掉 0.65 秒浏览器加载过程。GIF 为 960×540、8 帧每秒、72 色，MP4 为 H.264、yuv420p、1920×1080。脚本通过实际断言后登记清单，检查工具完整解码并生成中文索引。截图单独使用 `CLEARSIGNAL_CAPTURE_DIR` 指向项目成果合集/04_产品界面截图 后运行 `npm run test:browser`，命名表在 scripts/screenshots.json。更新演示后同步重建演讲稿与 PPT。
 
 ## 时间轴专项
 
-从演练起点播放，空白期使用 8×，首报前切到 4×。窗口滚动后暂停，局部放大第 52 秒并固定、展开源行。按住向右拖动，再选第 42 秒，恢复 1× 播放，观察历史新增片数，点击返回最新并拉远。Playwright 实际发送鼠标事件，画面叠加跟随指针与按下圆环。仅替换本段，其他片段保留 V1.1 原录画面。GIF 256 帧，MP4 32.4 秒。
-
-## 复录
-
-在本地启动网站，准备 Chrome、FFmpeg 和 ffprobe。首次使用 Playwright 视频录制时执行 `npx playwright install ffmpeg`。另开终端执行 `node scripts/record-v11.mjs`，或追加片段名，例如 `node scripts/record-v11.mjs signal-timeline`。复录会替换对应的 V1.1 片段并更新清单。原始视频保存在忽略目录 `artifacts/record-v11/`。
-
-导览和局部操作采用浏览器内录制专用指针、点击反馈及局部镜头。回放片段重点展示连续时间变化，起始场景和观察时点由脚本预设。录制源为 1600×900，MP4 经缩放编码为 1920×1080，GIF 为 960×540。 [文件清单](../assets/demo/v1.1/manifest.json)
-
-V1.0 的截图与动图作为历史档案留在原目录。 [旧版清单](../assets/demo/manifest.json)
+第 12 段从未播放状态开始。8× 经过前段平稳期，首报前改 4×，满窗后暂停。放大第 52 秒，固定并展开。向右拖回第 42 秒，恢复 1× 播放后返回最新。第 14 段另示倍速、定位和重置。片号、柱下标签和源记录均来自回放时钟及真实决策。

@@ -17,11 +17,11 @@ npm run dev
 
 ## 分支与验证
 
-`main` 保存稳定版本，`develop` 用于团队集成。每次任务从最新 `develop` 创建独立分支，提交后向 `develop` 开 PR，写明变更、复测步骤与影响素材。同步时先拉取并核对队友更改，协调同一模块的并行工作。团队合并后再由维护者确认稳定发布。
+`main` 是唯一正式交付分支。开始工作时先拉取并核对远端，短期改动从最新 main 建立临时分支，PR 指向 main，写明变更、验证和受影响素材。合并后核实祖先关系并确认无独立提交，再清理已合并分支。
 
 ```powershell
 git fetch origin
-git switch -c feature/my-change origin/develop
+git switch -c codex/my-change origin/main
 npm test
 npm run typecheck
 npm run build
@@ -35,8 +35,9 @@ npm run test:browser
 | `src/core/` | CSV、压缩引擎、模拟生成及预设演练 |
 | `src/web/` | 四页应用、观察时钟、活动索引、脉冲轴、Worker |
 | `data/` · `test/` | 可公开使用的赛题样例、结构化实验及回归用例 |
-| `scripts/` · `assets/` | 自动化、截图及演示素材 |
-| `docs/` · `deliverables/` | 手册、开发记录及汇报材料 |
+| `scripts/` · `assets/` | 自动化与品牌资源 |
+| `docs/` · `deliverables/` | 技术文档与汇报构建脚本 |
+| [项目成果合集](../项目成果合集/) | 汇报、视频、手册及验收报告 |
 
 ## 仓库边界
 

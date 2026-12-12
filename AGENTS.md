@@ -11,5 +11,6 @@
 - README 是 GitHub 产品主页，以相对链接导航手册、实验和开发记录。每个真实功能里程碑更新 `CHANGELOG.md` 与 `PROGRESS.md`，在 `docs/ai-development.md` 留下可核验的决策、反馈、技能和测试证据。
 - 明确区分原始事件、历史压缩组和当前活动生命周期。治理按数据截止时刻观察。回放三栏、Signal Pulse、Signal Timeline 与 Recovery Flow 共用模拟时钟。趋势历史浏览独立于回放定位。跨窗沿用本轮首报，只有唯一匹配的恢复信号结束活动状态。
 - 视觉与动效规范见 `docs/design-system.md`。保留阶段性真实截图和 `docs/demo-capture.md` 索引，修复后优先重录受影响的真实 GIF。
-- V1.1 实验、README 和汇报使用 `data/results/phase6-experiments.json`。V1.0 的 `phase4-experiments.json` 保留作历史证据。复测另存文件。
+- V1.1 与 V1.2 实验、README 和汇报使用 `data/results/phase6-experiments.json`。V1.0 的 `phase4-experiments.json` 保留作历史证据。复测另存文件。
 - Signal Timeline 按已发生告警片的先后顺序绘图，保留物理分桶编号和真实时间，不用活动队列替代历史输入。拖动与固定只改变视图，主动跳转才改时钟。逐秒实验须保留空闲片与纯恢复片。专项回归覆盖密集重复、历史固定、双向拖动及返回最新。
+- 正式交付以 main 为准。项目成果合集是唯一当前成果入口，中文命名，OLD 只存历史。维护 scripts/media-plan.json、screenshots.json、record-final.mjs 和 docs/demo-capture.md。仅在核对全部隐私、快进祖先及远端状态后按授权同步。新版本重录时使用新清单，勿将旧片段当成已完成。

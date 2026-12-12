@@ -1,16 +1,14 @@
-# 清序 V1.1 现场汇报
+# 汇报构建说明
 
-[可编辑 PowerPoint](clearsignal-briefing.pptx) · [逐页 Word 讲稿](clearsignal-speaker-notes.docx) · [素材索引](../docs/demo-capture.md) · [实验数据](../data/results/phase6-experiments.json)
+[中文汇报与逐页讲稿](../项目成果合集/01_项目汇报/) · [现场指南](../项目成果合集/01_项目汇报/现场演示指南.md) · [媒体复录](../docs/demo-capture.md)
 
-11 页、16∶9，建议 6 分 22 秒。提前运行 `npm ci` 和 `npm run dev`，在目标机器确认中文字体、放映动图和离线视频播放。使用 1920×1080 或 1440×900，浏览器缩放 100%。
+正式汇报 16 页，单击播放的 MP4 位于 5、8、9、10、12 页，GIF 位于 6、7、11 页。只拷贝 PPT 时仍保留嵌入媒体。逐页 Word 讲稿的备用视频链接使用相邻中文目录。
 
-## 现场操作
+重建需本地 Presentations 工具链及 @oai/artifact-tool、sharp、JSZip、FFmpeg、Python 与 python-docx。指定 RUNTIME_NODE_MODULES、RUNTIME_PYTHON 和 PRESENTATIONS_SKILL_DIR 指向本机运行时及技能目录。先检查录制清单，构建时使用新的临时文件名，通过校验后再发布到中文目录。
 
-1. 从运行总览进入告警治理，选择完整告警治理演练。指出 35 条历史压缩记录和截止仍活动的 2 轮异常。
-2. 进入场景回放，重置并以 1× 展示前 12 秒知识提示。改为 4× 播完余下 108 秒，合计约 39 秒。第 24 秒出现首报，第 46 秒进入风暴，指向三栏、纵轴与危急子柱。
-3. 第 78 秒甲站恢复，乙站补位。第 88 秒乙站恢复，第 95 秒甲站再次触发。查看恢复记录与活动详情。结束时说明频率回落后仍有危急异常。
-4. 第 8 页播放时间轴实录。第 52 秒固定并展开上报，向右拖回第 42 秒，核对 8 条告警中有 3 条危急，再点返回最新。现场可结合第 6–8 页按时间定位，避免重复播放。回到第 9 页解释两种压缩率，最后展示私有仓库主页与协作指南。
+```powershell
+node deliverables/build-briefing.mjs artifacts/export/review.pptx
+python deliverables/build-speaker-notes.py
+```
 
-## 备用方案
-
-本地网页无法启动时播放 [综合演示](../assets/demo/v1.1/showcase.mp4) 和 [恢复与再触发](../assets/demo/v1.1/recovery-lifecycle.mp4)。第 8 页动图无法播放时使用 [时间轴专项 MP4](../assets/demo/v1.1/signal-timeline.mp4)。断网时从本地 README 打开手册。实际调度与故障处置遵循现场规程。
+第二条命令会按已定义路径重新生成讲稿。重新构建前关闭正在编辑的同名文件并保留人工改动。核验原生 PowerPoint 放映、视频进度与 Word 分页后再替换正式成果。

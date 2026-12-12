@@ -1,4 +1,6 @@
-# 测试与验收
+# 历次测试与验收
+
+[最新版测试与验收报告](../项目成果合集/08_测试与验收报告/测试与验收报告.md)。以下按当时版本保留过程证据，早期读数与素材不作为当前演示入口。
 
 ## 运行方式
 
@@ -25,7 +27,7 @@ node scripts/experiment.mjs 100000
 | 规则与压力 | 危急窗口设为 0 后标准赛题从 6 条变 7 条，恢复默认后回到 6 条。五参数生成 100,000 条，表格维持每页 10 条。 |
 | 浏览器与截图 | 内置浏览器核对首页及导航。Chrome + Playwright 在 1440×900、1920×1080、390×844 验证，脚本检查控制台及外部请求。390px 在减少动态效果模式下检查总览和治理页水平溢出。 |
 
-保存的截图位于 [阶段二截图](../assets/screenshots/phase-2/)。总览保持设计参考的导航、指标、趋势、级别分布与信息流结构，使用实际分桶、可读级别和交互控件。回放截图检查发现卡片最末行贴边，布局已增加行高。
+保存的截图位于 [阶段二截图](../OLD/v1.0/assets/screenshots/phase-2/)。总览保持设计参考的导航、指标、趋势、级别分布与信息流结构，使用实际分桶、可读级别和交互控件。回放截图检查发现卡片最末行贴边，布局已增加行高。
 
 ## 验证边界
 
@@ -37,7 +39,7 @@ node scripts/experiment.mjs 100000
 
 Playwright 使用本机 Chrome 对四页在 1440×900 与 1920×1080 运行回归并检查信息布局。390×844 验证窄屏与减少动态效果。验证包括原题六行 CSV 输出、源行追溯、参数前后比较、10 万条生成与分页。演示路径验证持续时间冻结、跨窗保留首报、恢复后补位、回追无未来事件、7 秒普通轮换、46 px 固定高度、入场动效、风暴抢占、悬停保持与关闭后焦点归还。
 
-真实截图见 [阶段三截图](../assets/screenshots/phase-3/)。录制脚本捕获 57 帧和三种密度状态，编码后为 1080×675、约 8 秒的 [试录 GIF](../assets/previews/replay-pilot.gif)。
+真实截图见 [阶段三截图](../OLD/v1.0/assets/screenshots/phase-3/)。录制脚本捕获 57 帧和三种密度状态，编码后为 1080×675、约 8 秒的 [试录 GIF](../OLD/v1.0/assets/previews/replay-pilot.gif)。
 
 ## 阶段四材料验收
 
@@ -69,12 +71,12 @@ Playwright 使用本机 Chrome 对四页在 1440×900 与 1920×1080 运行回�
 - Chrome 和 Edge 生产构建浏览器回归通过。检查 1440×900、1920×1080 与 390×844，覆盖减少动态效果、真实导入／导出、规则重算、100,000 条生成及每页 10 条历史记录。
 - 完整演练检查前三条平稳知识、零片、当前片数值、纵轴扩大、危急子柱、固定密度、真实鼠标拖动、显式跳转、回归跟随、恢复五项联动与两页同一观察截止的一致性。
 - 首次 GitHub 克隆可读取 V1.0 历史。旧锁文件的镜像源被 npm 拒绝，V1.1 切回官方源并完成清洁依赖安装与生产构建。测试记录、数据和页面截图按版本保留。
-- 完整时间、压缩和恢复指标见 [V1.1 实验](experiments.md)。 [真实截图](../assets/screenshots/phase-6/)
+- 完整时间、压缩和恢复指标见 [V1.1 实验](experiments.md)。 [真实截图](../OLD/v1.1/assets/screenshots/phase-6/)
 
 ## Signal Timeline 专项回归
 
 - 运行 `npm test`（26 项通过）、`npm run typecheck`、`npm run build`。通过 `node scripts/phase6-experiments.mjs artifacts/timeline-experiments.json` 另存实验，逐项比对原快照的 drill 对象，121 个观测点一致。
 - 对生产预览执行 `node scripts/browser-smoke.mjs`。Chrome 与 Edge 均通过全流程，包含标准输出、CSV、规则、三栏、生命周期、Signal Pulse、Recovery Flow 和换场景。测试可用 `CLEARSIGNAL_BROWSER_CHANNEL=msedge` 指定 Edge，`CLEARSIGNAL_URL` 指定服务地址。
-- [1440×900](../assets/screenshots/phase-6/timeline-history-1440.png) 下检查开场为空、24 秒左起、下一片为 26 秒、满窗滚动和 42 秒分级计数。真实指针双向拖动、移出释放、无误点、固定展开、追溯返回、播放期间保持历史、独立跳转和返回跟随均通过。[1920×1080](../assets/screenshots/phase-6/timeline-first-1920.png) 下定位到末尾，拖回最早一片，仍能打开已恢复的首报。
+- [1440×900](../OLD/v1.1/assets/screenshots/phase-6/timeline-history-1440.png) 下检查开场为空、24 秒左起、下一片为 26 秒、满窗滚动和 42 秒分级计数。真实指针双向拖动、移出释放、无误点、固定展开、追溯返回、播放期间保持历史、独立跳转和返回跟随均通过。[1920×1080](../OLD/v1.1/assets/screenshots/phase-6/timeline-first-1920.png) 下定位到末尾，拖回最早一片，仍能打开已恢复的首报。
 - 合成 10 小时 CSV，5 秒片内从 1 条增加到 35 条，恢复到达前不可见，抵达后独立计数。展开、继续加载共 35 行，纵轴从 50 延迟降至 5。10 万条模拟数据下，单次十步拖动至预览可见，Chrome 191 ms、Edge 170 ms，含 Playwright 调度，仅作本机交互抽测。
 - 原生 PowerPoint 渲染 11 页，保留第 9 页的可编辑图表与表格。Word 渲染 4 页，逐页标题 11 个，讲稿时长 6 分 22 秒。专项动图和视频格式见[演示索引](demo-capture.md)。
