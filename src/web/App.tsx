@@ -3,7 +3,7 @@ import { DEFAULT_WINDOWS } from '../core/compress.ts'
 import type { CompressionStats, WindowSettings } from '../core/compress.ts'
 import { formatAlarmTime } from '../core/model.ts'
 import { buildActivity, lifecycleAt, formatDuration } from './activity.ts'
-import type { Lifecycle } from './activity.ts'
+import type { ActivityIndex, Lifecycle } from './activity.ts'
 import { eventsThrough, upperBound } from './presentation.ts'
 import { SCENARIOS } from './data.ts'
 import type { Run, ScenarioId, Work, WorkResult } from './data.ts'
@@ -38,11 +38,13 @@ function perform(work: Work): Promise<WorkResult> {
 
 type TraceTarget = { id: number; now?: number } | { row: Lifecycle; now: number }
 
-function Trace({ target, run, onClose }: { target: TraceTarget; run: Run; onClose: () => void }) {
+function Trace({ target, run, activity, onTarget, onClose }: {
+  target: TraceTarget; run: Run; activity: ActivityIndex; onTarget: (target: TraceTarget) => void; onClose: () => void
+}) {
   const { result, windows } = run
   const now = target.now ?? result.decisions.at(-1)!.event.timeMs
   const live = 'row' in target
-  const lifecycle = useMemo(() => 'row' in target ? target.row : buildActivity(result.decisions).history.get(target.id)!, [target, result.decisions])
+  const lifecycle = 'row' in target ? target.row : activity.history.get(target.id)!
   const group = 'id' in target ? result.groups.find(row => row.id === target.id) : undefined
   const at = eventsThrough(result.decisions, now)
   const summary = lifecycleAt(lifecycle, result.decisions, at, now)
@@ -59,7 +61,8 @@ function Trace({ target, run, onClose }: { target: TraceTarget; run: Run; onClos
       {group && typeof lastGroupEvent === 'number' && <span className="digits">本组首报 {group.firstTime} · 末次 {result.decisions[lastGroupEvent]!.event.time} · 重复 {indexes.filter(index => result.decisions[index]!.action === 'merged').length} 次</span>}
     </div>
     <div className="trace-groups"><p>关联压缩组</p><span className="digits">{summary.windows} 组</span>
-      <span>{lifecycle.groups.slice(0, Math.min(summary.windows, 6)).map(item => `源行 ${item.id}`).join(' · ')}{summary.windows > 6 ? ' …' : ''}</span></div>
+      {live ? <button type="button" className="text-button" onClick={() => onTarget({ id: lifecycle.groups[summary.windows - 1]!.id, now })}>查看最近压缩组</button> :
+        <span>{lifecycle.groups.slice(0, Math.min(summary.windows, 6)).map(item => `源行 ${item.id}`).join(' · ')}{summary.windows > 6 ? ' …' : ''}</span>}</div>
     {!live && <div className="trace-tabs actions"><Button tone={!showCycle ? 'accent' : 'plain'} onClick={() => { page.setPage(1); setShowCycle(false) }}>当前压缩组</Button>
       <Button tone={showCycle ? 'accent' : 'plain'} onClick={() => { page.setPage(1); setShowCycle(true) }}>完整生命周期</Button></div>}
     <div className="table-wrap"><table className="trace-table"><thead><tr><th>源行</th><th>时间</th><th>原始内容</th><th>判定及原因</th></tr></thead>
@@ -81,6 +84,7 @@ export function App() {
   const pending = useRef(false)
   const workingData = useRef<Partial<Record<'csv' | 'custom', Run>>>({})
   const run = state?.run
+  const activity = useMemo(() => run ? buildActivity(run.result.decisions) : undefined, [run])
 
   useEffect(() => {
     function onHashChange() { setRoute(currentRoute()); setTrace(undefined); window.scrollTo(0, 0) }
@@ -154,18 +158,20 @@ export function App() {
       </header>
       <main className="main-content">
         {error && <div className="notice error" role="alert">{error} <Button tone="subtle" onClick={() => setError('')}>关闭提示</Button></div>}
-        {!run ? <section className="panel empty">{busy ? '正在准备常规运行场景…' : <Button onClick={() => select('regular')}>重新加载场景</Button>}</section> :
+        {!run || !activity ? <section className="panel empty">{busy ? '正在准备常规运行场景…' : <Button onClick={() => select('regular')}>重新加载场景</Button>}</section> :
           <div className="page-stack" key={`${route}-${state?.revision}`}>
-            {route === 'overview' && <Overview run={run} go={page => { location.hash = page }} onTrace={(id, now) => setTrace({ id, now })} />}
-            {route === 'governance' && <Governance run={run} busy={busy} onTrace={id => setTrace({ id })}
+            {route === 'overview' && <Overview run={run} activity={activity} go={page => { location.hash = page }} onTrace={(id, now) => setTrace({ id, now })} />}
+            {route === 'governance' && <Governance run={run} activity={activity} busy={busy} onTrace={id => setTrace({ id })}
+              onLifecycle={(row, now) => setTrace({ row, now })}
               onPreview={async file => { const response = await execute({ kind: 'preview', file }); return response?.kind === 'preview' ? response.preview : undefined }}
               onApply={async dataset => (await execute({ kind: 'compress', dataset, windows: run.windows }))?.kind === 'run'}
               onGenerate={async (preset, parameters) => (await execute({ kind: 'simulate', preset, parameters, windows: run.windows }))?.kind === 'run'} />}
-            {route === 'replay' && <Replay run={run} onDemo={() => select('demo')}
+            {route === 'replay' && <Replay run={run} activity={activity} onDemo={() => select('demo')} onDrill={() => select('drill')}
               onGroup={(id, now) => setTrace({ id, now })} onLifecycle={(row, now) => setTrace({ row, now })} />}
             {route === 'rules' && <Rules run={run} previous={state?.previous} busy={busy} onApply={applyWindows} />}
           </div>}
-        {run && trace !== undefined && <Trace target={trace} run={run} onClose={() => setTrace(undefined)} />}
+        {run && activity && trace !== undefined && <Trace key={'row' in trace ? `life-${trace.row.id}` : `group-${trace.id}`}
+          target={trace} run={run} activity={activity} onTarget={setTrace} onClose={() => setTrace(undefined)} />}
       </main>
     </div>
   </div>

@@ -1,10 +1,13 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { formatAlarmTime } from '../core/model.ts'
 import type { Run } from './data.ts'
-import { bucketTrends, buildReplay, replayFrame } from './presentation.ts'
-import { activityAt, buildActivity, formatDuration, lifecycleAt, RECOVERY_DISPLAY_MS } from './activity.ts'
-import type { Lifecycle } from './activity.ts'
-import { buildPulse, pulseAt, stormRanges } from './pulse.ts'
+import { buildReplay, replayFrame } from './presentation.ts'
+import { activityAt } from './activity.ts'
+import type { ActivityIndex, Lifecycle } from './activity.ts'
+import { ActivityQueue } from './ActivityQueue.tsx'
+import { SignalTimeline } from './SignalTimeline.tsx'
+import { buildTimeline } from './timeline.ts'
+import { buildPulse, pulseAt } from './pulse.ts'
 import { SignalPulse } from './SignalPulse.tsx'
 import { Button, DecisionLabel, Empty, Level, PageHead, PanelHead, REASONS, number } from './ui.tsx'
 
@@ -32,79 +35,44 @@ export function useClock(first: number, last: number, fromEnd = false, initialSp
   }
 }
 
-export function Replay({ run, onDemo, onGroup, onLifecycle }: {
-  run: Run; onDemo: () => void; onGroup: (id: number, now: number) => void; onLifecycle: (row: Lifecycle, now: number) => void
+export function Replay({ run, activity, onDrill, onDemo, onGroup, onLifecycle }: {
+  run: Run; activity: ActivityIndex; onDrill: () => void; onDemo: () => void; onGroup: (id: number, now: number) => void; onLifecycle: (row: Lifecycle, now: number) => void
 }) {
   const { result, dataset } = run
   const replay = useMemo(() => buildReplay(result.decisions, result.groups), [result])
-  const activity = useMemo(() => buildActivity(result.decisions), [result])
   const pulse = useMemo(() => buildPulse(result.decisions), [result])
-  const trend = useMemo(() => bucketTrends(result.decisions), [result])
-  const trendMax = Math.max(1, ...trend.buckets.map(bucket => bucket.raw))
-  const stormBins = useMemo(() => {
-    const ranges = stormRanges(pulse)
-    return trend.buckets.map(bucket => ranges.some(range => range.start < bucket.start + trend.step && range.end > bucket.start))
-  }, [pulse, trend])
-  const first = result.decisions[0]!.event.timeMs
-  const last = result.decisions.at(-1)!.event.timeMs
-  const clock = useClock(first, last, false, dataset.id === 'demo' ? 2 : 8)
+  const first = dataset.observation?.start ?? result.decisions[0]!.event.timeMs
+  const last = dataset.observation?.end ?? result.decisions.at(-1)!.event.timeMs
+  const timeline = useMemo(() => buildTimeline(result.decisions, first, last), [result, first, last])
+  const clock = useClock(first, last, false, dataset.id === 'demo' ? 2 : dataset.id === 'drill' ? 1 : 8)
   const frame = replayFrame(replay, clock.now)
   const totals = frame.totals
   const initial = first - 1
   const span = last - initial
   const divisions = Math.min(span, 1000)
   const top = activityAt(activity, clock.now, 0, 1)
-  const [requestedPage, setPage] = useState(0)
-  const pageSize = 5
-  const pages = Math.max(1, Math.ceil(top.count / pageSize))
-  const currentPage = Math.min(requestedPage, pages - 1)
-  const queue = activityAt(activity, clock.now, currentPage * pageSize, pageSize)
   const density = pulseAt(pulse, clock.now)
-  const getLife = (row: Lifecycle) => lifecycleAt(row, result.decisions, queue.countThrough, clock.now)
   const traceLife = (row: Lifecycle) => { clock.seek(clock.now); onLifecycle(row, clock.now) }
   const entries = [...frame.compressed.map(row => ({ decision: row.update, row })),
     ...frame.raw.filter(decision => decision.groupId === null).map(decision => ({ decision, row: undefined }))]
     .sort((a, b) => b.decision.event.timeMs - a.decision.event.timeMs || b.decision.event.sourceLine - a.decision.event.sourceLine).slice(0, 6)
-  const queueNode = useRef<HTMLDivElement>(null)
-  const positions = useRef(new Map<string, number>())
-  const orderedIds = queue.active.map(row => row.id).join(',')
-  useLayoutEffect(() => {
-    const previous = positions.current
-    const next = new Map<string, number>()
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    for (const node of queueNode.current?.querySelectorAll<HTMLElement>('[data-life]') ?? []) {
-      const key = node.dataset.life!
-      const position = node.offsetTop
-      const from = previous.get(key)
-      if (!reduce && from !== undefined && from !== position) node.animate([
-        { transform: `translateY(${from - position}px)` }, { transform: 'translateY(0)' },
-      ], { duration: 200, easing: 'cubic-bezier(.2,.7,.3,1)' })
-      next.set(key, position)
-    }
-    positions.current = next
-  }, [orderedIds])
   return <>
     <PageHead title="场景回放" description={`${dataset.name} · ${dataset.source}`}>
+      {dataset.id !== 'drill' && <Button tone="accent" icon="play" onClick={onDrill}>载入完整演练</Button>}
       {dataset.id !== 'demo' && <Button icon="replay" onClick={onDemo}>载入三栏演示</Button>}
     </PageHead>
     <section className="panel replay-controls" aria-label="回放控制">
       <div className="replay-toolbar">
         <div className="actions"><Button tone="accent" icon={clock.playing ? 'pause' : 'play'} onClick={clock.toggle}>
           {clock.playing ? '暂停' : '播放'}
-        </Button><Button icon="reset" onClick={() => { setPage(0); clock.reset() }}>重置</Button>
+        </Button><Button icon="reset" onClick={clock.reset}>重置</Button>
           <label className="speed-control">倍速 <select aria-label="倍速" value={clock.speed}
             onChange={event => clock.setSpeed(Number(event.target.value))}>
             {[1, 2, 4, 8, 16, 32, 64, 128].map(speed => <option value={speed} key={speed}>{speed}×</option>)}
           </select></label></div>
         <div className="clock digits">{formatAlarmTime(Math.max(first, clock.now))}</div>
       </div>
-      <div className="timeline-density" aria-label="各时间片原始事件与压缩输出密度">
-        {trend.buckets.map((bucket, index) => <span key={bucket.start} className={stormBins[index] ? 'storm-bin' : ''}
-          title={`${formatAlarmTime(bucket.start)} · 原始 ${bucket.raw} · 压缩 ${bucket.kept}`}>
-          <i style={{ height: `${bucket.raw / trendMax * 100}%` }} />
-          <b style={{ height: `${bucket.kept / trendMax * 100}%` }} />
-        </span>)}
-      </div>
+      <SignalTimeline model={timeline} now={clock.now} revision={clock.revision} onSeek={clock.seek} />
       <input className="timeline" type="range" aria-label="回放时间轴" min={0} max={divisions} step={1}
         value={Math.round((clock.now - initial) / span * divisions)} aria-valuetext={formatAlarmTime(Math.max(first, clock.now))}
         onChange={event => clock.seek(initial + Math.round(Number(event.target.value) / divisions * span))} />
@@ -112,11 +80,11 @@ export function Replay({ run, onDemo, onGroup, onLifecycle }: {
     </section>
     <div className="panel replay-metrics" aria-label="回放累计统计与当前活动">
       {([['已回放事件', totals.raw], ['已保留告警', totals.kept], ['已合并重复', totals.merged],
-        ['已回放恢复', totals.recoveries], ['当前活动告警', queue.count]] as const).map(([label, value]) =>
+        ['已回放恢复', totals.recoveries], ['当前活动告警', top.count]] as const).map(([label, value]) =>
         <div className="metric" key={label}><span>{label}</span><strong>{number(value)}</strong></div>)}
     </div>
     <SignalPulse snapshot={density} now={clock.now} running={clock.playing} revision={clock.revision} top={top.active[0]}
-      recent={frame.raw.find(item => clock.now - item.event.timeMs <= 8000)} windowSeconds={run.windows.危急}
+      recent={frame.raw.find(item => clock.now - item.event.timeMs <= 8000)} windowSeconds={run.windows.危急} sourceMode="模拟回放" rotationStart={first}
       compressionRate={totals.raw ? (totals.raw - totals.kept) / totals.raw : 0}
       action={() => { if (top.active[0]) traceLife(top.active[0]); else document.getElementById('activity-lane')?.scrollIntoView({ block: 'nearest' }) }} />
     <div className="panel replay-grid replay-workspace">
@@ -145,38 +113,7 @@ export function Replay({ run, onDemo, onGroup, onLifecycle }: {
             {row && <span className="repeat" key={row.repeats}>重复 {row.repeats} 次</span>}</div>
         </div>) : <Empty>当前时刻没有展示中的告警组</Empty>}</div>
       </section>
-      <section className="panel activity-lane" id="activity-lane" aria-label="压缩后活动告警">
-        <PanelHead title="压缩后活动告警" subtitle="等级优先，同等级首报早者在前">
-          <span className="activity-total digits">{number(queue.count)} 条</span>
-        </PanelHead>
-        <div className="replay-feed activity-feed" ref={queueNode}>
-          {queue.active.map((row, index) => {
-            const entry = getLife(row)
-            return <article className={`activity-row${index === 0 && currentPage === 0 ? ' priority-row' : ''}`} key={row.id} data-life={row.id}>
-              <div className="activity-main"><div><Level level={row.first.level} /> <strong>{row.first.point}</strong></div><span>{row.first.content}</span>
-                <small className="digits">首报 {row.first.time.slice(11)} · 末次 {entry.last.time.slice(11)}</small></div>
-              <div className="activity-meta"><strong className="digits activity-duration" title="本轮活动持续时间">{formatDuration(entry.duration)}</strong>
-                <small>活动中 · <span className="repeat" key={entry.merged}>合并 {entry.merged} 次</span></small>
-                <button type="button" className="text-button" aria-label={`查看生命周期 ${row.first.point}`} onClick={() => traceLife(row)}>详情</button></div>
-            </article>
-          })}
-          {queue.active.length === 0 && <Empty>此时刻没有活动告警</Empty>}
-          {queue.recovered.length > 0 && <div className="recent-recoveries" aria-label="刚恢复的历史告警">
-            {queue.recovered.map(row => {
-              const recovery = getLife(row).recovery!
-              const remaining = RECOVERY_DISPLAY_MS - (clock.now - recovery.timeMs)
-              return <div key={row.id} style={{ opacity: Math.min(1, remaining / 1800) }}><span>已恢复</span>
-                <button type="button" className="text-button" onClick={() => traceLife(row)}>{row.first.point}</button>
-                <small className="digits">{recovery.time.slice(11)}</small></div>
-            })}
-          </div>}
-        </div>
-        <div className="queue-pager"><small>合并次数按本轮累计</small><div className="actions">
-          <Button icon="left" aria-label="活动告警上一页" disabled={!currentPage} onClick={() => setPage(currentPage - 1)} />
-          <span className="digits">{currentPage + 1} / {pages}</span>
-          <Button icon="right" aria-label="活动告警下一页" disabled={currentPage + 1 >= pages} onClick={() => setPage(currentPage + 1)} />
-        </div></div>
-      </section>
+      <ActivityQueue activity={activity} now={clock.now} revision={clock.revision} onTrace={traceLife} />
     </div>
     <p className="replay-footnote">收到唯一匹配的恢复信号后退出活动队列，历史仍可追溯。查看或确认告警与恢复信号含义不同，优先级仅供关注，调度处置以现场规程为准。</p>
   </>

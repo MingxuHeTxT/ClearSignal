@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import { compressAlarms } from '../src/core/compress.ts'
 import { parseAlarmCsv } from '../src/core/csv.ts'
 import { bucketTrends, buildReplay, replayFrame } from '../src/web/presentation.ts'
+import { buildTimeline, timelineFrame, timelineScale } from '../src/web/timeline.ts'
 
 const { events } = parseAlarmCsv(readFileSync(new URL('../data/standard-input.csv', import.meta.url)))
 const { decisions, groups } = compressAlarms(events)
@@ -32,4 +33,27 @@ test('replay never reveals future repeat counts or recoveries when seeking', () 
   const end = replayFrame(replay, at('10:01:40'))
   assert.deepEqual(end.totals, { raw: 15, kept: 6, merged: 6, recoveries: 3 })
   assert.equal(end.compressed.some(row => row.group.level === '危急'), false)
+})
+
+test('timeline preserves idle bins, clips the current bucket, and separates alarm and recovery counts', () => {
+  const origin = at('09:59:59')
+  const end = at('10:01:40')
+  const chart = buildTimeline(decisions, origin, end)
+  assert.equal(chart.step, 1000)
+  assert.deepEqual(timelineFrame(chart, origin - 1, 30).bins, [])
+  assert.equal(timelineFrame(chart, origin, 30).bins[0].total, 0)
+  const endFrame = timelineFrame(chart, end, 150)
+  assert.equal(endFrame.bins.reduce((sum, bin) => sum + bin.total, 0), 12)
+  assert.equal(endFrame.bins.reduce((sum, bin) => sum + bin.recoveries, 0), 3)
+  assert(endFrame.bins.every(bin => bin.total === bin.critical + bin.severe + bin.general + bin.notice))
+  const rolling = timelineFrame(chart, end, 30)
+  assert.equal(rolling.bins.length, 30)
+  const historical = timelineFrame(chart, end, 30, 11)
+  assert.equal(historical.right, 11)
+  assert.equal(historical.latest, rolling.right)
+  assert.equal(historical.bins.at(-1).recoveries, 1)
+  const aggregate = buildTimeline(decisions, origin, origin + 36_000_000)
+  assert.equal(aggregate.step, 5000)
+  assert(timelineFrame(aggregate, at('10:00:01'), 30).bins[0].total < timelineFrame(aggregate, at('10:00:03'), 30).bins[0].total)
+  assert.deepEqual([0, 1, 3, 9, 21].map(timelineScale), [1, 1, 5, 10, 50])
 })

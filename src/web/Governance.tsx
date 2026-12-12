@@ -8,14 +8,16 @@ import type { AlarmEvent, AlarmLevel } from '../core/model.ts'
 import { simulationDefaults } from '../core/simulate.ts'
 import type { SimulationParameters, SimulationPreset } from '../core/simulate.ts'
 import type { Dataset, Run } from './data.ts'
-import { Button, DecisionLabel, Empty, Icon, Level, Modal, PageHead, PanelHead, REASONS, TablePager, number, usePage } from './ui.tsx'
+import type { ActivityIndex, Lifecycle } from './activity.ts'
+import { ActivityQueue } from './ActivityQueue.tsx'
+import { Button, DecisionLabel, Empty, Icon, Level, Modal, PageHead, PanelHead, REASONS, TablePager, number, percent, usePage } from './ui.tsx'
 
 type Preview = { name: string; input: CsvImport }
 const FIELDS: { key: keyof SimulationParameters; label: string; min: number; max: number; step: number }[] = [
   { key: 'count', label: '记录数量', min: 1, max: 100000, step: 1 },
   { key: 'stations', label: '场站数量', min: 1, max: 100, step: 1 },
   { key: 'repeatChance', label: '连续上报概率', min: 0, max: 1, step: 0.01 },
-  { key: 'recoveryChance', label: '恢复概率', min: 0, max: 1, step: 0.01 },
+  { key: 'recoveryChance', label: '恢复概率（每持续区间）', min: 0, max: 1, step: 0.01 },
   { key: 'seed', label: '随机种子', min: 0, max: 4_294_967_295, step: 1 },
 ]
 
@@ -52,7 +54,7 @@ function GenerateForm({ onClose, onGenerate }: {
         <input type="number" min={field.min} max={field.max} step={field.step} value={Number.isNaN(form[field.key]) ? '' : form[field.key]}
           required onChange={event => setForm(previous => ({ ...previous, [field.key]: event.target.valueAsNumber }))} />
       </label>)}</div>
-      <p className="muted">记录数量包含恢复事件。相同模板与参数可复现同一组数据。</p>
+      <p className="muted">记录数量包含恢复事件。恢复速度随异常类型和已持续时间变化。相同模板与参数可复现同一组数据。</p>
       {message && <p className="notice error" role="alert">{message}</p>}
       <div className="actions form-actions"><Button disabled={pending} onClick={onClose}>取消</Button>
         <Button type="submit" tone="accent" icon="plus" disabled={pending}>{pending ? '正在生成…' : '生成并压缩'}</Button></div>
@@ -97,13 +99,15 @@ function CsvPreview({ preview, busy, onCancel, onApply }: {
   </section>
 }
 
-export function Governance({ run, busy, onPreview, onApply, onGenerate, onTrace }: {
-  run: Run; busy: boolean; onPreview: (file: File) => Promise<CsvImport | undefined>
+export function Governance({ run, activity, busy, onPreview, onApply, onGenerate, onTrace, onLifecycle }: {
+  run: Run; activity: ActivityIndex; busy: boolean; onPreview: (file: File) => Promise<CsvImport | undefined>
   onApply: (dataset: Dataset) => Promise<boolean>
   onGenerate: (preset: SimulationPreset, parameters: SimulationParameters) => Promise<boolean>
   onTrace: (id: number) => void
+  onLifecycle: (row: Lifecycle, now: number) => void
 }) {
   const { dataset, result } = run
+  const cutoff = dataset.observation?.end ?? result.decisions.at(-1)!.event.timeMs
   const fileInput = useRef<HTMLInputElement>(null)
   const [preview, setPreview] = useState<Preview>()
   const [generating, setGenerating] = useState(false)
@@ -139,7 +143,9 @@ export function Governance({ run, busy, onPreview, onApply, onGenerate, onTrace 
     {dataset.parameters && <details className="source-details"><summary>模拟参数</summary>
       <p>记录 {number(dataset.parameters.count)} 条 · {dataset.parameters.stations} 站 · 连续上报概率 {dataset.parameters.repeatChance} · 恢复概率 {dataset.parameters.recoveryChance} · 种子 {dataset.parameters.seed}</p>
     </details>}
-    <section className="panel">
+    <div className="governance-workspace">
+    <section className="panel governance-history" aria-label="历史压缩记录与原始事件">
+      <PanelHead title="历史压缩记录" subtitle={`${number(result.stats.inputEvents)} 条原始事件 · 综合压缩率 ${percent(result.stats.compressionRate)}`} />
       <div className="table-toolbar">
         <div className="segmented" aria-label="数据视图">
           <button type="button" aria-pressed={tab === 'groups'} onClick={() => setTab('groups')}>压缩结果 <span>{number(result.groups.length)}</span></button>
@@ -169,6 +175,8 @@ export function Governance({ run, busy, onPreview, onApply, onGenerate, onTrace 
       </> : <><EventTable events={rawPage.visible} decisions={rawDecisions} />
         <TablePager page={rawPage.page} pages={rawPage.pages} total={dataset.events.length} onPage={rawPage.setPage} /></>}
     </section>
+    <ActivityQueue activity={activity} now={cutoff} governance onTrace={row => onLifecycle(row, cutoff)} />
+    </div>
     {generating && <GenerateForm onClose={() => setGenerating(false)} onGenerate={onGenerate} />}
   </>
 }

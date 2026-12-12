@@ -4,7 +4,8 @@ import type { AlarmLevel } from '../core/model.ts'
 import type { Run } from './data.ts'
 import { bucketTrends, buildReplay, eventsThrough, replayFrame } from './presentation.ts'
 import { useClock } from './Replay.tsx'
-import { activityAt, buildActivity } from './activity.ts'
+import { activityAt } from './activity.ts'
+import type { ActivityIndex } from './activity.ts'
 import { buildPulse, pulseAt, stormRanges } from './pulse.ts'
 import { SignalPulse } from './SignalPulse.tsx'
 import { Button, DecisionLabel, Empty, Level, Metric, PageHead, PanelHead, levelClass, number, percent } from './ui.tsx'
@@ -74,16 +75,19 @@ function Trend({ trend, storms, selected, onSelect }: {
   </section>
 }
 
-export function Overview({ run, go, onTrace }: { run: Run; go: (page: 'governance' | 'replay') => void; onTrace: (id: number, now: number) => void }) {
+export function Overview({ run, activity, go, onTrace }: {
+  run: Run; activity: ActivityIndex; go: (page: 'governance' | 'replay') => void; onTrace: (id: number, now: number) => void
+}) {
   const { result, dataset } = run
   const { decisions, stats } = result
   const [level, setLevel] = useState<AlarmLevel>()
   const [bucket, setBucket] = useState<number>()
   const [following, setFollowing] = useState(false)
-  const clock = useClock(decisions[0]!.event.timeMs, decisions.at(-1)!.event.timeMs, true)
+  const first = dataset.observation?.start ?? decisions[0]!.event.timeMs
+  const last = dataset.observation?.end ?? decisions.at(-1)!.event.timeMs
+  const clock = useClock(first, last, true, dataset.id === 'drill' ? 1 : 8)
   const trend = useMemo(() => bucketTrends(decisions, level), [decisions, level])
   const replay = useMemo(() => buildReplay(decisions, result.groups), [decisions, result.groups])
-  const activity = useMemo(() => buildActivity(decisions), [decisions])
   const pulse = useMemo(() => buildPulse(decisions), [decisions])
   const storms = useMemo(() => stormRanges(pulse), [pulse])
   const scoped = useMemo(() => level ? decisions.filter(item => item.event.level === level) : decisions, [decisions, level])
@@ -93,7 +97,7 @@ export function Overview({ run, go, onTrace }: { run: Run; go: (page: 'governanc
     return counts
   }, [result.groups])
   const focus = bucket === undefined ? undefined : trend.buckets[bucket]
-  const pulseNow = following ? clock.now : Math.min(decisions.at(-1)!.event.timeMs, focus ? focus.start + trend.step - 1 : Infinity)
+  const pulseNow = following ? clock.now : Math.min(last, focus ? focus.start + trend.step - 1 : Infinity)
   const pulseActivity = activityAt(activity, pulseNow, 0, 1)
   const pulseFrame = replayFrame(replay, pulseNow)
   const end = eventsThrough(scoped, focus ? focus.start + trend.step - 1 : Infinity)
@@ -133,11 +137,12 @@ export function Overview({ run, go, onTrace }: { run: Run; go: (page: 'governanc
       </section>
     </div>
     <SignalPulse snapshot={pulseAt(pulse, pulseNow)} now={pulseNow} running={following && clock.playing} revision={clock.revision}
+      sourceMode={following ? '模拟回放' : '历史预览'} rotationStart={following ? first : undefined}
       top={pulseActivity.active[0]} recent={pulseFrame.raw.find(row => pulseNow - row.event.timeMs <= 8000)} windowSeconds={run.windows.危急}
       compressionRate={pulseFrame.totals.raw ? (pulseFrame.totals.raw - pulseFrame.totals.kept) / pulseFrame.totals.raw : 0}
       action={() => go('replay')} />
     <section className="panel">
-      <PanelHead title="场景信息流" subtitle={following ? `压缩后 · ${formatAlarmTime(Math.max(decisions[0]!.event.timeMs, clock.now))}` :
+      <PanelHead title="场景信息流" subtitle={following ? `压缩后 · ${formatAlarmTime(Math.max(first, clock.now))}` :
         `${level ?? '全部级别'} · ${focus ? '所选时间片' : '最近 5 条事件'}`}>
         <Button icon={clock.playing ? 'pause' : 'play'} onClick={() => { setBucket(undefined); setFollowing(true); clock.toggle() }}>
           {clock.playing ? '暂停信息流' : '播放信息流'}

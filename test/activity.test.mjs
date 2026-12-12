@@ -33,6 +33,7 @@ test('recovery retains history, exits active count immediately, and retrigger st
   const activity = buildActivity(result.decisions)
   const recovered = activityAt(activity, at(12))
   assert.equal(recovered.count, 0)
+  assert.deepEqual([recovered.ended, recovered.endedCritical], [1, 1])
   const prior = recovered.recovered[0]
   assert.deepEqual(prior.events, [0, 1, 2])
   assert.deepEqual(prior.groups.map(group => group.id), [2, 3])
@@ -41,6 +42,7 @@ test('recovery retains history, exits active count immediately, and retrigger st
   assert.equal(renewed.active[0].first.timeMs, at(15))
   assert.equal(activityAt(activity, at(8)).active[0].first.timeMs, at(0))
   assert.equal(activityAt(activity, at(20)).recovered.length, 0)
+  assert.equal(activityAt(activity, at(20)).recentClosures[0].id, prior.id)
 })
 
 test('conservative recovery and lifecycle boundaries are independent of compression windows', () => {
@@ -52,6 +54,7 @@ test('conservative recovery and lifecycle boundaries are independent of compress
     const frame = activityAt(buildActivity(result.decisions), at(9))
     assert.deepEqual(frame.active.map(item => item.first.sourceLine), [2, 3])
     assert.equal(frame.recovered.length, 0)
+    assert.deepEqual([frame.ended, frame.endedCritical], [0, 0])
   }
 })
 

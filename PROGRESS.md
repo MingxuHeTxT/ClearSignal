@@ -3,9 +3,11 @@
 ## 阶段六进行中 · V1.1
 
 - 基线为 `97dce5e`，本地标记 `v1.0.0`，V1.1 在 `codex/v1.1-enhancement` 开发。
-- 6.1：GitHub 插件账号为 `MingxuHeTxT`，目标仓库查询 404，连接器无创建接口，本机无 `gh`；Git Credential Manager 中的账号凭据请求 API 返回 401。首次推送前已盘点历史路径及常见密钥格式，发现旧提交带个人教育邮箱，暂停历史上传。
+- 6.1：GitHub CLI 2.107.0 完成设备授权，创建并核实 [MingxuHeTxT/ClearSignal](https://github.com/MingxuHeTxT/ClearSignal) 为 Private。按用户指示从独立临时仓库发布隐去邮箱的历史，逐个验证 11 个提交及标签对象，替换 19 个身份字段。远程 `main` / `develop` 为 `3172b74`，`codex/v1.1-enhancement` 为 `d86a567`，`v1.0.0` 已发布。全新克隆成功。本地原始历史保留。
 - 6.2：`src/core/simulate.ts` 已改为分类型持续时间模型；原三栏演示冻结为 V1.0 固定输入。独立演练 `src/core/drill.ts` 使用固定种子，0–24 秒无事件，随后活动、风暴、恢复补位及重新触发，观察结束保留活动异常。24 项测试及类型检查通过。
-- 下一步 6.3：接入共享活动队列与恢复统计、动态时间片及 Pulse 动效，再执行浏览器回归。V1.1 素材、实验及汇报待功能稳定后更新。
+- 6.3：告警治理和回放共用 `ActivityQueue`、活动索引及追溯。新增 Signal Timeline 历史拖动和 Recovery Flow，Pulse 加强浮入浮出。Chrome 生产构建全量回归通过，含两处队列同截止时点一致、10 万条分页、双桌面视口及减少动效。
+- 6.4：25 项单测、类型检查和构建通过。阶段截图在 `assets/screenshots/phase-6/`。Cutaway 规则样片已验证为 1920×1080，后续用真实 Chrome 视频批量录制动态与操作素材。
+- 6.5：`data/results/phase6-experiments.json` 已保存六场景和四档窗口。原题 6 行逐条一致。完整演练 176 条，保留 35 条，7 轮有效恢复、3 轮危急恢复，截止时仍有 2 轮活动。
 
 ## 阶段一交付
 

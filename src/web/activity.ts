@@ -58,15 +58,18 @@ export function buildActivity(decisions: readonly AlarmDecision[]) {
     }
   })
 
-  return { decisions, rows, closed, history, queues: LEVELS.map(level => queueIndex(rows.filter(row => row.first.level === level))) }
+  return { decisions, rows, closed, history, closedCritical: closed.filter(row => row.first.level === '危急'),
+    queues: LEVELS.map(level => queueIndex(rows.filter(row => row.first.level === level))) }
 }
+
+export type ActivityIndex = ReturnType<typeof buildActivity>
 
 function identity(event: AlarmEvent) {
   return JSON.stringify([event.point, event.level, event.content])
 }
 
-export function activityAt(activity: ReturnType<typeof buildActivity>, now: number, offset = 0, limit = 5) {
-  const { decisions, rows, closed, queues } = activity
+export function activityAt(activity: ActivityIndex, now: number, offset = 0, limit = 5) {
+  const { decisions, rows, closed, closedCritical, queues } = activity
   const countThrough = eventsThrough(decisions, now)
   const lastIndex = countThrough - 1
   const started = upperBound(rows.length, i => rows[i]!.events[0]!, lastIndex)
@@ -90,7 +93,9 @@ export function activityAt(activity: ReturnType<typeof buildActivity>, now: numb
 
   const recovered = closed.slice(Math.max(0, ended - 2), ended)
     .filter(row => decisions[row.end!]!.event.timeMs > now - RECOVERY_DISPLAY_MS).reverse()
-  return { active, recovered, count: started - ended, countThrough }
+  return { active, recovered, count: started - ended, countThrough, ended,
+    endedCritical: upperBound(closedCritical.length, i => closedCritical[i]!.end!, lastIndex),
+    recentClosures: closed.slice(Math.max(0, ended - 4), ended).reverse() }
 }
 
 export function lifecycleAt(row: Lifecycle, decisions: readonly AlarmDecision[], countThrough: number, now: number) {
