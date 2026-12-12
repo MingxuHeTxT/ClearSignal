@@ -1,0 +1,131 @@
+{
+  "version": "1.1",
+  "clips": [
+    {
+      "id": "showcase",
+      "title": "产品综合演示",
+      "gif": "showcase.gif",
+      "gifBytes": 6437627,
+      "mp4": "showcase.mp4",
+      "mp4Bytes": 5599011,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "23.920000"
+        }
+      }
+    },
+    {
+      "id": "overview",
+      "title": "总览级别联动",
+      "gif": "overview.gif",
+      "gifBytes": 1786213
+    },
+    {
+      "id": "scenario-switch",
+      "title": "数据场景切换",
+      "gif": "scenario-switch.gif",
+      "gifBytes": 3280167
+    },
+    {
+      "id": "csv-import",
+      "title": "CSV 导入与压缩",
+      "gif": "csv-import.gif",
+      "gifBytes": 1400338
+    },
+    {
+      "id": "governance-priority",
+      "title": "治理优先关注",
+      "gif": "governance-priority.gif",
+      "gifBytes": 1270026
+    },
+    {
+      "id": "alarm-storm",
+      "title": "三栏风暴协同",
+      "gif": "alarm-storm.gif",
+      "gifBytes": 2792378
+    },
+    {
+      "id": "priority-queue",
+      "title": "危急排序与补位",
+      "gif": "priority-queue.gif",
+      "gifBytes": 2304305
+    },
+    {
+      "id": "recovery-lifecycle",
+      "title": "恢复与重新触发",
+      "gif": "recovery-lifecycle.gif",
+      "gifBytes": 2126885,
+      "mp4": "recovery-lifecycle.mp4",
+      "mp4Bytes": 1789688,
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "format": {
+          "duration": "10.640000"
+        }
+      }
+    },
+    {
+      "id": "signal-pulse",
+      "title": "平稳知识提示",
+      "gif": "signal-pulse.gif",
+      "gifBytes": 1214404
+    },
+    {
+      "id": "storm-transition",
+      "title": "平稳、活跃、风暴与回落",
+      "gif": "storm-transition.gif",
+      "gifBytes": 3979632
+    },
+    {
+      "id": "signal-timeline",
+      "title": "脉冲轴与历史拖动",
+      "gif": "signal-timeline.gif",
+      "gifBytes": 2982328
+    },
+    {
+      "id": "recovery-flow",
+      "title": "有效恢复与历史链路",
+      "gif": "recovery-flow.gif",
+      "gifBytes": 2066551
+    },
+    {
+      "id": "rule-config",
+      "title": "分级窗口调整与比较",
+      "gif": "rule-config.gif",
+      "gifBytes": 2114039
+    },
+    {
+      "id": "data-generator",
+      "title": "种子参数生成",
+      "gif": "data-generator.gif",
+      "gifBytes": 1531250
+    },
+    {
+      "id": "alarm-trace",
+      "title": "原始记录与生命周期追溯",
+      "gif": "alarm-trace.gif",
+      "gifBytes": 1050117
+    },
+    {
+      "id": "export-results",
+      "title": "筛选并导出",
+      "gif": "export-results.gif",
+      "gifBytes": 1672382
+    }
+  ]
+}

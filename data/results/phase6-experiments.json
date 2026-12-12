@@ -1,0 +1,7667 @@
+{
+  "schemaVersion": 1,
+  "version": "1.1",
+  "measuredAt": "2026-12-12T09:54:09.491Z",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v26.15.0",
+    "cpu": "Intel(R) Core(TM) Ultra 9 185H",
+    "logicalAvailable": 22,
+    "warmups": 3,
+    "repetitions": 15,
+    "scope": "仅 compressAlarms 核心耗时，含排序、去重、恢复匹配、追溯和统计。"
+  },
+  "standardVerification": {
+    "records": 6,
+    "matched": true
+  },
+  "configurations": [
+    {
+      "id": "zero",
+      "label": "关闭合并",
+      "windows": {
+        "危急": 0,
+        "严重": 0,
+        "一般": 0,
+        "提示": 0
+      }
+    },
+    {
+      "id": "short",
+      "label": "短窗口",
+      "windows": {
+        "危急": 2,
+        "严重": 5,
+        "一般": 10,
+        "提示": 30
+      }
+    },
+    {
+      "id": "default",
+      "label": "默认窗口",
+      "windows": {
+        "危急": 5,
+        "严重": 10,
+        "一般": 20,
+        "提示": 60
+      }
+    },
+    {
+      "id": "wide",
+      "label": "宽窗口",
+      "windows": {
+        "危急": 10,
+        "严重": 20,
+        "一般": 40,
+        "提示": 120
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "standard",
+      "label": "标准赛题",
+      "source": "任务书原始样例",
+      "results": {
+        "zero": {
+          "inputEvents": 15,
+          "alarmEvents": 12,
+          "recoveryEvents": 3,
+          "outputAlarms": 12,
+          "mergedAlarms": 0,
+          "reducedEvents": 3,
+          "compressionRate": 0.2,
+          "deduplicationRate": 0
+        },
+        "short": {
+          "inputEvents": 15,
+          "alarmEvents": 12,
+          "recoveryEvents": 3,
+          "outputAlarms": 9,
+          "mergedAlarms": 3,
+          "reducedEvents": 6,
+          "compressionRate": 0.4,
+          "deduplicationRate": 0.25
+        },
+        "default": {
+          "inputEvents": 15,
+          "alarmEvents": 12,
+          "recoveryEvents": 3,
+          "outputAlarms": 6,
+          "mergedAlarms": 6,
+          "reducedEvents": 9,
+          "compressionRate": 0.6,
+          "deduplicationRate": 0.5
+        },
+        "wide": {
+          "inputEvents": 15,
+          "alarmEvents": 12,
+          "recoveryEvents": 3,
+          "outputAlarms": 4,
+          "mergedAlarms": 8,
+          "reducedEvents": 11,
+          "compressionRate": 0.7333333333333333,
+          "deduplicationRate": 0.6666666666666666
+        }
+      },
+      "observationEnd": 1777111235000,
+      "lifecycle": {
+        "active": 1,
+        "recovered": 3,
+        "criticalRecovered": 1,
+        "durationsSeconds": {
+          "min": 8,
+          "median": 14,
+          "p95": 34,
+          "max": 34
+        }
+      },
+      "timing": {
+        "samplesMs": [
+          0.12630000000001473,
+          0.028700000000071668,
+          0.05139999999994416,
+          0.023300000000062937,
+          0.17889999999999873,
+          0.04240000000004329,
+          0.092899999999986,
+          0.0645000000000664,
+          0.024400000000014188,
+          0.022000000000048203,
+          0.02030000000002019,
+          0.01959999999996853,
+          0.019199999999955253,
+          0.019099999999980355,
+          0.019300000000043838
+        ],
+        "medianMs": 0.024400000000014188,
+        "p95Ms": 0.17889999999999873
+      }
+    },
+    {
+      "id": "regular",
+      "label": "常规运行",
+      "source": "虚构模拟",
+      "parameters": {
+        "count": 200,
+        "stations": 5,
+        "repeatChance": 0.35,
+        "recoveryChance": 0.35,
+        "seed": 20260425
+      },
+      "results": {
+        "zero": {
+          "inputEvents": 200,
+          "alarmEvents": 137,
+          "recoveryEvents": 63,
+          "outputAlarms": 137,
+          "mergedAlarms": 0,
+          "reducedEvents": 63,
+          "compressionRate": 0.315,
+          "deduplicationRate": 0
+        },
+        "short": {
+          "inputEvents": 200,
+          "alarmEvents": 137,
+          "recoveryEvents": 63,
+          "outputAlarms": 105,
+          "mergedAlarms": 32,
+          "reducedEvents": 95,
+          "compressionRate": 0.475,
+          "deduplicationRate": 0.23357664233576642
+        },
+        "default": {
+          "inputEvents": 200,
+          "alarmEvents": 137,
+          "recoveryEvents": 63,
+          "outputAlarms": 96,
+          "mergedAlarms": 41,
+          "reducedEvents": 104,
+          "compressionRate": 0.52,
+          "deduplicationRate": 0.29927007299270075
+        },
+        "wide": {
+          "inputEvents": 200,
+          "alarmEvents": 137,
+          "recoveryEvents": 63,
+          "outputAlarms": 93,
+          "mergedAlarms": 44,
+          "reducedEvents": 107,
+          "compressionRate": 0.535,
+          "deduplicationRate": 0.32116788321167883
+        }
+      },
+      "observationEnd": 1779097908000,
+      "lifecycle": {
+        "active": 28,
+        "recovered": 63,
+        "criticalRecovered": 14,
+        "durationsSeconds": {
+          "min": 5,
+          "median": 106,
+          "p95": 290,
+          "max": 412
+        }
+      },
+      "timing": {
+        "samplesMs": [
+          0.13930000000004839,
+          0.1209999999999809,
+          0.10720000000003438,
+          0.10540000000003147,
+          0.10359999999991487,
+          0.11959999999999127,
+          0.10469999999997981,
+          0.10469999999997981,
+          0.10409999999990305,
+          0.10370000000000346,
+          0.10440000000005512,
+          0.10259999999993852,
+          0.10349999999993997,
+          0.10479999999995471,
+          0.10410000000001673
+        ],
+        "medianMs": 0.10469999999997981,
+        "p95Ms": 0.13930000000004839
+      }
+    },
+    {
+      "id": "storm",
+      "label": "告警风暴",
+      "source": "虚构模拟",
+      "parameters": {
+        "count": 1800,
+        "stations": 8,
+        "repeatChance": 0.9,
+        "recoveryChance": 0.4,
+        "seed": 20260425
+      },
+      "results": {
+        "zero": {
+          "inputEvents": 1800,
+          "alarmEvents": 1643,
+          "recoveryEvents": 157,
+          "outputAlarms": 1643,
+          "mergedAlarms": 0,
+          "reducedEvents": 157,
+          "compressionRate": 0.08722222222222223,
+          "deduplicationRate": 0
+        },
+        "short": {
+          "inputEvents": 1800,
+          "alarmEvents": 1643,
+          "recoveryEvents": 157,
+          "outputAlarms": 688,
+          "mergedAlarms": 955,
+          "reducedEvents": 1112,
+          "compressionRate": 0.6177777777777778,
+          "deduplicationRate": 0.581253804017042
+        },
+        "default": {
+          "inputEvents": 1800,
+          "alarmEvents": 1643,
+          "recoveryEvents": 157,
+          "outputAlarms": 447,
+          "mergedAlarms": 1196,
+          "reducedEvents": 1353,
+          "compressionRate": 0.7516666666666667,
+          "deduplicationRate": 0.7279367011564212
+        },
+        "wide": {
+          "inputEvents": 1800,
+          "alarmEvents": 1643,
+          "recoveryEvents": 157,
+          "outputAlarms": 332,
+          "mergedAlarms": 1311,
+          "reducedEvents": 1468,
+          "compressionRate": 0.8155555555555556,
+          "deduplicationRate": 0.7979306147291539
+        }
+      },
+      "observationEnd": 1779097718000,
+      "lifecycle": {
+        "active": 83,
+        "recovered": 157,
+        "criticalRecovered": 41,
+        "durationsSeconds": {
+          "min": 6,
+          "median": 84,
+          "p95": 312,
+          "max": 445
+        }
+      },
+      "timing": {
+        "samplesMs": [
+          4.245500000000106,
+          1.4121999999999844,
+          1.221900000000005,
+          3.185200000000009,
+          1.755899999999997,
+          2.11099999999999,
+          2.679100000000062,
+          2.0247000000000526,
+          1.961400000000026,
+          1.108000000000061,
+          1.707899999999995,
+          4.953300000000013,
+          4.118800000000078,
+          0.8191999999999098,
+          2.0615000000000236
+        ],
+        "medianMs": 2.0247000000000526,
+        "p95Ms": 4.953300000000013
+      }
+    },
+    {
+      "id": "pressure10k",
+      "label": "压力 1 万",
+      "source": "虚构模拟",
+      "parameters": {
+        "count": 10000,
+        "stations": 24,
+        "repeatChance": 0.82,
+        "recoveryChance": 0.3,
+        "seed": 20260425
+      },
+      "results": {
+        "zero": {
+          "inputEvents": 10000,
+          "alarmEvents": 8983,
+          "recoveryEvents": 1017,
+          "outputAlarms": 8983,
+          "mergedAlarms": 0,
+          "reducedEvents": 1017,
+          "compressionRate": 0.1017,
+          "deduplicationRate": 0
+        },
+        "short": {
+          "inputEvents": 10000,
+          "alarmEvents": 8983,
+          "recoveryEvents": 1017,
+          "outputAlarms": 4284,
+          "mergedAlarms": 4699,
+          "reducedEvents": 5716,
+          "compressionRate": 0.5716,
+          "deduplicationRate": 0.5230991873538907
+        },
+        "default": {
+          "inputEvents": 10000,
+          "alarmEvents": 8983,
+          "recoveryEvents": 1017,
+          "outputAlarms": 2944,
+          "mergedAlarms": 6039,
+          "reducedEvents": 7056,
+          "compressionRate": 0.7056,
+          "deduplicationRate": 0.6722698430368473
+        },
+        "wide": {
+          "inputEvents": 10000,
+          "alarmEvents": 8983,
+          "recoveryEvents": 1017,
+          "outputAlarms": 2280,
+          "mergedAlarms": 6703,
+          "reducedEvents": 7720,
+          "compressionRate": 0.772,
+          "deduplicationRate": 0.7461872425692976
+        }
+      },
+      "observationEnd": 1779101604000,
+      "lifecycle": {
+        "active": 778,
+        "recovered": 1017,
+        "criticalRecovered": 290,
+        "durationsSeconds": {
+          "min": 5,
+          "median": 97,
+          "p95": 297,
+          "max": 480
+        }
+      },
+      "timing": {
+        "samplesMs": [
+          13.297799999999938,
+          9.47219999999993,
+          9.282600000000002,
+          7.3256999999999834,
+          8.834600000000023,
+          10.300500000000056,
+          9.899900000000002,
+          5.873000000000047,
+          9.010800000000017,
+          8.517400000000066,
+          9.577099999999973,
+          6.389999999999986,
+          9.057699999999954,
+          9.06129999999996,
+          8.777000000000044
+        ],
+        "medianMs": 9.057699999999954,
+        "p95Ms": 13.297799999999938
+      }
+    },
+    {
+      "id": "pressure100k",
+      "label": "压力 10 万",
+      "source": "虚构模拟",
+      "parameters": {
+        "count": 100000,
+        "stations": 24,
+        "repeatChance": 0.82,
+        "recoveryChance": 0.3,
+        "seed": 20260425
+      },
+      "results": {
+        "zero": {
+          "inputEvents": 100000,
+          "alarmEvents": 89916,
+          "recoveryEvents": 10084,
+          "outputAlarms": 89916,
+          "mergedAlarms": 0,
+          "reducedEvents": 10084,
+          "compressionRate": 0.10084,
+          "deduplicationRate": 0
+        },
+        "short": {
+          "inputEvents": 100000,
+          "alarmEvents": 89916,
+          "recoveryEvents": 10084,
+          "outputAlarms": 42886,
+          "mergedAlarms": 47030,
+          "reducedEvents": 57114,
+          "compressionRate": 0.57114,
+          "deduplicationRate": 0.5230437297032786
+        },
+        "default": {
+          "inputEvents": 100000,
+          "alarmEvents": 89916,
+          "recoveryEvents": 10084,
+          "outputAlarms": 29428,
+          "mergedAlarms": 60488,
+          "reducedEvents": 70572,
+          "compressionRate": 0.70572,
+          "deduplicationRate": 0.6727167578628943
+        },
+        "wide": {
+          "inputEvents": 100000,
+          "alarmEvents": 89916,
+          "recoveryEvents": 10084,
+          "outputAlarms": 22928,
+          "mergedAlarms": 66988,
+          "reducedEvents": 77072,
+          "compressionRate": 0.77072,
+          "deduplicationRate": 0.7450064504648783
+        }
+      },
+      "observationEnd": 1779156545000,
+      "lifecycle": {
+        "active": 8074,
+        "recovered": 10084,
+        "criticalRecovered": 2914,
+        "durationsSeconds": {
+          "min": 5,
+          "median": 94,
+          "p95": 299,
+          "max": 480
+        }
+      },
+      "timing": {
+        "samplesMs": [
+          127.80569999999989,
+          153.58629999999994,
+          233.9020999999998,
+          230.9385000000002,
+          170.92970000000014,
+          173.32839999999987,
+          154.19450000000006,
+          154.42309999999952,
+          296.7613000000001,
+          193.02450000000044,
+          196.21590000000015,
+          184.10090000000037,
+          255.02320000000054,
+          250.20190000000002,
+          184.0077000000001
+        ],
+        "medianMs": 184.10090000000037,
+        "p95Ms": 296.7613000000001
+      }
+    },
+    {
+      "id": "drill",
+      "label": "完整告警治理演练",
+      "source": "固定种子预设虚构演练",
+      "seed": 20261212,
+      "observationEnd": 1779102120000,
+      "results": {
+        "zero": {
+          "inputEvents": 176,
+          "alarmEvents": 169,
+          "recoveryEvents": 7,
+          "outputAlarms": 169,
+          "mergedAlarms": 0,
+          "reducedEvents": 7,
+          "compressionRate": 0.03977272727272727,
+          "deduplicationRate": 0
+        },
+        "short": {
+          "inputEvents": 176,
+          "alarmEvents": 169,
+          "recoveryEvents": 7,
+          "outputAlarms": 65,
+          "mergedAlarms": 104,
+          "reducedEvents": 111,
+          "compressionRate": 0.6306818181818182,
+          "deduplicationRate": 0.6153846153846154
+        },
+        "default": {
+          "inputEvents": 176,
+          "alarmEvents": 169,
+          "recoveryEvents": 7,
+          "outputAlarms": 35,
+          "mergedAlarms": 134,
+          "reducedEvents": 141,
+          "compressionRate": 0.8011363636363636,
+          "deduplicationRate": 0.7928994082840237
+        },
+        "wide": {
+          "inputEvents": 176,
+          "alarmEvents": 169,
+          "recoveryEvents": 7,
+          "outputAlarms": 21,
+          "mergedAlarms": 148,
+          "reducedEvents": 155,
+          "compressionRate": 0.8806818181818182,
+          "deduplicationRate": 0.8757396449704142
+        }
+      },
+      "lifecycle": {
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "durationsSeconds": {
+          "min": 38,
+          "median": 57,
+          "p95": 63,
+          "max": 63
+        }
+      },
+      "timing": {
+        "samplesMs": [
+          0.0625,
+          0.23850000000038563,
+          0.06749999999919964,
+          0.0625,
+          0.06239999999979773,
+          0.06290000000080909,
+          0.06369999999969878,
+          0.06309999999939464,
+          0.06210000000010041,
+          0.07030000000031578,
+          0.06210000000010041,
+          0.06279999999969732,
+          0.06350000000020373,
+          0.1871000000001004,
+          0.05959999999959109
+        ],
+        "medianMs": 0.06290000000080909,
+        "p95Ms": 0.23850000000038563
+      }
+    }
+  ],
+  "drill": {
+    "seed": 20261212,
+    "start": 1779102000000,
+    "end": 1779102120000,
+    "milestones": [
+      {
+        "second": 0,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 0,
+          "start": 1779102000000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 24,
+        "active": 1,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 1,
+          "kept": 1,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 24,
+          "start": 1779102024000,
+          "critical": 1,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 0,
+            "windowGroups": 1,
+            "sourceLine": 2
+          }
+        ]
+      },
+      {
+        "second": 36,
+        "active": 4,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 5,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 7,
+          "kept": 5,
+          "merged": 2,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 36,
+          "start": 1779102036000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 12,
+            "windowGroups": 2,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 6,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 8,
+            "windowGroups": 1,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 5,
+            "windowGroups": 1,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 60,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 54,
+          "merges": 46
+        },
+        "totals": {
+          "raw": 114,
+          "kept": 24,
+          "merged": 90,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 60,
+          "start": 1779102060000,
+          "critical": 3,
+          "severe": 1,
+          "general": 2,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 6
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 36,
+            "windowGroups": 5,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 30,
+            "windowGroups": 5,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 18,
+            "windowGroups": 4,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 32,
+            "windowGroups": 4,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 18,
+            "windowGroups": 2,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 77,
+        "active": 7,
+        "recovered": 1,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 17,
+          "merges": 14
+        },
+        "totals": {
+          "raw": 167,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 1
+        },
+        "bucket": {
+          "index": 77,
+          "start": 1779102077000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 53,
+            "windowGroups": 7,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 47,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 35,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 49,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 35,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 78,
+        "active": 6,
+        "recovered": 2,
+        "criticalRecovered": 1,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 11,
+          "merges": 8
+        },
+        "totals": {
+          "raw": 168,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 2
+        },
+        "bucket": {
+          "index": 78,
+          "start": 1779102078000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 1,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 48,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 36,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 50,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 36,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 47,
+            "windowGroups": 2,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 88,
+        "active": 4,
+        "recovered": 4,
+        "criticalRecovered": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 170,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 4
+        },
+        "bucket": {
+          "index": 88,
+          "start": 1779102088000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 1,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 46,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 46,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 57,
+            "windowGroups": 2,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 46,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 95,
+        "active": 4,
+        "recovered": 5,
+        "criticalRecovered": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 172,
+          "kept": 34,
+          "merged": 133,
+          "recoveries": 5
+        },
+        "bucket": {
+          "index": 95,
+          "start": 1779102095000,
+          "critical": 1,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 53,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 0,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 53,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 53,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 98,
+        "active": 3,
+        "recovered": 6,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 174,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 6
+        },
+        "bucket": {
+          "index": 98,
+          "start": 1779102098000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 1,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 3,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 56,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 56,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 120,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 176,
+          "kept": 35,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 120,
+          "start": 1779102120000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 25,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 78,
+            "windowGroups": 4,
+            "sourceLine": 17
+          }
+        ]
+      }
+    ],
+    "series": [
+      {
+        "second": 0,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 0,
+          "start": 1779102000000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 1,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 1,
+          "start": 1779102001000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 2,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 2,
+          "start": 1779102002000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 3,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 3,
+          "start": 1779102003000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 4,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 4,
+          "start": 1779102004000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 5,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 5,
+          "start": 1779102005000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 6,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 6,
+          "start": 1779102006000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 7,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 7,
+          "start": 1779102007000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 8,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 8,
+          "start": 1779102008000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 9,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 9,
+          "start": 1779102009000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 10,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 10,
+          "start": 1779102010000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 11,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 11,
+          "start": 1779102011000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 12,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 12,
+          "start": 1779102012000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 13,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 13,
+          "start": 1779102013000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 14,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 14,
+          "start": 1779102014000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 15,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 15,
+          "start": 1779102015000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 16,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 16,
+          "start": 1779102016000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 17,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 17,
+          "start": 1779102017000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 18,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 18,
+          "start": 1779102018000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 19,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 19,
+          "start": 1779102019000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 20,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 20,
+          "start": 1779102020000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 21,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 21,
+          "start": 1779102021000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 22,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 22,
+          "start": 1779102022000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 23,
+        "active": 0,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 0,
+          "kept": 0,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 23,
+          "start": 1779102023000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": []
+      },
+      {
+        "second": 24,
+        "active": 1,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 1,
+          "kept": 1,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 24,
+          "start": 1779102024000,
+          "critical": 1,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 0,
+            "windowGroups": 1,
+            "sourceLine": 2
+          }
+        ]
+      },
+      {
+        "second": 25,
+        "active": 1,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 1,
+          "kept": 1,
+          "merged": 0,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 25,
+          "start": 1779102025000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 1,
+            "windowGroups": 1,
+            "sourceLine": 2
+          }
+        ]
+      },
+      {
+        "second": 26,
+        "active": 1,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 2,
+          "kept": 1,
+          "merged": 1,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 26,
+          "start": 1779102026000,
+          "critical": 1,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 2,
+            "windowGroups": 1,
+            "sourceLine": 2
+          }
+        ]
+      },
+      {
+        "second": 27,
+        "active": 1,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 2,
+          "kept": 1,
+          "merged": 1,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 27,
+          "start": 1779102027000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 3,
+            "windowGroups": 1,
+            "sourceLine": 2
+          }
+        ]
+      },
+      {
+        "second": 28,
+        "active": 2,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 3,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 3,
+          "kept": 2,
+          "merged": 1,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 28,
+          "start": 1779102028000,
+          "critical": 0,
+          "severe": 1,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 4,
+            "windowGroups": 1,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 0,
+            "windowGroups": 1,
+            "sourceLine": 4
+          }
+        ]
+      },
+      {
+        "second": 29,
+        "active": 2,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 3,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 3,
+          "kept": 2,
+          "merged": 1,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 29,
+          "start": 1779102029000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 5,
+            "windowGroups": 1,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 1,
+            "windowGroups": 1,
+            "sourceLine": 4
+          }
+        ]
+      },
+      {
+        "second": 30,
+        "active": 3,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 4,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 4,
+          "kept": 3,
+          "merged": 1,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 30,
+          "start": 1779102030000,
+          "critical": 1,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 6,
+            "windowGroups": 1,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 0,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 2,
+            "windowGroups": 1,
+            "sourceLine": 4
+          }
+        ]
+      },
+      {
+        "second": 31,
+        "active": 4,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 5,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 5,
+          "kept": 4,
+          "merged": 1,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 31,
+          "start": 1779102031000,
+          "critical": 0,
+          "severe": 0,
+          "general": 1,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 7,
+            "windowGroups": 1,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 1,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 3,
+            "windowGroups": 1,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 0,
+            "windowGroups": 1,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 32,
+        "active": 4,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 6,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 6,
+          "kept": 5,
+          "merged": 1,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 32,
+          "start": 1779102032000,
+          "critical": 1,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 8,
+            "windowGroups": 2,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 2,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 4,
+            "windowGroups": 1,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 1,
+            "windowGroups": 1,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 33,
+        "active": 4,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 6,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 6,
+          "kept": 5,
+          "merged": 1,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 33,
+          "start": 1779102033000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 9,
+            "windowGroups": 2,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 3,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 5,
+            "windowGroups": 1,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 2,
+            "windowGroups": 1,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 34,
+        "active": 4,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 6,
+          "merges": 2
+        },
+        "totals": {
+          "raw": 7,
+          "kept": 5,
+          "merged": 2,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 34,
+          "start": 1779102034000,
+          "critical": 1,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 10,
+            "windowGroups": 2,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 4,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 6,
+            "windowGroups": 1,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 3,
+            "windowGroups": 1,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 35,
+        "active": 4,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 6,
+          "merges": 2
+        },
+        "totals": {
+          "raw": 7,
+          "kept": 5,
+          "merged": 2,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 35,
+          "start": 1779102035000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 11,
+            "windowGroups": 2,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 5,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 7,
+            "windowGroups": 1,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 4,
+            "windowGroups": 1,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 36,
+        "active": 4,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 5,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 7,
+          "kept": 5,
+          "merged": 2,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 36,
+          "start": 1779102036000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 12,
+            "windowGroups": 2,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 6,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 8,
+            "windowGroups": 1,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 5,
+            "windowGroups": 1,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 37,
+        "active": 5,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 6,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 8,
+          "kept": 6,
+          "merged": 2,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 37,
+          "start": 1779102037000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 13,
+            "windowGroups": 2,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 7,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 9,
+            "windowGroups": 1,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 6,
+            "windowGroups": 1,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练戊站远动终端",
+            "level": "提示",
+            "firstOffset": 37,
+            "durationSec": 0,
+            "windowGroups": 1,
+            "sourceLine": 9
+          }
+        ]
+      },
+      {
+        "second": 38,
+        "active": 5,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 5,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 8,
+          "kept": 6,
+          "merged": 2,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 38,
+          "start": 1779102038000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 14,
+            "windowGroups": 2,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 8,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 10,
+            "windowGroups": 1,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 7,
+            "windowGroups": 1,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练戊站远动终端",
+            "level": "提示",
+            "firstOffset": 37,
+            "durationSec": 1,
+            "windowGroups": 1,
+            "sourceLine": 9
+          }
+        ]
+      },
+      {
+        "second": 39,
+        "active": 5,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 5,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 8,
+          "kept": 6,
+          "merged": 2,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 39,
+          "start": 1779102039000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 15,
+            "windowGroups": 2,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 9,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 11,
+            "windowGroups": 1,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 8,
+            "windowGroups": 1,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练戊站远动终端",
+            "level": "提示",
+            "firstOffset": 37,
+            "durationSec": 2,
+            "windowGroups": 1,
+            "sourceLine": 9
+          }
+        ]
+      },
+      {
+        "second": 40,
+        "active": 5,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 5,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 9,
+          "kept": 7,
+          "merged": 2,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 40,
+          "start": 1779102040000,
+          "critical": 0,
+          "severe": 1,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 16,
+            "windowGroups": 2,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 10,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 12,
+            "windowGroups": 2,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 9,
+            "windowGroups": 1,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练戊站远动终端",
+            "level": "提示",
+            "firstOffset": 37,
+            "durationSec": 3,
+            "windowGroups": 1,
+            "sourceLine": 9
+          }
+        ]
+      },
+      {
+        "second": 41,
+        "active": 5,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 4,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 9,
+          "kept": 7,
+          "merged": 2,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 41,
+          "start": 1779102041000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 17,
+            "windowGroups": 2,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 11,
+            "windowGroups": 1,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 13,
+            "windowGroups": 2,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 10,
+            "windowGroups": 1,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练戊站远动终端",
+            "level": "提示",
+            "firstOffset": 37,
+            "durationSec": 4,
+            "windowGroups": 1,
+            "sourceLine": 9
+          }
+        ]
+      },
+      {
+        "second": 42,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 11,
+          "merges": 4
+        },
+        "totals": {
+          "raw": 17,
+          "kept": 12,
+          "merged": 5,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 42,
+          "start": 1779102042000,
+          "critical": 3,
+          "severe": 2,
+          "general": 2,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 8
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 18,
+            "windowGroups": 3,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 12,
+            "windowGroups": 2,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 0,
+            "windowGroups": 1,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 14,
+            "windowGroups": 2,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 0,
+            "windowGroups": 1,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 43,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 17,
+          "merges": 10
+        },
+        "totals": {
+          "raw": 23,
+          "kept": 12,
+          "merged": 11,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 43,
+          "start": 1779102043000,
+          "critical": 2,
+          "severe": 2,
+          "general": 1,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 6
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 19,
+            "windowGroups": 3,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 13,
+            "windowGroups": 2,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 1,
+            "windowGroups": 1,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 15,
+            "windowGroups": 2,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 1,
+            "windowGroups": 1,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 44,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 19,
+          "merges": 12
+        },
+        "totals": {
+          "raw": 26,
+          "kept": 12,
+          "merged": 14,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 44,
+          "start": 1779102044000,
+          "critical": 0,
+          "severe": 2,
+          "general": 1,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 3
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 20,
+            "windowGroups": 3,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 14,
+            "windowGroups": 2,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 2,
+            "windowGroups": 1,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 16,
+            "windowGroups": 2,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 2,
+            "windowGroups": 1,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 45,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "active",
+          "alarms": 24,
+          "merges": 17
+        },
+        "totals": {
+          "raw": 31,
+          "kept": 12,
+          "merged": 19,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 45,
+          "start": 1779102045000,
+          "critical": 2,
+          "severe": 2,
+          "general": 1,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 5
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 21,
+            "windowGroups": 3,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 15,
+            "windowGroups": 2,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 3,
+            "windowGroups": 1,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 17,
+            "windowGroups": 2,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 3,
+            "windowGroups": 1,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 46,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 32,
+          "merges": 25
+        },
+        "totals": {
+          "raw": 39,
+          "kept": 12,
+          "merged": 27,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 46,
+          "start": 1779102046000,
+          "critical": 3,
+          "severe": 2,
+          "general": 2,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 8
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 22,
+            "windowGroups": 3,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 16,
+            "windowGroups": 2,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 4,
+            "windowGroups": 1,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 18,
+            "windowGroups": 2,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 4,
+            "windowGroups": 1,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 47,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 36,
+          "merges": 29
+        },
+        "totals": {
+          "raw": 44,
+          "kept": 13,
+          "merged": 31,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 47,
+          "start": 1779102047000,
+          "critical": 1,
+          "severe": 2,
+          "general": 1,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 5
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 23,
+            "windowGroups": 3,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 17,
+            "windowGroups": 3,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 5,
+            "windowGroups": 1,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 19,
+            "windowGroups": 2,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 5,
+            "windowGroups": 1,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 48,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 39,
+          "merges": 32
+        },
+        "totals": {
+          "raw": 47,
+          "kept": 13,
+          "merged": 34,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 48,
+          "start": 1779102048000,
+          "critical": 1,
+          "severe": 2,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 3
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 24,
+            "windowGroups": 3,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 18,
+            "windowGroups": 3,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 6,
+            "windowGroups": 1,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 20,
+            "windowGroups": 2,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 6,
+            "windowGroups": 1,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 49,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 46,
+          "merges": 37
+        },
+        "totals": {
+          "raw": 54,
+          "kept": 15,
+          "merged": 39,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 49,
+          "start": 1779102049000,
+          "critical": 2,
+          "severe": 2,
+          "general": 2,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 7
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 25,
+            "windowGroups": 4,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 19,
+            "windowGroups": 3,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 7,
+            "windowGroups": 2,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 21,
+            "windowGroups": 2,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 7,
+            "windowGroups": 1,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 50,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 51,
+          "merges": 42
+        },
+        "totals": {
+          "raw": 60,
+          "kept": 16,
+          "merged": 44,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 50,
+          "start": 1779102050000,
+          "critical": 1,
+          "severe": 2,
+          "general": 2,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 6
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 26,
+            "windowGroups": 4,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 20,
+            "windowGroups": 3,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 8,
+            "windowGroups": 2,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 22,
+            "windowGroups": 3,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 8,
+            "windowGroups": 1,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 51,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 58,
+          "merges": 48
+        },
+        "totals": {
+          "raw": 67,
+          "kept": 17,
+          "merged": 50,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 51,
+          "start": 1779102051000,
+          "critical": 2,
+          "severe": 2,
+          "general": 2,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 7
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 27,
+            "windowGroups": 4,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 21,
+            "windowGroups": 3,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 9,
+            "windowGroups": 2,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 23,
+            "windowGroups": 3,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 9,
+            "windowGroups": 1,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 52,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 56,
+          "merges": 50
+        },
+        "totals": {
+          "raw": 73,
+          "kept": 18,
+          "merged": 55,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 52,
+          "start": 1779102052000,
+          "critical": 2,
+          "severe": 2,
+          "general": 2,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 6
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 28,
+            "windowGroups": 4,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 22,
+            "windowGroups": 3,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 10,
+            "windowGroups": 2,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 24,
+            "windowGroups": 3,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 10,
+            "windowGroups": 2,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 53,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 56,
+          "merges": 49
+        },
+        "totals": {
+          "raw": 79,
+          "kept": 19,
+          "merged": 60,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 53,
+          "start": 1779102053000,
+          "critical": 3,
+          "severe": 2,
+          "general": 1,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 6
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 29,
+            "windowGroups": 4,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 23,
+            "windowGroups": 4,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 11,
+            "windowGroups": 2,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 25,
+            "windowGroups": 3,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 11,
+            "windowGroups": 2,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 54,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 58,
+          "merges": 50
+        },
+        "totals": {
+          "raw": 84,
+          "kept": 20,
+          "merged": 64,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 54,
+          "start": 1779102054000,
+          "critical": 1,
+          "severe": 2,
+          "general": 1,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 5
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 30,
+            "windowGroups": 4,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 24,
+            "windowGroups": 4,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 12,
+            "windowGroups": 3,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 26,
+            "windowGroups": 3,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 12,
+            "windowGroups": 2,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 55,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 57,
+          "merges": 49
+        },
+        "totals": {
+          "raw": 88,
+          "kept": 20,
+          "merged": 68,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 55,
+          "start": 1779102055000,
+          "critical": 1,
+          "severe": 2,
+          "general": 1,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 4
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 31,
+            "windowGroups": 4,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 25,
+            "windowGroups": 4,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 13,
+            "windowGroups": 3,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 27,
+            "windowGroups": 3,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 13,
+            "windowGroups": 2,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 56,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 51,
+          "merges": 43
+        },
+        "totals": {
+          "raw": 90,
+          "kept": 20,
+          "merged": 70,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 56,
+          "start": 1779102056000,
+          "critical": 1,
+          "severe": 1,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 2
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 32,
+            "windowGroups": 4,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 26,
+            "windowGroups": 4,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 14,
+            "windowGroups": 3,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 28,
+            "windowGroups": 3,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 14,
+            "windowGroups": 2,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 57,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 51,
+          "merges": 43
+        },
+        "totals": {
+          "raw": 95,
+          "kept": 21,
+          "merged": 74,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 57,
+          "start": 1779102057000,
+          "critical": 3,
+          "severe": 2,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 5
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 33,
+            "windowGroups": 5,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 27,
+            "windowGroups": 4,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 15,
+            "windowGroups": 3,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 29,
+            "windowGroups": 3,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 15,
+            "windowGroups": 2,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 58,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 54,
+          "merges": 45
+        },
+        "totals": {
+          "raw": 101,
+          "kept": 22,
+          "merged": 79,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 58,
+          "start": 1779102058000,
+          "critical": 3,
+          "severe": 2,
+          "general": 0,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 6
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 34,
+            "windowGroups": 5,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 28,
+            "windowGroups": 5,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 16,
+            "windowGroups": 3,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 30,
+            "windowGroups": 3,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 16,
+            "windowGroups": 2,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 59,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 54,
+          "merges": 46
+        },
+        "totals": {
+          "raw": 108,
+          "kept": 23,
+          "merged": 85,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 59,
+          "start": 1779102059000,
+          "critical": 2,
+          "severe": 2,
+          "general": 2,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 7
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 35,
+            "windowGroups": 5,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 29,
+            "windowGroups": 5,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 17,
+            "windowGroups": 4,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 31,
+            "windowGroups": 3,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 17,
+            "windowGroups": 2,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 60,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 54,
+          "merges": 46
+        },
+        "totals": {
+          "raw": 114,
+          "kept": 24,
+          "merged": 90,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 60,
+          "start": 1779102060000,
+          "critical": 3,
+          "severe": 1,
+          "general": 2,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 6
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 36,
+            "windowGroups": 5,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 30,
+            "windowGroups": 5,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 18,
+            "windowGroups": 4,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 32,
+            "windowGroups": 4,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 18,
+            "windowGroups": 2,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 61,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 51,
+          "merges": 44
+        },
+        "totals": {
+          "raw": 118,
+          "kept": 24,
+          "merged": 94,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 61,
+          "start": 1779102061000,
+          "critical": 1,
+          "severe": 1,
+          "general": 1,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 4
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 37,
+            "windowGroups": 5,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 31,
+            "windowGroups": 5,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 19,
+            "windowGroups": 4,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 33,
+            "windowGroups": 4,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 19,
+            "windowGroups": 2,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 62,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 51,
+          "merges": 42
+        },
+        "totals": {
+          "raw": 124,
+          "kept": 27,
+          "merged": 97,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 62,
+          "start": 1779102062000,
+          "critical": 2,
+          "severe": 2,
+          "general": 1,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 6
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 38,
+            "windowGroups": 6,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 32,
+            "windowGroups": 5,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 20,
+            "windowGroups": 4,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 34,
+            "windowGroups": 4,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 20,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 63,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 50,
+          "merges": 42
+        },
+        "totals": {
+          "raw": 129,
+          "kept": 27,
+          "merged": 102,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 63,
+          "start": 1779102063000,
+          "critical": 2,
+          "severe": 2,
+          "general": 1,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 5
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 39,
+            "windowGroups": 6,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 33,
+            "windowGroups": 5,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 21,
+            "windowGroups": 4,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 35,
+            "windowGroups": 4,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 21,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 64,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 51,
+          "merges": 42
+        },
+        "totals": {
+          "raw": 135,
+          "kept": 29,
+          "merged": 106,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 64,
+          "start": 1779102064000,
+          "critical": 3,
+          "severe": 2,
+          "general": 0,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 6
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 40,
+            "windowGroups": 6,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 34,
+            "windowGroups": 6,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 22,
+            "windowGroups": 5,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 36,
+            "windowGroups": 4,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 22,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 65,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 51,
+          "merges": 42
+        },
+        "totals": {
+          "raw": 139,
+          "kept": 29,
+          "merged": 110,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 65,
+          "start": 1779102065000,
+          "critical": 2,
+          "severe": 2,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 4
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 41,
+            "windowGroups": 6,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 35,
+            "windowGroups": 6,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 23,
+            "windowGroups": 5,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 37,
+            "windowGroups": 4,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 23,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 66,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 54,
+          "merges": 45
+        },
+        "totals": {
+          "raw": 144,
+          "kept": 29,
+          "merged": 115,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 66,
+          "start": 1779102066000,
+          "critical": 1,
+          "severe": 2,
+          "general": 2,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 5
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 42,
+            "windowGroups": 6,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 36,
+            "windowGroups": 6,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 24,
+            "windowGroups": 5,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 38,
+            "windowGroups": 4,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 24,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 67,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 54,
+          "merges": 45
+        },
+        "totals": {
+          "raw": 149,
+          "kept": 30,
+          "merged": 119,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 67,
+          "start": 1779102067000,
+          "critical": 2,
+          "severe": 1,
+          "general": 1,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 5
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 43,
+            "windowGroups": 7,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 37,
+            "windowGroups": 6,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 25,
+            "windowGroups": 5,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 39,
+            "windowGroups": 4,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 25,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 68,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 54,
+          "merges": 46
+        },
+        "totals": {
+          "raw": 155,
+          "kept": 30,
+          "merged": 125,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 68,
+          "start": 1779102068000,
+          "critical": 2,
+          "severe": 2,
+          "general": 1,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 6
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 44,
+            "windowGroups": 7,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 38,
+            "windowGroups": 6,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 26,
+            "windowGroups": 5,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 40,
+            "windowGroups": 4,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 26,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 69,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 52,
+          "merges": 43
+        },
+        "totals": {
+          "raw": 160,
+          "kept": 32,
+          "merged": 128,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 69,
+          "start": 1779102069000,
+          "critical": 2,
+          "severe": 2,
+          "general": 1,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 5
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 45,
+            "windowGroups": 7,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 39,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 27,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 41,
+            "windowGroups": 4,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 27,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 70,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 52,
+          "merges": 43
+        },
+        "totals": {
+          "raw": 166,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 70,
+          "start": 1779102070000,
+          "critical": 2,
+          "severe": 2,
+          "general": 1,
+          "notice": 1,
+          "recoveries": 0,
+          "total": 6
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 46,
+            "windowGroups": 7,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 40,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 28,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 42,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 28,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 71,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 48,
+          "merges": 39
+        },
+        "totals": {
+          "raw": 166,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 71,
+          "start": 1779102071000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 47,
+            "windowGroups": 7,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 41,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 29,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 43,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 29,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 72,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 42,
+          "merges": 36
+        },
+        "totals": {
+          "raw": 166,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 72,
+          "start": 1779102072000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 48,
+            "windowGroups": 7,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 42,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 30,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 44,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 30,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 73,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 37,
+          "merges": 31
+        },
+        "totals": {
+          "raw": 166,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 73,
+          "start": 1779102073000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 49,
+            "windowGroups": 7,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 43,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 31,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 45,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 31,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 74,
+        "active": 8,
+        "recovered": 0,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 31,
+          "merges": 27
+        },
+        "totals": {
+          "raw": 166,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 0
+        },
+        "bucket": {
+          "index": 74,
+          "start": 1779102074000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 50,
+            "windowGroups": 7,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 44,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 32,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 46,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 32,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 75,
+        "active": 7,
+        "recovered": 1,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 27,
+          "merges": 23
+        },
+        "totals": {
+          "raw": 167,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 1
+        },
+        "bucket": {
+          "index": 75,
+          "start": 1779102075000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 1,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 51,
+            "windowGroups": 7,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 45,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 33,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 47,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 33,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 76,
+        "active": 7,
+        "recovered": 1,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 22,
+          "merges": 18
+        },
+        "totals": {
+          "raw": 167,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 1
+        },
+        "bucket": {
+          "index": 76,
+          "start": 1779102076000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 52,
+            "windowGroups": 7,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 46,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 34,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 48,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 34,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 77,
+        "active": 7,
+        "recovered": 1,
+        "criticalRecovered": 0,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 17,
+          "merges": 14
+        },
+        "totals": {
+          "raw": 167,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 1
+        },
+        "bucket": {
+          "index": 77,
+          "start": 1779102077000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 24,
+            "durationSec": 53,
+            "windowGroups": 7,
+            "sourceLine": 2
+          },
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 47,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 35,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 49,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 35,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 78,
+        "active": 6,
+        "recovered": 2,
+        "criticalRecovered": 1,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 11,
+          "merges": 8
+        },
+        "totals": {
+          "raw": 168,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 2
+        },
+        "bucket": {
+          "index": 78,
+          "start": 1779102078000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 1,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 48,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 36,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 50,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 36,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 47,
+            "windowGroups": 2,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 79,
+        "active": 6,
+        "recovered": 2,
+        "criticalRecovered": 1,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 6,
+          "merges": 5
+        },
+        "totals": {
+          "raw": 168,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 2
+        },
+        "bucket": {
+          "index": 79,
+          "start": 1779102079000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 49,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 37,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 51,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 37,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 48,
+            "windowGroups": 2,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 80,
+        "active": 6,
+        "recovered": 2,
+        "criticalRecovered": 1,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 168,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 2
+        },
+        "bucket": {
+          "index": 80,
+          "start": 1779102080000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 50,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 38,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 52,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 38,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 49,
+            "windowGroups": 2,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 81,
+        "active": 6,
+        "recovered": 2,
+        "criticalRecovered": 1,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 168,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 2
+        },
+        "bucket": {
+          "index": 81,
+          "start": 1779102081000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 51,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 39,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 53,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 39,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 50,
+            "windowGroups": 2,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 82,
+        "active": 6,
+        "recovered": 2,
+        "criticalRecovered": 1,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 168,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 2
+        },
+        "bucket": {
+          "index": 82,
+          "start": 1779102082000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 52,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 40,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 54,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 40,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 51,
+            "windowGroups": 2,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 83,
+        "active": 6,
+        "recovered": 2,
+        "criticalRecovered": 1,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 168,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 2
+        },
+        "bucket": {
+          "index": 83,
+          "start": 1779102083000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 53,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 41,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 55,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 41,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 52,
+            "windowGroups": 2,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 84,
+        "active": 6,
+        "recovered": 2,
+        "criticalRecovered": 1,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 168,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 2
+        },
+        "bucket": {
+          "index": 84,
+          "start": 1779102084000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 54,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 42,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练丙站断路器",
+            "level": "严重",
+            "firstOffset": 28,
+            "durationSec": 56,
+            "windowGroups": 5,
+            "sourceLine": 4
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 42,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 53,
+            "windowGroups": 2,
+            "sourceLine": 6
+          }
+        ]
+      },
+      {
+        "second": 85,
+        "active": 5,
+        "recovered": 3,
+        "criticalRecovered": 1,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 169,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 3
+        },
+        "bucket": {
+          "index": 85,
+          "start": 1779102085000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 1,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 55,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 43,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 43,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 54,
+            "windowGroups": 2,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 43,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 86,
+        "active": 5,
+        "recovered": 3,
+        "criticalRecovered": 1,
+        "pulse": {
+          "mode": "storm",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 169,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 3
+        },
+        "bucket": {
+          "index": 86,
+          "start": 1779102086000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 56,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 44,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 44,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 55,
+            "windowGroups": 2,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 44,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 87,
+        "active": 5,
+        "recovered": 3,
+        "criticalRecovered": 1,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 169,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 3
+        },
+        "bucket": {
+          "index": 87,
+          "start": 1779102087000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练乙站保护Ⅱ",
+            "level": "危急",
+            "firstOffset": 30,
+            "durationSec": 57,
+            "windowGroups": 7,
+            "sourceLine": 5
+          },
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 45,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 45,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 56,
+            "windowGroups": 2,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 45,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 88,
+        "active": 4,
+        "recovered": 4,
+        "criticalRecovered": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 170,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 4
+        },
+        "bucket": {
+          "index": 88,
+          "start": 1779102088000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 1,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 46,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 46,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 57,
+            "windowGroups": 2,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 46,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 89,
+        "active": 4,
+        "recovered": 4,
+        "criticalRecovered": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 170,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 4
+        },
+        "bucket": {
+          "index": 89,
+          "start": 1779102089000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 47,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 47,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 58,
+            "windowGroups": 2,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 47,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 90,
+        "active": 4,
+        "recovered": 4,
+        "criticalRecovered": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 170,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 4
+        },
+        "bucket": {
+          "index": 90,
+          "start": 1779102090000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 48,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 48,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 59,
+            "windowGroups": 2,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 48,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 91,
+        "active": 4,
+        "recovered": 4,
+        "criticalRecovered": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 170,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 4
+        },
+        "bucket": {
+          "index": 91,
+          "start": 1779102091000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 49,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 49,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 60,
+            "windowGroups": 2,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 49,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 92,
+        "active": 4,
+        "recovered": 4,
+        "criticalRecovered": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 170,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 4
+        },
+        "bucket": {
+          "index": 92,
+          "start": 1779102092000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 50,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 50,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 61,
+            "windowGroups": 2,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 50,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 93,
+        "active": 4,
+        "recovered": 4,
+        "criticalRecovered": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 170,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 4
+        },
+        "bucket": {
+          "index": 93,
+          "start": 1779102093000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 51,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 51,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练丁站Ⅰ母",
+            "level": "一般",
+            "firstOffset": 31,
+            "durationSec": 62,
+            "windowGroups": 2,
+            "sourceLine": 6
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 51,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 94,
+        "active": 3,
+        "recovered": 5,
+        "criticalRecovered": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 171,
+          "kept": 33,
+          "merged": 133,
+          "recoveries": 5
+        },
+        "bucket": {
+          "index": 94,
+          "start": 1779102094000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 1,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 52,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 52,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 52,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 95,
+        "active": 4,
+        "recovered": 5,
+        "criticalRecovered": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 172,
+          "kept": 34,
+          "merged": 133,
+          "recoveries": 5
+        },
+        "bucket": {
+          "index": 95,
+          "start": 1779102095000,
+          "critical": 1,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 53,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 0,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 53,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 53,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 96,
+        "active": 4,
+        "recovered": 5,
+        "criticalRecovered": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 172,
+          "kept": 34,
+          "merged": 133,
+          "recoveries": 5
+        },
+        "bucket": {
+          "index": 96,
+          "start": 1779102096000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 54,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 1,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 54,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 54,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 97,
+        "active": 4,
+        "recovered": 5,
+        "criticalRecovered": 2,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 173,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 5
+        },
+        "bucket": {
+          "index": 97,
+          "start": 1779102097000,
+          "critical": 1,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练己站保护Ⅲ",
+            "level": "危急",
+            "firstOffset": 42,
+            "durationSec": 55,
+            "windowGroups": 6,
+            "sourceLine": 16
+          },
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 2,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 55,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 55,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 98,
+        "active": 3,
+        "recovered": 6,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 174,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 6
+        },
+        "bucket": {
+          "index": 98,
+          "start": 1779102098000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 1,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 3,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 56,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 56,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 99,
+        "active": 3,
+        "recovered": 6,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 174,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 6
+        },
+        "bucket": {
+          "index": 99,
+          "start": 1779102099000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 4,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 57,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 57,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 100,
+        "active": 3,
+        "recovered": 6,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 174,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 6
+        },
+        "bucket": {
+          "index": 100,
+          "start": 1779102100000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 5,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 58,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 58,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 101,
+        "active": 3,
+        "recovered": 6,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 174,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 6
+        },
+        "bucket": {
+          "index": 101,
+          "start": 1779102101000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 6,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 59,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 59,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 102,
+        "active": 3,
+        "recovered": 6,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 174,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 6
+        },
+        "bucket": {
+          "index": 102,
+          "start": 1779102102000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 7,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 60,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 60,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 103,
+        "active": 3,
+        "recovered": 6,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 174,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 6
+        },
+        "bucket": {
+          "index": 103,
+          "start": 1779102103000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 8,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 61,
+            "windowGroups": 3,
+            "sourceLine": 17
+          },
+          {
+            "point": "演练辛站Ⅱ母",
+            "level": "一般",
+            "firstOffset": 42,
+            "durationSec": 61,
+            "windowGroups": 2,
+            "sourceLine": 18
+          }
+        ]
+      },
+      {
+        "second": 104,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 2,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 175,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 104,
+          "start": 1779102104000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 1,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 9,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 62,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 105,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 175,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 105,
+          "start": 1779102105000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 10,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 63,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 106,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 1
+        },
+        "totals": {
+          "raw": 175,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 106,
+          "start": 1779102106000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 11,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 64,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 107,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 175,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 107,
+          "start": 1779102107000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 12,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 65,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 108,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 175,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 108,
+          "start": 1779102108000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 13,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 66,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 109,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 175,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 109,
+          "start": 1779102109000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 14,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 67,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 110,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 175,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 110,
+          "start": 1779102110000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 15,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 68,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 111,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 0,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 175,
+          "kept": 34,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 111,
+          "start": 1779102111000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 16,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 69,
+            "windowGroups": 3,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 112,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 176,
+          "kept": 35,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 112,
+          "start": 1779102112000,
+          "critical": 0,
+          "severe": 1,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 1
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 17,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 70,
+            "windowGroups": 4,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 113,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 176,
+          "kept": 35,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 113,
+          "start": 1779102113000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 18,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 71,
+            "windowGroups": 4,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 114,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 176,
+          "kept": 35,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 114,
+          "start": 1779102114000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 19,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 72,
+            "windowGroups": 4,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 115,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 176,
+          "kept": 35,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 115,
+          "start": 1779102115000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 20,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 73,
+            "windowGroups": 4,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 116,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 176,
+          "kept": 35,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 116,
+          "start": 1779102116000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 21,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 74,
+            "windowGroups": 4,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 117,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 176,
+          "kept": 35,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 117,
+          "start": 1779102117000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 22,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 75,
+            "windowGroups": 4,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 118,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 176,
+          "kept": 35,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 118,
+          "start": 1779102118000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 23,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 76,
+            "windowGroups": 4,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 119,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 176,
+          "kept": 35,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 119,
+          "start": 1779102119000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 24,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 77,
+            "windowGroups": 4,
+            "sourceLine": 17
+          }
+        ]
+      },
+      {
+        "second": 120,
+        "active": 2,
+        "recovered": 7,
+        "criticalRecovered": 3,
+        "pulse": {
+          "mode": "steady",
+          "alarms": 1,
+          "merges": 0
+        },
+        "totals": {
+          "raw": 176,
+          "kept": 35,
+          "merged": 134,
+          "recoveries": 7
+        },
+        "bucket": {
+          "index": 120,
+          "start": 1779102120000,
+          "critical": 0,
+          "severe": 0,
+          "general": 0,
+          "notice": 0,
+          "recoveries": 0,
+          "total": 0
+        },
+        "leaders": [
+          {
+            "point": "演练甲站保护Ⅰ",
+            "level": "危急",
+            "firstOffset": 95,
+            "durationSec": 25,
+            "windowGroups": 1,
+            "sourceLine": 173
+          },
+          {
+            "point": "演练庚站断路器",
+            "level": "严重",
+            "firstOffset": 42,
+            "durationSec": 78,
+            "windowGroups": 4,
+            "sourceLine": 17
+          }
+        ]
+      }
+    ]
+  }
+}

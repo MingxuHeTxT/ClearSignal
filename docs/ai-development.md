@@ -52,3 +52,12 @@ flowchart LR
 | README 端的发布边界 | 在本地用相对链接、主题中性的品牌画布和 GitHub 支持的 Markdown、HTML、Mermaid 完成展示。以本地预览与引用检查确认交付范围。[GitHub Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) · [GitHub Mermaid](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) |
 
 关键人机协同案例仍可由前后画面核对。用户指出旧的“压缩后信息流”实际展示算法处理，并提出独立的活动列表、等级与首报联合排序和持续时间。AI 将累计历史组、活动状态和原始事件建模为各自可检查的结果。用户提出舒适的单行冒泡，AI 补全了信息优先级、观察时钟、风暴滞回、暂停与减少动画。[阶段二双栏](../assets/screenshots/phase-2/storm-replay.png) · [阶段三三栏](../assets/screenshots/phase-3/demo-storm-1920.png)
+
+## 阶段六 · 从回放反馈到团队交付
+
+用户发现最早的危急告警容易一直占据队首，提出按时间生成恢复并展示补位。原生成器在每簇上报前只判断一次是否恢复。Codex 引入按类型采样的持续时间，将预设演练和通用模拟分开。用户同时提出把关注队列放入治理页，强化平稳提示、动态时间轴和恢复记录。AI 将活动索引提升至 App，治理按数据截止观察，回放各组件共用模拟时钟。
+
+- 参考 Build Web Apps 前端测试、Product Design Audit、Data Visualization 的检验方法。Browser plugin not available，使用 Playwright 和本机 Chrome、Edge。新增活动分页后旧测试的“下一页”同时匹配两处，改为精确定位。跨页比对先等待观察截止渲染，再校验队列。25 项单测及浏览器回归通过。
+- Browser Video Recording 用于评估鼠标、镜头和抽帧检查方法。Cutaway 实际完成规则配置试录，样片为 1080p、约 6.7 秒。Screen Recording and Demos 指导批量流程，使用 Playwright 真操作、仅录制期间注入的指针与点击环、FFmpeg 编码。两份视频源尺寸 1600×900，输出 1920×1080。素材以自动化检查和代表性抽帧验收。
+- Presentations 与 Documents 用于沿用原版 11 页结构、真实截图及可编辑图表，更新逐页讲稿。实验记录同一份 V1.1 JSON，重新采样后同步耗时。
+- 用户通过 GitHub CLI 完成设备授权并要求隐去历史邮箱。GitHub 连接器验证账号，CLI 创建私有仓库，独立副本替换作者、提交者和标签邮箱。原始提交保留在本地，远程哈希与旧开发记录不同。首次全新克隆暴露 npm 镜像地址兼容问题，改为官方注册表。
